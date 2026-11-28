@@ -609,7 +609,7 @@ def main():
     for d, r, note in ((dS, rS, nS), (dY, rY, nY), (dQ, rQ, nQ)):
         cls = "dn" if d["headline"] not in ("The corridor is lifting.", "The pin's still in charge.") else "up"
         lean = ""
-        if d["ticker"] in ("SPX", "SPY"):
+        if d["ticker"] in ("SPX", "SPY", "QQQ"):
             lean = ('<h3 class="lean">%s &#183; old candle colours</h3>'
                     '<p class="ssub">Same ranges &#183; colours from the pre-15 Nov rules &#183; '
                     '<b>untested lean, not a forecast</b></p>'
