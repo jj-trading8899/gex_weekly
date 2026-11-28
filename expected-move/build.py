@@ -574,7 +574,7 @@ def main():
                          pull=pin_pull(S) and pin_pull(Y),
                          vol=wS * vol_pct(spx) + wY * vol_pct(spy), centre=centreS,
                          extra=("SPY's latest price (%.2f, after the close) implies SPX %s, %+.2f%% from "
-                                "the 4 pm close, so the ranges are centred there; the percentages "
+                                "the index close, so the ranges are centred there; the percentages "
                                 "are still against the close." % (Y["spot"], fmt(implied, 0), gapS * 100))
                          if centreS else "")
     lvY = dict(pin=Y["pin"], callwall=Y["callwall"], putwall=Y["putwall"],
@@ -594,7 +594,9 @@ def main():
     friday = monday + dt.timedelta(days=4)
     wk_end = max(wk_end, friday)
     stamp = ("WEEKLY EXPECTED MOVE &#183; %s&#8211;%s %s<br>DEALER EDGE %s &#183; EXPIRY %s%s<br>%s"
-             % (monday.strftime("%d").lstrip("0"), wk_end.strftime("%d").lstrip("0"),
+             % (monday.strftime("%d").lstrip("0")
+                + ("" if monday.month == wk_end.month else " " + monday.strftime("%b").upper()),
+                wk_end.strftime("%d").lstrip("0"),
                 wk_end.strftime("%b %Y").upper(), cap_date.isoformat(), S["exp"],
                 " &#183; <b>MID-WEEK REBUILD</b>" if mid else "",
                 ("DAYS CLOSED SHOW ACTUALS &#183; REMAINDER PROJECTED" if mid
