@@ -610,7 +610,7 @@ def main():
         cls = "dn" if d["headline"] not in ("The corridor is lifting.", "The pin's still in charge.") else "up"
         lean = ""
         if d["ticker"] in ("SPX", "SPY", "QQQ"):
-            lean = ('<h3 class="lean">%s &#183; v2</h3><div class="plot">%s</div>'
+            lean = ('<h3 class="lean">%s &#183; (v2)</h3><div class="plot">%s</div>'
                     % (d["ticker"], svg(lean_copy(d))))
         secs.append('<section><h2 class="%s">%s</h2>'
                     '<p class="ssub">%s &#183; spot %s at the %s close</p>%s'
