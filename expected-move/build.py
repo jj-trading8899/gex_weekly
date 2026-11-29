@@ -610,20 +610,8 @@ def main():
         cls = "dn" if d["headline"] not in ("The corridor is lifting.", "The pin's still in charge.") else "up"
         lean = ""
         if d["ticker"] in ("SPX", "SPY", "QQQ"):
-            lean = ('<h3 class="lean">%s &#183; old candle colours</h3>'
-                    '<p class="ssub">Same ranges &#183; colours from the pre-15 Nov rules &#183; '
-                    '<b>untested lean, not a forecast</b></p>'
-                    '<div class="plot">%s</div>'
-                    '<p class="note">Same ranges as the chart above; only the colours differ. With '
-                    'positioning strength %d these rules %s. Tested 18 Sep &#8211; 13 Nov 2026 they '
-                    'called the next session 38 times in 93, below a coin flip, so read the colours as '
-                    'a lean only.</p>'
-                    % (d["ticker"], svg(lean_copy(d)), d["gexstr"],
-                       "alternate from up" if d["gexstr"] >= 4 else
-                       "alternate, tilted to the pin's move" if d["gexstr"] == 3 else
-                       "follow the pin's move over the last four captures (%s), with the midweek day "
-                       "turned toward the pin when it sits on the other side of price"
-                       % ("falling" if d["pinFalling"] else "rising")))
+            lean = ('<h3 class="lean">%s &#183; v2</h3><div class="plot">%s</div>'
+                    % (d["ticker"], svg(lean_copy(d))))
         secs.append('<section><h2 class="%s">%s</h2>'
                     '<p class="ssub">%s &#183; spot %s at the %s close</p>%s'
                     '<div class="plot">%s</div><p class="note">%s</p>%s</section>'
