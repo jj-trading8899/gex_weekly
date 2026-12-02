@@ -1,0 +1,317 @@
+{
+ "date": "2026-12-02",
+ "next_session": "2026-12-03",
+ "source": "mac",
+ "top10": [
+  {
+   "rank": 1,
+   "tk": "MRVL",
+   "dir": "Bullish",
+   "strength": "moderate",
+   "setup": "aligned bull"
+  },
+  {
+   "rank": 2,
+   "tk": "SLV",
+   "dir": "Bullish",
+   "strength": "moderate",
+   "setup": "aligned bull"
+  },
+  {
+   "rank": 3,
+   "tk": "RIOT",
+   "dir": "Bullish",
+   "strength": "strong",
+   "setup": "aligned bull"
+  },
+  {
+   "rank": 4,
+   "tk": "IREN",
+   "dir": "Bearish",
+   "strength": "moderate",
+   "setup": "conflict bear"
+  },
+  {
+   "rank": 5,
+   "tk": "LITE",
+   "dir": "Bullish",
+   "strength": "mild",
+   "setup": "aligned bull"
+  },
+  {
+   "rank": 6,
+   "tk": "SNDK",
+   "dir": "Mixed",
+   "strength": "mild",
+   "setup": "range"
+  },
+  {
+   "rank": 7,
+   "tk": "AVGO",
+   "dir": "Mixed",
+   "strength": "mild",
+   "setup": "range"
+  },
+  {
+   "rank": 8,
+   "tk": "XLF",
+   "dir": "Bullish",
+   "strength": "mild",
+   "setup": "aligned bull"
+  },
+  {
+   "rank": 9,
+   "tk": "GLD",
+   "dir": "Mixed",
+   "strength": "mild",
+   "setup": "range"
+  },
+  {
+   "rank": 10,
+   "tk": "WULF",
+   "dir": "Bearish",
+   "strength": "moderate",
+   "setup": "conflict bear"
+  }
+ ],
+ "levels": [
+  {
+   "tk": "MRVL",
+   "support": 150,
+   "pivot": 150.71,
+   "resistance": 155,
+   "side": "above pivot"
+  },
+  {
+   "tk": "SLV",
+   "support": 40,
+   "pivot": 39.08,
+   "resistance": 40,
+   "side": "above pivot"
+  },
+  {
+   "tk": "RIOT",
+   "support": 20,
+   "pivot": 17.5,
+   "resistance": 21,
+   "side": "above pivot"
+  },
+  {
+   "tk": "IREN",
+   "support": 16,
+   "pivot": 15.41,
+   "resistance": 16.5,
+   "side": "above pivot"
+  },
+  {
+   "tk": "LITE",
+   "support": 582,
+   "pivot": 581.96,
+   "resistance": 585,
+   "side": "above pivot"
+  },
+  {
+   "tk": "SNDK",
+   "support": 89,
+   "pivot": 89.32,
+   "resistance": 90,
+   "side": "below pivot"
+  },
+  {
+   "tk": "AVGO",
+   "support": 338,
+   "pivot": 331.69,
+   "resistance": 340,
+   "side": "above pivot"
+  },
+  {
+   "tk": "GLD",
+   "support": 335,
+   "pivot": 332.26,
+   "resistance": 336,
+   "side": "above pivot"
+  },
+  {
+   "tk": "WULF",
+   "support": 13,
+   "pivot": 11.38,
+   "resistance": 13.5,
+   "side": "above pivot"
+  },
+  {
+   "tk": "SPY",
+   "support": 729,
+   "pivot": 739.11,
+   "resistance": 740,
+   "side": "below pivot"
+  },
+  {
+   "tk": "QQQ",
+   "support": 664,
+   "pivot": 665.5,
+   "resistance": 665,
+   "side": "below pivot"
+  }
+ ],
+ "changes": [],
+ "trends": [
+  {
+   "tk": "RIOT",
+   "state": "Up",
+   "conf": 3
+  },
+  {
+   "tk": "WULF",
+   "state": "Up",
+   "conf": 3
+  },
+  {
+   "tk": "AAOI",
+   "state": "Up",
+   "conf": 2
+  },
+  {
+   "tk": "AMZN",
+   "state": "Up",
+   "conf": 2
+  },
+  {
+   "tk": "ASTS",
+   "state": "Up",
+   "conf": 2
+  },
+  {
+   "tk": "AVGO",
+   "state": "Up",
+   "conf": 2
+  },
+  {
+   "tk": "CLSK",
+   "state": "Up",
+   "conf": 2
+  },
+  {
+   "tk": "COHR",
+   "state": "Up",
+   "conf": 2
+  },
+  {
+   "tk": "EOSE",
+   "state": "Up",
+   "conf": 2
+  },
+  {
+   "tk": "GLD",
+   "state": "Up",
+   "conf": 2
+  },
+  {
+   "tk": "GOOGL",
+   "state": "Up",
+   "conf": 2
+  },
+  {
+   "tk": "INTC",
+   "state": "Up",
+   "conf": 2
+  },
+  {
+   "tk": "MARA",
+   "state": "Up",
+   "conf": 2
+  },
+  {
+   "tk": "MRVL",
+   "state": "Up",
+   "conf": 2
+  },
+  {
+   "tk": "RKLB",
+   "state": "Up",
+   "conf": 2
+  },
+  {
+   "tk": "SLV",
+   "state": "Up",
+   "conf": 2
+  },
+  {
+   "tk": "SMCI",
+   "state": "Up",
+   "conf": 2
+  },
+  {
+   "tk": "SPX",
+   "state": "Up",
+   "conf": 2
+  },
+  {
+   "tk": "TSLA",
+   "state": "Up",
+   "conf": 2
+  },
+  {
+   "tk": "XLF",
+   "state": "Up",
+   "conf": 2
+  },
+  {
+   "tk": "XOM",
+   "state": "Up",
+   "conf": 2
+  }
+ ],
+ "movers": [
+  {
+   "tk": "HUT",
+   "day_pct": 31.7,
+   "z": 2.6,
+   "tag": ""
+  },
+  {
+   "tk": "XLU",
+   "day_pct": 1.5,
+   "z": 1.8,
+   "tag": ""
+  },
+  {
+   "tk": "GOOGL",
+   "day_pct": 5.6,
+   "z": 1.7,
+   "tag": ""
+  },
+  {
+   "tk": "MARA",
+   "day_pct": 14.4,
+   "z": 1.7,
+   "tag": ""
+  },
+  {
+   "tk": "AAPL",
+   "day_pct": -2.3,
+   "z": -1.6,
+   "tag": ""
+  },
+  {
+   "tk": "COHR",
+   "day_pct": 14.9,
+   "z": 1.6,
+   "tag": ""
+  },
+  {
+   "tk": "TSLA",
+   "day_pct": 6.4,
+   "z": 1.3,
+   "tag": ""
+  },
+  {
+   "tk": "ASTS",
+   "day_pct": 11.4,
+   "z": 1.3,
+   "tag": ""
+  }
+ ],
+ "radar": [],
+ "scorecard": "1-day direction right 429 of 887 (48%)",
+ "generated": "2026-12-02T23:34Z"
+}
