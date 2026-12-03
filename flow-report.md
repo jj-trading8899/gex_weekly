@@ -1,12 +1,12 @@
-# Options Flow Report (v1.3) — 2026-12-02
+# Options Flow Report (v1.3) — 2026-12-03
 
-**Run stats:** 52/52 tickers fetched · 0 failed · 53,131 contracts
+**Run stats:** 52/52 tickers fetched · 0 failed · 51,256 contracts
 
 ## Market Regime
 
-**risk-on · contango (VIX/VIX3M=0.91, DoD -0.02) · negative gamma (moves amplified) · elevated vol · choppy/rangebound — momentum tilted**
+**risk-on · contango (VIX/VIX3M=0.91, DoD +0.00) · negative gamma (moves amplified) · elevated vol · choppy/rangebound — momentum tilted**
 
-`Vol: ELEVATED · Trend: CHOP · Risk: RISK_ON · Gamma: NEGATIVE (held; raw POSITIVE) · SPY GEX: $1,111M`
+`Vol: ELEVATED · Trend: CHOP · Risk: RISK_ON · Gamma: NEGATIVE (held; raw POSITIVE) · SPY GEX: $620M`
 
 _Pipeline knobs: mom×0.85 · conviction≥0.80_
 
@@ -14,74 +14,74 @@ _Pipeline knobs: mom×0.85 · conviction≥0.80_
 
 | Rank   | Ticker   | Composite   | Trend%   | Mom%   | Flow%   | Rot%   | Conviction   | ΔRank   |
 |:-------|:---------|:------------|:---------|:-------|:--------|:-------|:-------------|:--------|
-| 1      | XLV      | 100.0       | 100      | 87     | N/A     | 94     | CONFIRMED    | 0       |
-| 2      | XLP      | 98.4        | 98       | 87     | N/A     | 90     | CONFIRMED    | 0       |
-| 3      | XLE      | 96.7        | 97       | 90     | N/A     | 86     | CONFIRMED    | 0       |
-| 4      | XLY      | 90.2        | 90       | 67     | N/A     | 84     | NEUTRAL      | +1      |
-| 5      | XLRE     | 88.5        | 89       | 70     | N/A     | 81     | NEUTRAL      | +4      |
-| 6      | BIL      | 83.6        | 84       | 76     | N/A     | 73     | NEUTRAL      | 0       |
-| 7      | AMZN     | 82.6        | 85       | 64     | 80      | 86     | NEUTRAL      | 0       |
-| 8      | RIOT     | 82.2        | 74       | 50     | 89      | 92     | NEUTRAL      | 0       |
-| 9      | XLB      | 82.0        | 82       | 74     | N/A     | 74     | NEUTRAL      | -5      |
-| 10     | TSLA     | 78.7        | 87       | 61     | 72      | 90     | NEUTRAL      | +1      |
-| 11     | XLI      | 75.4        | 75       | 71     | N/A     | 74     | NEUTRAL      | +1      |
-| 12     | IWM      | 68.9        | 69       | 68     | N/A     | 66     | NEUTRAL      | +3      |
-| 13     | XLK      | 67.2        | 67       | 74     | N/A     | 60     | NEUTRAL      | +1      |
-| 14     | TLT      | 66.1        | 54       | 52     | 76      | 57     | NEUTRAL      | +3      |
-| 15     | SNDK     | 65.3        | 72       | 69     | 59      | 73     | NEUTRAL      | -5      |
-| 16     | QCOM     | 61.2        | 51       | 43     | 70      | 62     | NEUTRAL      | +17     |
-| 17     | MRVL     | 61.1        | 80       | 70     | 45      | 77     | NEUTRAL      | +2      |
-| 18     | GOOGL    | 61.0        | 43       | 44     | 77      | 45     | NEUTRAL      | +4      |
-| 19     | XLC      | 60.7        | 61       | 55     | N/A     | 64     | NEUTRAL      | +2      |
-| 20     | AAPL     | 60.6        | 95       | 75     | 31      | 96     | CONFLICT     | -2      |
-| 21     | QBTS     | 60.1        | 13       | 13     | 100     | 13     | CONFLICT     | +5      |
-| 22     | HYG      | 59.0        | 59       | 50     | N/A     | 62     | NEUTRAL      | +5      |
-| 23     | INTC     | 56.6        | 56       | 66     | 57      | 43     | NEUTRAL      | +26     |
-| 24     | UNH      | 56.0        | 92       | 82     | 26      | 72     | CONFLICT     | -8      |
-| 25     | IONQ     | 55.9        | 28       | 25     | 80      | 30     | CONFLICT     | +21     |
-| 26     | NVDA     | 55.8        | 44       | 64     | 66      | 32     | NEUTRAL      | +14     |
-| 27     | MARA     | 55.4        | 18       | 22     | 87      | 18     | CONFLICT     | +3      |
-| 28     | SPY      | 54.5        | 77       | 69     | 35      | 76     | NEUTRAL      | -5      |
-| 29     | RKLB     | 54.0        | 57       | 59     | 51      | 52     | NEUTRAL      | +8      |
-| 30     | EOSE     | 54.0        | 5        | 5      | 96      | 4      | CONFLICT     | +1      |
-| 31     | CLSK     | 53.9        | 11       | 14     | 90      | 10     | CONFLICT     | -7      |
-| 32     | GLD      | 53.3        | 36       | 38     | 68      | 41     | NEUTRAL      | -7      |
-| 33     | AI       | 53.1        | 66       | 59     | 43      | 74     | NEUTRAL      | +20     |
-| 34     | GOOG     | 52.6        | 39       | 42     | 64      | 43     | NEUTRAL      | +20     |
-| 35     | CPER     | 52.5        | 52       | 61     | N/A     | 45     | NEUTRAL      | +3      |
-| 36     | ARM      | 52.3        | 48       | 57     | 56      | 44     | NEUTRAL      | -4      |
-| 37     | RGTI     | 50.3        | 16       | 19     | 79      | 21     | CONFLICT     | +6      |
-| 38     | LQD      | 49.2        | 49       | 44     | N/A     | 61     | NEUTRAL      | -4      |
-| 39     | AVGO     | 48.9        | 41       | 36     | 56      | 50     | NEUTRAL      | -11     |
-| 40     | TSM      | 48.3        | 70       | 75     | 29      | 62     | CONFLICT     | -11     |
-| 41     | IBIT     | 46.2        | 46       | 59     | 46      | 37     | NEUTRAL      | -6      |
-| 42     | QQQ      | 45.4        | 64       | 67     | 30      | 63     | CONFLICT     | +2      |
-| 43     | XLF      | 43.9        | 93       | 76     | 2       | 82     | CONFLICT     | -30     |
-| 44     | CIFR     | 41.0        | 10       | 14     | 67      | 7      | CONFLICT     | -3      |
-| 45     | XLU      | 39.6        | 79       | 68     | 6       | 79     | CONFLICT     | -25     |
-| 46     | SMR      | 39.5        | 3        | 4      | 70      | 4      | CONFLICT     | -10     |
-| 47     | OKLO     | 39.4        | 7        | 7      | 67      | 11     | CONFLICT     | -8      |
-| 48     | SMH      | 39.1        | 62       | 70     | 19      | 51     | CONFLICT     | -1      |
-| 49     | MSTR     | 37.9        | 31       | 45     | 44      | 25     | NEUTRAL      | +6      |
-| 50     | HIMS     | 37.4        | 21       | 31     | 51      | 18     | NEUTRAL      | +6      |
-| 51     | BABA     | 35.0        | 30       | 21     | 40      | 34     | NEUTRAL      | -3      |
-| 52     | COIN     | 34.3        | 23       | 34     | 44      | 17     | NEUTRAL      | 0       |
-| 53     | SLV      | 32.2        | 25       | 25     | 39      | 25     | NEUTRAL      | -8      |
-| 54     | NFLX     | 31.5        | 20       | 18     | 42      | 30     | NEUTRAL      | +4      |
-| 55     | WULF     | 30.9        | 33       | 35     | 29      | 42     | NEUTRAL      | -13     |
-| 56     | SMCI     | 28.6        | 34       | 47     | 24      | 30     | NEUTRAL      | -6      |
-| 57     | CRWV     | 27.3        | 26       | 33     | 28      | 22     | NEUTRAL      | 0       |
-| 58     | ETHA     | 26.5        | 38       | 52     | 17      | 33     | NEUTRAL      | +1      |
-| 59     | IREN     | 24.0        | 8        | 13     | 38      | 5      | NEUTRAL      | -8      |
-| 60     | HIVE     | 6.8         | 15       | 19     | 0       | 15     | NEUTRAL      | +1      |
-| 61     | OPEN     | 6.5         | 2        | 1      | 11      | 0      | NEUTRAL      | -1      |
+| 1      | XLV      | 100.0       | 100      | 88     | N/A     | 93     | CONFIRMED    | 0       |
+| 2      | XLP      | 98.4        | 98       | 88     | N/A     | 92     | CONFIRMED    | 0       |
+| 3      | XLE      | 96.7        | 97       | 90     | N/A     | 87     | CONFIRMED    | 0       |
+| 4      | XLB      | 93.4        | 93       | 77     | N/A     | 83     | NEUTRAL      | +5      |
+| 5      | BIL      | 90.2        | 90       | 77     | N/A     | 75     | NEUTRAL      | +1      |
+| 6      | TSLA     | 80.8        | 87       | 60     | 76      | 91     | NEUTRAL      | +4      |
+| 7      | XLY      | 80.3        | 80       | 67     | N/A     | 82     | NEUTRAL      | -3      |
+| 8      | XLRE     | 77.0        | 77       | 69     | N/A     | 79     | NEUTRAL      | -3      |
+| 9      | XLI      | 75.4        | 75       | 72     | N/A     | 75     | NEUTRAL      | +2      |
+| 10     | AMZN     | 72.6        | 79       | 64     | 67      | 84     | NEUTRAL      | -3      |
+| 11     | SNDK     | 71.9        | 84       | 76     | 62      | 75     | NEUTRAL      | +4      |
+| 12     | XLK      | 70.5        | 70       | 76     | N/A     | 62     | NEUTRAL      | +1      |
+| 13     | RIOT     | 70.1        | 69       | 52     | 71      | 83     | NEUTRAL      | -5      |
+| 14     | IONQ     | 67.4        | 41       | 39     | 90      | 43     | NEUTRAL      | +11     |
+| 15     | IWM      | 67.2        | 67       | 68     | N/A     | 66     | NEUTRAL      | -3      |
+| 16     | INTC     | 67.2        | 62       | 71     | 71      | 47     | NEUTRAL      | +7      |
+| 17     | TLT      | 66.1        | 59       | 51     | 72      | 61     | NEUTRAL      | -3      |
+| 18     | AAPL     | 63.9        | 95       | 75     | 37      | 95     | NEUTRAL      | +2      |
+| 19     | MRVL     | 60.0        | 85       | 71     | 39      | 80     | NEUTRAL      | -2      |
+| 20     | SMH      | 58.7        | 66       | 77     | 53      | 57     | NEUTRAL      | +28     |
+| 21     | QCOM     | 58.3        | 61       | 48     | 56      | 69     | NEUTRAL      | -5      |
+| 22     | QBTS     | 58.2        | 16       | 15     | 94      | 19     | CONFLICT     | -1      |
+| 23     | AI       | 58.1        | 31       | 36     | 81      | 25     | CONFLICT     | +10     |
+| 24     | HYG      | 57.4        | 57       | 49     | N/A     | 63     | NEUTRAL      | -2      |
+| 25     | XLC      | 55.7        | 56       | 54     | N/A     | 58     | NEUTRAL      | -6      |
+| 26     | EOSE     | 55.2        | 5        | 7      | 98      | 8      | CONFLICT     | +4      |
+| 27     | GOOGL    | 55.1        | 43       | 37     | 66      | 46     | NEUTRAL      | -9      |
+| 28     | HIMS     | 53.2        | 23       | 33     | 79      | 20     | CONFLICT     | +22     |
+| 29     | LQD      | 52.5        | 52       | 43     | N/A     | 63     | NEUTRAL      | +9      |
+| 30     | TSM      | 52.1        | 72       | 78     | 35      | 64     | NEUTRAL      | +10     |
+| 31     | UNH      | 51.6        | 92       | 82     | 18      | 73     | CONFLICT     | -7      |
+| 32     | CPER     | 50.8        | 51       | 59     | N/A     | 46     | NEUTRAL      | +3      |
+| 33     | OPEN     | 50.2        | 2        | 1      | 91      | 1      | CONFLICT     | +28     |
+| 34     | SPY      | 50.0        | 74       | 70     | 30      | 75     | CONFLICT     | -6      |
+| 35     | NVDA     | 49.9        | 46       | 63     | 53      | 34     | NEUTRAL      | -9      |
+| 36     | NFLX     | 49.3        | 21       | 15     | 73      | 29     | CONFLICT     | +18     |
+| 37     | QQQ      | 48.5        | 64       | 68     | 35      | 62     | NEUTRAL      | +5      |
+| 38     | WULF     | 48.3        | 34       | 38     | 60      | 39     | NEUTRAL      | +17     |
+| 39     | SLV      | 47.7        | 25       | 24     | 67      | 29     | CONFLICT     | +14     |
+| 40     | RGTI     | 47.2        | 30       | 27     | 62      | 30     | NEUTRAL      | -3      |
+| 41     | XLF      | 43.7        | 89       | 73     | 6       | 79     | CONFLICT     | +2      |
+| 42     | CRWV     | 43.6        | 28       | 34     | 57      | 23     | NEUTRAL      | +15     |
+| 43     | AVGO     | 42.1        | 48       | 47     | 37      | 55     | NEUTRAL      | -4      |
+| 44     | XLU      | 41.1        | 82       | 70     | 6       | 79     | CONFLICT     | +1      |
+| 45     | GLD      | 40.9        | 39       | 39     | 42      | 42     | NEUTRAL      | -13     |
+| 46     | RKLB     | 40.7        | 54       | 58     | 29      | 52     | NEUTRAL      | -17     |
+| 47     | SMCI     | 39.5        | 44       | 50     | 35      | 34     | NEUTRAL      | +9      |
+| 48     | GOOG     | 39.5        | 36       | 33     | 42      | 45     | NEUTRAL      | -14     |
+| 49     | SMR      | 39.1        | 3        | 6      | 69      | 3      | CONFLICT     | -3      |
+| 50     | OKLO     | 38.9        | 7        | 8      | 66      | 12     | CONFLICT     | -3      |
+| 51     | CIFR     | 37.4        | 10       | 15     | 61      | 7      | NEUTRAL      | -7      |
+| 52     | BABA     | 35.5        | 26       | 21     | 43      | 34     | NEUTRAL      | -1      |
+| 53     | ARM      | 34.7        | 49       | 57     | 22      | 47     | NEUTRAL      | -17     |
+| 54     | ETHA     | 33.0        | 38       | 50     | 29      | 30     | NEUTRAL      | +4      |
+| 55     | IBIT     | 32.7        | 33       | 48     | 33      | 28     | NEUTRAL      | -14     |
+| 56     | IREN     | 31.5        | 8        | 17     | 51      | 5      | NEUTRAL      | +3      |
+| 57     | CLSK     | 29.4        | 11       | 15     | 45      | 10     | NEUTRAL      | -26     |
+| 58     | MSTR     | 28.0        | 20       | 33     | 35      | 11     | NEUTRAL      | -9      |
+| 59     | COIN     | 25.7        | 18       | 22     | 32      | 14     | NEUTRAL      | -7      |
+| 60     | MARA     | 15.7        | 15       | 19     | 17      | 15     | NEUTRAL      | -33     |
+| 61     | HIVE     | 7.2         | 13       | 15     | 2       | 14     | NEUTRAL      | -1      |
 | N/A    | AAPX     | N/A         | N/A      | N/A    | N/A     | N/A    | INSUFFICIENT | ·       |
 | N/A    | NVDU     | N/A         | N/A      | N/A    | N/A     | N/A    | INSUFFICIENT | ·       |
 | N/A    | NVDX     | N/A         | N/A      | N/A    | N/A     | N/A    | INSUFFICIENT | ·       |
 | N/A    | TSLL     | N/A         | N/A      | N/A    | N/A     | N/A    | INSUFFICIENT | ·       |
 | N/A    | ^GSPC    | N/A         | N/A      | N/A    | N/A     | N/A    | INSUFFICIENT | ·       |
 | N/A    | ^SKEW    | N/A         | N/A      | N/A    | N/A     | N/A    | INSUFFICIENT | ·       |
-| N/A    | ^VIX     | N/A         | N/A      | N/A    | 7       | N/A    | INSUFFICIENT | ·       |
+| N/A    | ^VIX     | N/A         | N/A      | N/A    | 5       | N/A    | INSUFFICIENT | ·       |
 | N/A    | ^VIX3M   | N/A         | N/A      | N/A    | N/A     | N/A    | INSUFFICIENT | ·       |
 | N/A    | ^VVIX    | N/A         | N/A      | N/A    | N/A     | N/A    | INSUFFICIENT | ·       |
 
@@ -89,70 +89,70 @@ _Pipeline knobs: mom×0.85 · conviction≥0.80_
 
 | Ticker   |   RS Rating |   Rel Str 63d | RS New-High   | Dual-Mom   |
 |:---------|------------:|--------------:|:--------------|:-----------|
-| SNDK     |          99 |         -50.4 | No            | above cash |
-| AAPL     |          97 |          11.3 | No            | above cash |
-| XLV      |          96 |           9.9 | No            | above cash |
-| MRVL     |          94 |         -22.2 | No            | above cash |
-| XLE      |          92 |           1.5 | No            | above cash |
-| RIOT     |          91 |          14.3 | No            | above cash |
-| XLP      |          89 |          11.1 | No            | above cash |
-| AMZN     |          88 |           6.1 | No            | above cash |
-| TSLA     |          86 |          22.1 | No            | below cash |
-| XLF      |          84 |           2.8 | No            | above cash |
-| XLY      |          83 |           9.1 | No            | above cash |
-| XLRE     |          81 |           4.2 | No            | above cash |
-| UNH      |          79 |          -6.4 | No            | above cash |
-| XLB      |          78 |           1   | No            | above cash |
-| XLU      |          76 |           8.3 | No            | above cash |
+| SNDK     |          99 |         -43.8 | No            | above cash |
+| MRVL     |          97 |         -18.5 | No            | above cash |
+| AAPL     |          96 |           9.9 | No            | above cash |
+| XLV      |          94 |           9.9 | No            | above cash |
+| XLE      |          92 |           2   | No            | above cash |
+| XLP      |          91 |          12.4 | No            | above cash |
+| RIOT     |          89 |           0.7 | No            | above cash |
+| TSLA     |          88 |          17   | No            | below cash |
+| AMZN     |          86 |           4.1 | No            | above cash |
+| XLB      |          84 |           3.8 | No            | above cash |
+| XLF      |          83 |           1.2 | No            | above cash |
+| XLY      |          81 |           8.1 | No            | below cash |
+| UNH      |          79 |          -4.8 | No            | above cash |
+| XLRE     |          78 |           4.2 | No            | above cash |
+| XLU      |          76 |           8.7 | No            | above cash |
 
 ## Option Skew — Extremes (top/bottom 8)
 
-_Board-wide: protection demand in its usual range across the board (typical name z -0.9 vs its own norm; 1 of 34 names at z +1 or more, 16 at −1 or less). Hedging arrows are measured net of this move._
+_Board-wide: protection demand in its usual range across the board (typical name z -0.5 vs its own norm; 5 of 31 names at z +1 or more, 8 at −1 or less). Hedging arrows are measured net of this move._
 
 | Ticker   | Group    | Tilt             |   Skew25 (vol pts) | 90-110   |   ATM IV % |   Skew/IV | Hedging            |    z | Flow        | Positioning   |
 |:---------|:---------|:-----------------|-------------------:|:---------|-----------:|----------:|:-------------------|-----:|:------------|:--------------|
-| SPY      | top 8    | put-skewed       |                4.9 | 11.2     |       14.6 |      0.34 | steady →           | -0.4 | Neutral +9  |               |
-| QQQ      | top 8    | put-skewed       |                5.6 | 11.3     |       22.8 |      0.25 | steady →           | -0.7 | Neutral +10 |               |
-| AAPL     | top 8    | put-skewed       |                3.7 | 8.1      |       21.4 |      0.17 | steady →           | -0.1 | Neutral +2  |               |
-| IBIT     | top 8    | put-skewed       |                6.6 | 7.7      |       47.7 |      0.14 | steady →           |  0.7 | Neutral -18 |               |
-| AMZN     | top 8    | put-skewed       |                3.6 | 5.6      |       33.2 |      0.11 | steady →           |  0.1 | Neutral +0  |               |
-| ETHA     | top 8    | put-skewed       |                5   | 4.9      |       57.7 |      0.09 | steady →           |  0.4 | Neutral +18 |               |
-| TSLA     | top 8    | put-skewed       |                3.5 | 3.9      |       42.6 |      0.08 | steady →           | -0.4 | Neutral +5  |               |
-| MSTR     | top 8    | put-skewed       |                6.3 | 5.3      |       86   |      0.07 | steady →           |  0.1 | Neutral +12 |               |
-| IONQ     | bottom 8 | call-skewed      |               -2   | -1.5     |       94.9 |     -0.02 | steady →           |  0.8 | Neutral +6  |               |
-| HIMS     | bottom 8 | call-skewed      |               -1.6 | -1.9     |       74.3 |     -0.02 | steady →           |  0.4 | Neutral +17 |               |
-| TLT      | bottom 8 | call-skewed      |               -0.2 | N/A      |       11.4 |     -0.02 | hedging building ↑ |  1.1 | Bull +54    |               |
-| OKLO     | bottom 8 | call-skewed      |               -0.5 | 0.1      |       80.5 |     -0.01 | steady →           |  0.1 | Neutral +5  |               |
-| BABA     | bottom 8 | call-skewed      |               -0.2 | N/A      |       44.1 |     -0    | steady →           |  0.2 | Neutral -8  |               |
-| NFLX     | bottom 8 | least put-skewed |                0.3 | 2.2      |       34.6 |      0.01 | steady →           | -0.5 | Neutral -13 |               |
-| SNDK     | bottom 8 | least put-skewed |                1   | 4.8      |       95.2 |      0.01 | steady →           | -0.8 | Neutral -13 |               |
-| INTC     | bottom 8 | least put-skewed |                1.1 | 0.7      |       65.5 |      0.02 | steady →           | -0.4 | Neutral +9  |               |
+| SPY      | top 8    | put-skewed       |                5.1 | 11.7     |       14.5 |      0.35 | steady →           | -0.4 | Neutral +3  |               |
+| IBIT     | top 8    | put-skewed       |               21.3 | 16.4     |       73   |      0.29 | hedging building ↑ |  4.1 | Neutral +9  |               |
+| QQQ      | top 8    | put-skewed       |                6.4 | 12.5     |       23   |      0.28 | steady →           |  0.1 | Neutral -4  |               |
+| MSTR     | top 8    | put-skewed       |               22.6 | 12.5     |      109.2 |      0.21 | hedging building ↑ |  2.2 | Neutral -5  |               |
+| AAPL     | top 8    | put-skewed       |                4.1 | 8.3      |       22.4 |      0.18 | steady →           | -0.2 | Neutral +5  |               |
+| ETHA     | top 8    | put-skewed       |               10.7 | 8.7      |       71.5 |      0.15 | hedging building ↑ |  2.4 | Neutral -8  |               |
+| COIN     | top 8    | put-skewed       |               11.4 | 9.2      |       86.4 |      0.13 | hedging building ↑ |  1.9 | Neutral +0  |               |
+| WULF     | top 8    | put-skewed       |               10.8 | 8.4      |       94   |      0.12 | hedging building ↑ |  1.5 | Neutral +14 |               |
+| RGTI     | bottom 8 | call-skewed      |               -6.7 | -4.6     |      108.4 |     -0.06 | steady →           |  0.7 | Neutral -19 |               |
+| TLT      | bottom 8 | call-skewed      |               -0.2 | N/A      |       11.9 |     -0.02 | steady →           |  0.7 | Neutral +1  |               |
+| SLV      | bottom 8 | least put-skewed |                0.3 | 1.4      |       46.6 |      0.01 | hedging easing ↓   | -1.6 | Neutral +8  |               |
+| BABA     | bottom 8 | least put-skewed |                0.5 | N/A      |       43.4 |      0.01 | steady →           |  0.2 | Neutral -5  |               |
+| GLD      | bottom 8 | least put-skewed |                0.5 | 1.7      |       26.3 |      0.02 | hedging easing ↓   | -1.2 | Neutral +10 |               |
+| IREN     | bottom 8 | least put-skewed |                2.3 | 2.6      |      117.5 |      0.02 | hedging easing ↓   | -1.1 | Neutral -5  |               |
+| GOOGL    | bottom 8 | put-skewed       |                1.1 | 3.4      |       33.9 |      0.03 | steady →           | -0.6 | Neutral +6  |               |
+| UNH      | bottom 8 | put-skewed       |                1.4 | 4.8      |       34.4 |      0.04 | hedging easing ↓   | -1.6 | Bull +24    | speculative   |
 
-_34 of 52 tickers had a fittable smile. Skew25 = how much more an out-of-the-money put costs than the matching out-of-the-money call, in vol points, at a constant 30-day tenor, re-derived from bid/ask mids (Yahoo's own IV field is not used). Positive = puts richer, the normal state — so read the *ranking*, not the level. Tilt is by sign: call-skewed = Skew/IV below 0; least put-skewed = 0 to 0.02; put-skewed above. Hedging = tonight's Skew/IV against the name's own previous 20 sessions (z = standard deviations from that average), net of the typical name's move tonight (the Board-wide line above): building when z is at least +1, easing at −1 or below, else steady; n/a until 10 prior sessions exist. It describes protection demand, not a price forecast._
+_31 of 52 tickers had a fittable smile. Skew25 = how much more an out-of-the-money put costs than the matching out-of-the-money call, in vol points, at a constant 30-day tenor, re-derived from bid/ask mids (Yahoo's own IV field is not used). Positive = puts richer, the normal state — so read the *ranking*, not the level. Tilt is by sign: call-skewed = Skew/IV below 0; least put-skewed = 0 to 0.02; put-skewed above. Hedging = tonight's Skew/IV against the name's own previous 20 sessions (z = standard deviations from that average), net of the typical name's move tonight (the Board-wide line above): building when z is at least +1, easing at −1 or below, else steady; n/a until 10 prior sessions exist. It describes protection demand, not a price forecast._
 
 ## Mega-Cap Tech Skew
 
-| Ticker   |   Skew25 (vol pts) |   90-110 |   ATM IV % |   Skew/IV | Rank     | Read           | Hedging   |    z | Flow       | Positioning   |
-|:---------|-------------------:|---------:|-----------:|----------:|:---------|:---------------|:----------|-----:|:-----------|:--------------|
-| NVDA     |                2.2 |      2.7 |       52.8 |      0.04 | 24 of 34 | put-skewed     | steady →  | -0.6 | Neutral -7 |               |
-| AAPL     |                3.7 |      8.1 |       21.4 |      0.17 | 3 of 34  | steep put skew | steady →  | -0.1 | Neutral +2 |               |
-| AMZN     |                3.6 |      5.6 |       33.2 |      0.11 | 5 of 34  | steep put skew | steady →  |  0.1 | Neutral +0 |               |
-| GOOGL    |                0.7 |      3.3 |       33.8 |      0.02 | 26 of 34 | put-skewed     | steady →  | -0.4 | Neutral -2 |               |
-| TSLA     |                3.5 |      3.9 |       42.6 |      0.08 | 7 of 34  | steep put skew | steady →  | -0.4 | Neutral +5 |               |
-| AVGO     |                2.5 |      2.2 |       53.8 |      0.05 | 20 of 34 | put-skewed     | steady →  | -0.5 | Neutral +5 |               |
+| Ticker   |   Skew25 (vol pts) |   90-110 |   ATM IV % |   Skew/IV | Rank     | Read           | Hedging   |    z | Flow        | Positioning   |
+|:---------|-------------------:|---------:|-----------:|----------:|:---------|:---------------|:----------|-----:|:------------|:--------------|
+| NVDA     |                3.3 |      3.8 |       53.6 |      0.06 | 16 of 31 | put-skewed     | steady →  | -0.5 | Neutral +18 |               |
+| AAPL     |                4.1 |      8.3 |       22.4 |      0.18 | 5 of 31  | steep put skew | steady →  | -0.2 | Neutral +5  |               |
+| AMZN     |                3.1 |      5.4 |       33.4 |      0.09 | 11 of 31 | put-skewed     | steady →  | -0.8 | Neutral -10 |               |
+| GOOGL    |                1.1 |      3.4 |       33.9 |      0.03 | 25 of 31 | put-skewed     | steady →  | -0.6 | Neutral +6  |               |
+| TSLA     |                3.5 |      4.5 |       44.4 |      0.08 | 13 of 31 | put-skewed     | steady →  | -0.8 | Neutral +2  |               |
+| AVGO     |                5.3 |      5.2 |       54.6 |      0.1  | 10 of 31 | put-skewed     | steady →  |  0.2 | Neutral -6  |               |
 
-_Mega-cap tech: 6 of 6 fitted · median Skew/IV 0.06 vs 0.05 for the other names · richer downside protection than the rest of the board · steepest: AAPL, AMZN, TSLA._
+_Mega-cap tech: 6 of 6 fitted · median Skew/IV 0.09 vs 0.06 for the other names · richer downside protection than the rest of the board · steepest: AAPL · flattest: GOOGL._
 
 _Flow = premium-weighted flow score: 100 × (bought calls + sold puts − sold calls − bought puts) ÷ total out-of-the-money premium, sides estimated from the last trade against bid/ask (a last trade outside the closing quote is left unsigned); Bull at +20 or more, Bear at −20 or less. Positioning: defensive = hedging building with Bear flow; speculative = hedging easing with Bull flow; blank otherwise. Positioning describes what is being hedged and flowed tonight. It is not a price forecast._
 
 ## Stretch & Reversal Watch (experimental)
 
-| Watch             | Tonight                                                                                 | Backtest (before live)                                       | Live since 2026-11-06                      |
-|:------------------|:----------------------------------------------------------------------------------------|:-------------------------------------------------------------|:-------------------------------------------|
-| hedging unwinding | none                                                                                    | 194 flags · +1.6% vs avg name · 59% beat it                  | 7 flags · -1.9% vs avg name · 43% beat it  |
-| stretched up      | none                                                                                    | 595 flags · -1.5% vs avg name · 41% beat it                  | 65 flags · -2.1% vs avg name · 46% beat it |
-| washed out        | none                                                                                    | 118 flags · -0.1% vs avg name · 57% beat it (no edge so far) | 17 flags · +2.0% vs avg name · 65% beat it |
-| puts closing      | AAPL (nan% puts), AMZN (nan% puts), ARM (nan% puts), AVGO (nan% puts), BABA (nan% puts) | 819 flags · +0.7% vs avg name · 55% beat it (to 2026-11-16)  | none resolved yet (counts from 2026-11-16) |
+| Watch             | Tonight                                                                           | Backtest (before live)                                       | Live since 2026-11-06                      |
+|:------------------|:----------------------------------------------------------------------------------|:-------------------------------------------------------------|:-------------------------------------------|
+| hedging unwinding | UNH (z -1.6), SLV (z -1.6)                                                        | 194 flags · +1.6% vs avg name · 59% beat it                  | 8 flags · -3.7% vs avg name · 38% beat it  |
+| stretched up      | RGTI (+58%), QBTS (+56%), IONQ (+54%), EOSE (+44%), CIFR (+34%)                   | 595 flags · -1.5% vs avg name · 41% beat it                  | 65 flags · -2.1% vs avg name · 46% beat it |
+| washed out        | IBIT (-13%)                                                                       | 118 flags · -0.1% vs avg name · 57% beat it (no edge so far) | 17 flags · +2.0% vs avg name · 65% beat it |
+| puts closing      | SMR (99% puts), CRWV (98% puts), UNH (90% puts), BABA (81% puts), AAPL (81% puts) | 819 flags · +0.7% vs avg name · 55% beat it (to 2026-11-16)  | none resolved yet (counts from 2026-11-16) |
 
 _Experimental, not proven. Hedging unwinding = tonight's Skew/IV at z -1.5 or lower against the name's own norm, net of the board (as the Hedging column): protection being sold off. Stretched up = price up 5% or more over the last 5 sessions. Washed out = down 5% or more with hedging at z +2 or more on its own norm. Puts closing = the fifth of names where puts made up most of the out-of-the-money positions closed in the previous session (volume matched against the drop in open interest): protection taken off. The record columns score each past flag 5 sessions later against the average name that night (prices from the option chains' implied forwards). The backtest is in-sample: the thresholds were picked on that same history, so it flatters the flags; the live column counts only flags raised since this block was added and is the one that matters. If the live record does not hold up, the block goes. Not a price forecast._
 
@@ -164,325 +164,364 @@ _Experimental, not proven. Hedging unwinding = tonight's Skew/IV at z -1.5 or lo
 
 |   Rank | Ticker   |   Premium Ratio |   Premium Ratio All |   Total Call Premium |   Total Put Premium |   Net Signed Premium |   Close Price | 1-Day Return   | 1-Week Return   | % Close to MA20   | % Close to MA50   | % Close to High   | % Close to Low   |   52 Week High |   52 Week Low |   MA20 |   MA50 |
 |-------:|:---------|----------------:|--------------------:|---------------------:|--------------------:|---------------------:|--------------:|:---------------|:----------------|:------------------|:------------------|:------------------|:-----------------|---------------:|--------------:|-------:|-------:|
-|      1 | RIOT     |            9.91 |               10.09 |           10,029,186 |           1,012,402 |            8,221,277 |         20.71 | 4.12%          | 27.60%          | 18.43%            | 21.60%            | -31.70%           | 80.09%           |          30.32 |         11.5  |  17.49 |  17.03 |
-|      2 | RGTI     |            7.7  |                4.47 |              877,108 |             113,837 |               61,235 |         10.36 | 4.44%          | 44.69%          | 8.30%             | -12.76%           | -65.70%           | 50.80%           |          30.2  |          6.87 |   9.57 |  11.87 |
-|      3 | CLSK     |            5.86 |                3.51 |              627,482 |             107,086 |               37,577 |          5.81 | 7.79%          | 18.81%          | -2.50%            | -32.26%           | -69.69%           | 31.30%           |          19.17 |          4.43 |   5.96 |   8.58 |
-|      4 | TLT      |            5.64 |                1.44 |            5,106,434 |             905,582 |            3,253,086 |         79.8  | -0.10%         | -2.03%          | -1.32%            | -0.31%            | -12.17%           | 4.41%            |          90.86 |         76.43 |  80.86 |  80.05 |
-|      5 | IONQ     |            4.74 |                4.29 |            2,109,430 |             444,981 |              157,375 |         28.79 | 3.23%          | 38.95%          | 5.05%             | -12.71%           | -60.91%           | 41.96%           |          73.65 |         20.28 |  27.41 |  32.98 |
-|      6 | AMZN     |            3.37 |                3.7  |           55,347,502 |          16,418,128 |              305,908 |        262.47 | -0.00%         | 6.34%           | 0.93%             | 2.73%             | -8.61%            | 33.91%           |         287.2  |        196    | 260.05 | 255.51 |
-|      7 | GOOGL    |            3.16 |                1.37 |           33,355,811 |          10,567,341 |             -884,650 |        291.63 | -2.78%         | 9.93%           | 2.33%             | -6.95%            | -28.63%           | 11.00%           |         408.61 |        262.73 | 285    | 313.42 |
-|      8 | QCOM     |            3.09 |               51.09 |            3,599,017 |           1,165,376 |              381,715 |        166.6  | -2.38%         | 11.11%          | -0.83%            | -4.69%            | -35.90%           | 36.57%           |         259.92 |        121.99 | 167.99 | 174.8  |
-|      9 | GLD      |            2.65 |                0.14 |           19,630,537 |           7,410,567 |              -53,643 |        335.41 | 1.45%          | 3.88%           | -3.73%            | -8.29%            | -34.19%           | 6.83%            |         509.7  |        313.96 | 348.4  | 365.74 |
-|     10 | GOOG     |            2.45 |                1.42 |           14,460,008 |           5,890,151 |              415,911 |        288.49 | -2.73%         | 9.28%           | 2.09%             | -7.10%            | -28.67%           | 10.66%           |         404.47 |        260.69 | 282.59 | 310.54 |
-|     11 | TSLA     |            2.42 |                3.17 |          134,146,774 |          55,372,796 |            9,018,888 |        424.59 | 0.03%          | 22.78%          | 10.28%            | 11.52%            | -14.88%           | 42.78%           |         498.83 |        297.38 | 385.01 | 380.73 |
-|     12 | SNDK     |            2.23 |                0.44 |           43,324,249 |          19,431,146 |           -8,227,949 |         90.07 | -4.05%         | 13.67%          | -8.70%            | -40.35%           | -69.40%           | 283.89%          |         294.3  |         23.46 |  98.65 | 151    |
-|     13 | INTC     |            2.22 |                2.09 |           20,408,707 |           9,207,618 |            2,653,555 |         60.5  | -3.26%         | 17.98%          | 5.35%             | -27.31%           | -57.50%           | 73.10%           |         142.35 |         34.95 |  57.43 |  83.23 |
-|     14 | NVDA     |            2.09 |                1.12 |          178,274,698 |          85,333,538 |          -19,751,771 |        151.72 | -3.16%         | 20.86%          | -6.17%            | -23.35%           | -37.66%           | 21.86%           |         243.37 |        124.5  | 161.7  | 197.93 |
-|     15 | RKLB     |            1.99 |                2.52 |            4,022,814 |           2,018,851 |              579,200 |         58.56 | 0.64%          | 28.93%          | 7.33%             | -1.34%            | -61.22%           | 41.11%           |         151    |         41.5  |  54.56 |  59.35 |
-|     16 | AVGO     |            1.88 |                1.33 |           25,615,901 |          13,634,917 |            1,899,656 |        340.36 | -0.44%         | 11.81%          | 4.19%             | 0.61%             | -31.24%           | 22.43%           |         495    |        278    | 326.66 | 338.29 |
-|     16 | ARM      |            1.88 |                0.11 |            6,485,792 |           3,445,040 |              999,887 |        173.82 | -3.15%         | 14.21%          | -2.38%            | -22.78%           | -61.60%           | 73.79%           |         452.7  |        100.02 | 178.05 | 225.11 |
-|     18 | BABA     |            1.75 |                1.22 |            1,624,387 |             925,622 |             -192,164 |         88.24 | -0.35%         | 8.83%           | -5.06%            | -12.61%           | -51.28%           | 8.99%            |         181.1  |         80.96 |  92.94 | 100.97 |
-|     19 | MRVL     |            1.71 |                2.4  |           38,288,775 |          22,442,280 |            5,492,545 |        153.92 | 0.16%          | 25.88%          | 4.91%             | -25.56%           | -53.34%           | 117.74%          |         329.88 |         70.69 | 146.71 | 206.78 |
-|     20 | NFLX     |            1.65 |                1.17 |            3,222,119 |           1,951,535 |             -656,953 |         60.2  | -1.34%         | 6.12%           | -1.91%            | -7.76%            | -44.75%           | 6.44%            |         108.95 |         56.56 |  61.37 |  65.26 |
-|     21 | SLV      |            1.56 |                1.73 |            4,502,758 |           2,888,417 |              941,690 |         40.25 | 3.15%          | 8.87%           | -4.64%            | -16.49%           | -63.35%           | 16.73%           |         109.83 |         34.48 |  42.21 |  48.2  |
-|     22 | IBIT     |            1.31 |                1.88 |            6,246,157 |           4,757,833 |           -1,957,332 |         33.72 | -1.37%         | 2.12%           | -10.12%           | -21.49%           | -39.35%           | 4.23%            |          55.6  |         32.35 |  37.52 |  42.95 |
-|     23 | MSTR     |            1.28 |                1.47 |           15,187,417 |          11,886,189 |            3,186,630 |         83.97 | -1.66%         | 7.93%           | -16.94%           | -35.44%           | -57.68%           | 19.33%           |         198.4  |         70.37 | 101.1  | 130.06 |
-|     24 | COIN     |            1.25 |                0.02 |            4,730,777 |           3,794,142 |             -489,546 |        108.1  | -1.36%         | 6.01%           | -9.37%            | -29.21%           | -62.04%           | 13.93%           |         284.74 |         94.88 | 119.28 | 152.69 |
-|     24 | WULF     |            1.25 |                0.86 |            2,089,412 |           1,674,652 |             -337,201 |         13.06 | 2.43%          | 32.59%          | 11.85%            | 2.54%             | -56.23%           | 44.31%           |          29.84 |          9.05 |  11.68 |  12.74 |
-|     26 | IREN     |            1.21 |                1.16 |            3,350,710 |           2,766,345 |             -106,586 |         16.26 | 3.04%          | 37.56%          | -3.11%            | -39.29%           | -77.00%           | 43.35%           |          70.71 |         11.34 |  16.78 |  26.79 |
-|     27 | TSM      |            1.13 |                4.16 |            9,160,317 |           8,113,848 |            1,612,307 |        370.61 | -2.04%         | 16.28%          | -0.06%            | -10.13%           | -23.97%           | 34.73%           |         487.47 |        275.08 | 370.82 | 412.37 |
-|     28 | UNH      |            0.99 |                0.91 |            7,345,156 |           7,421,697 |              921,449 |        359.25 | 2.47%          | 5.71%           | -3.94%            | -6.63%            | -22.18%           | 40.35%           |         461.62 |        255.97 | 374    | 384.76 |
-|     29 | AAPL     |            0.93 |                1.4  |           19,629,398 |          21,126,932 |              752,568 |        350.95 | -0.07%         | 2.45%           | -0.08%            | 1.93%             | -2.74%            | 44.17%           |         360.83 |        243.42 | 351.22 | 344.3  |
-|     30 | SPY      |            0.89 |                0.17 |          127,000,880 |         142,183,211 |           23,562,969 |        738.86 | -0.03%         | 7.11%           | 0.43%             | -2.17%            | -5.47%            | 17.41%           |         781.62 |        629.28 | 735.71 | 755.25 |
-|     31 | CRWV     |            0.86 |                0.77 |           16,050,538 |          18,727,583 |           -3,935,929 |         52.11 | 2.12%          | 31.89%          | 7.72%             | -17.22%           | -62.31%           | 39.33%           |         138.25 |         37.4  |  48.37 |  62.95 |
-|     32 | QQQ      |            0.76 |                0.28 |          170,355,979 |         223,447,958 |           40,179,540 |        666.26 | -0.56%         | 9.50%           | 0.89%             | -5.01%            | -12.66%           | 19.92%           |         762.86 |        555.6  | 660.39 | 701.41 |
-|     33 | SMH      |            0.68 |                1.13 |           14,353,116 |          21,110,984 |            6,849,640 |        455.42 | -2.51%         | 13.84%          | -1.35%            | -14.17%           | -32.21%           | 34.72%           |         671.83 |        338.06 | 461.64 | 530.61 |
-|     34 | ^VIX     |            0.27 |                0.51 |           24,764,747 |           6,626,385 |                    0 |         18.38 | -4.57%         | -30.95%         | -23.00%           | -6.86%            | -54.08%           | 37.37%           |          40.03 |         13.38 |  23.87 |  19.73 |
-|     35 | XLF      |            0.26 |                0.42 |              257,227 |             971,938 |              135,154 |         57.21 | 0.65%          | 4.84%           | 0.03%             | 2.25%             | -4.71%            | 20.01%           |          60.04 |         47.67 |  57.19 |  55.95 |
+|      1 | QBTS     |           10.63 |               10.24 |            3,901,482 |             366,917 |             -109,928 |         10.64 | 13.43%         | 45.55%          | 21.21%            | -8.22%            | -67.15%           | 75.14%           |          32.39 |          6.07 |   8.78 |  11.59 |
+|      2 | IONQ     |            7.25 |                6.3  |           10,837,288 |           1,495,084 |              143,171 |         34.64 | 20.32%         | 48.41%          | 25.23%            | 5.54%             | -52.97%           | 70.81%           |          73.65 |         20.28 |  27.66 |  32.82 |
+|      3 | TLT      |            5.66 |                0.84 |            4,660,625 |             823,677 |               53,227 |         79.87 | 0.09%          | -2.23%          | -1.11%            | -0.21%            | -12.10%           | 4.50%            |          90.86 |         76.43 |  80.77 |  80.04 |
+|      4 | NFLX     |            4.08 |                0.02 |            4,313,931 |           1,057,860 |           -1,159,350 |         59.78 | -0.70%         | 2.89%           | -2.07%            | -8.07%            | -45.13%           | 5.69%            |         108.95 |         56.56 |  61.04 |  65.03 |
+|      5 | TSLA     |            4.03 |                2.8  |          162,795,167 |          40,366,211 |            4,039,907 |        424.76 | 0.04%          | 10.20%          | 9.76%             | 11.30%            | -14.85%           | 42.83%           |         498.83 |        297.38 | 386.99 | 381.62 |
+|      6 | SLV      |            3.83 |                0.03 |            8,883,244 |           2,320,425 |              865,014 |         41.53 | 3.18%          | 6.73%           | -0.94%            | -13.24%           | -62.19%           | 20.45%           |         109.83 |         34.48 |  41.93 |  47.87 |
+|      7 | GOOGL    |            3.62 |                3.81 |           19,145,622 |           5,284,199 |            1,485,035 |        291.71 | 0.03%          | 3.41%           | 2.30%             | -6.65%            | -28.61%           | 11.03%           |         408.61 |        262.73 | 285.14 | 312.49 |
+|      8 | AMZN     |            3.45 |                2.55 |           29,242,318 |           8,471,872 |           -3,812,529 |        258.78 | -1.41%         | 1.33%           | -0.35%            | 1.21%             | -9.90%            | 32.03%           |         287.2  |        196    | 259.69 | 255.7  |
+|      9 | RIOT     |            3.37 |                9.03 |            4,269,480 |           1,268,677 |             -103,237 |         20.41 | -1.45%         | 19.01%          | 15.06%            | 20.44%            | -32.68%           | 77.48%           |          30.32 |         11.5  |  17.74 |  16.95 |
+|     10 | INTC     |            3.34 |                0.04 |           19,754,040 |           5,920,381 |           -2,860,621 |         63.06 | 4.23%          | 5.70%           | 9.35%             | -23.13%           | -55.70%           | 80.43%           |         142.35 |         34.95 |  57.67 |  82.04 |
+|     11 | CIFR     |            3.15 |                2.28 |            1,354,842 |             430,776 |              -13,406 |          7.39 | 4.97%          | 19.19%          | 14.99%            | -22.31%           | -75.48%           | 51.12%           |          30.14 |          4.89 |   6.43 |   9.51 |
+|     12 | QCOM     |            3.03 |                0.01 |            2,112,126 |             696,003 |             -154,992 |        169.03 | 1.46%          | 2.21%           | 0.75%             | -2.99%            | -34.97%           | 38.56%           |         259.92 |        121.99 | 167.78 | 174.24 |
+|     13 | IREN     |            2.59 |                1.82 |            3,976,352 |           1,533,375 |             -264,065 |         16.3  | 0.25%          | 11.34%          | -1.29%            | -37.72%           | -76.95%           | 43.70%           |          70.71 |         11.34 |  16.51 |  26.17 |
+|     14 | RGTI     |            2.34 |                5.72 |            1,973,776 |             843,328 |             -539,655 |         12.03 | 16.12%         | 48.61%          | 25.22%            | 1.99%             | -60.17%           | 75.11%           |          30.2  |          6.87 |   9.61 |  11.8  |
+|     15 | SNDK     |            2.3  |                0.21 |           54,459,243 |          23,706,550 |           -2,975,932 |        101.12 | 12.27%         | 15.29%          | 4.01%             | -31.90%           | -65.64%           | 326.49%          |         294.3  |         23.71 |  97.22 | 148.48 |
+|     16 | CRWV     |            2.21 |                1.52 |           17,493,873 |           7,913,654 |             -338,804 |         54.62 | 4.82%          | 13.01%          | 12.19%            | -12.34%           | -60.49%           | 46.04%           |         138.25 |         37.4  |  48.68 |  62.31 |
+|     17 | SMH      |            2.2  |                0.27 |           29,428,475 |          13,373,986 |           -8,409,681 |        469.17 | 3.02%          | 1.95%           | 2.02%             | -11.14%           | -30.17%           | 38.78%           |         671.83 |        338.06 | 459.88 | 527.96 |
+|     18 | GOOG     |            2.19 |                2.54 |            8,328,650 |           3,806,933 |              696,559 |        287.74 | -0.26%         | 2.94%           | 1.81%             | -7.06%            | -28.86%           | 10.38%           |         404.47 |        260.69 | 282.62 | 309.6  |
+|     19 | NVDA     |            2.13 |                0.27 |          141,011,385 |          66,223,466 |           36,504,838 |        150.57 | -0.76%         | -8.77%          | -5.43%            | -23.35%           | -38.13%           | 20.94%           |         243.37 |        124.5  | 159.22 | 196.43 |
+|     20 | BABA     |            2.02 |                0    |            2,155,459 |           1,069,315 |             -170,984 |         87.26 | -1.11%         | 1.42%           | -5.19%            | -13.17%           | -51.82%           | 7.78%            |         181.1  |         80.96 |  92.04 | 100.5  |
+|     21 | TSM      |            2    |               10.89 |            8,365,591 |           4,185,135 |           -1,881,130 |        376.05 | 1.47%          | 3.42%           | 1.68%             | -8.50%            | -22.86%           | 36.71%           |         487.47 |        275.08 | 369.83 | 410.96 |
+|     22 | GLD      |            1.99 |                0.13 |           35,059,676 |          17,610,269 |            5,071,399 |        342.82 | 2.21%          | 2.94%           | -1.18%            | -6.01%            | -32.74%           | 9.19%            |         509.7  |        313.96 | 346.92 | 364.73 |
+|     23 | AVGO     |            1.79 |                2.94 |           24,484,537 |          13,656,303 |           -2,150,843 |        344.08 | 1.09%          | 9.74%           | 5.03%             | 1.78%             | -30.49%           | 23.77%           |         495    |        278    | 327.59 | 338.07 |
+|     24 | MRVL     |            1.77 |                0.51 |           16,354,281 |           9,240,047 |             -165,585 |        161.45 | 4.89%          | 11.54%          | 9.98%             | -21.16%           | -51.06%           | 128.39%          |         329.88 |         70.69 | 146.79 | 204.79 |
+|     25 | ETHA     |            1.46 |                1.21 |            3,036,522 |           2,078,985 |             -399,526 |         36.45 | -3.55%         | -6.51%          | -12.31%           | -27.67%           | -53.43%           | 5.42%            |          78.27 |         34.58 |  41.57 |  50.4  |
+|     26 | AAPL     |            1.3  |                1.26 |           29,405,548 |          22,674,973 |            2,466,716 |        346.85 | -1.17%         | -0.64%          | -1.21%            | 0.68%             | -3.87%            | 42.49%           |         360.83 |        243.42 | 351.08 | 344.5  |
+|     27 | RKLB     |            1.23 |                0.02 |            2,654,715 |           2,150,564 |              590,577 |         60.13 | 2.68%          | 21.16%          | 9.43%             | 1.66%             | -60.18%           | 42.76%           |         151    |         42.12 |  54.95 |  59.15 |
+|     28 | COIN     |            1.02 |                0.01 |           13,186,539 |          12,891,023 |              -53,304 |         97.38 | -9.92%         | -10.48%         | -16.47%           | -35.37%           | -65.80%           | 2.63%            |         284.74 |         94.88 | 116.57 | 150.68 |
+|     29 | MSTR     |            0.86 |                0.34 |           54,728,330 |          63,501,506 |           -6,139,569 |         70.96 | -15.49%        | -15.92%         | -27.24%           | -44.67%           | -64.23%           | 2.37%            |         198.4  |         69.32 |  97.52 | 128.24 |
+|     30 | QQQ      |            0.75 |                0.78 |          184,797,252 |         246,594,153 |          -19,265,199 |        672.16 | 0.89%          | 3.25%           | 1.93%             | -3.98%            | -11.89%           | 20.98%           |         762.86 |        555.6  | 659.4  | 700.03 |
+|     31 | IBIT     |            0.74 |                0.18 |           30,835,439 |          41,580,074 |            6,847,882 |         29.67 | -12.01%        | -14.30%         | -19.23%           | -30.33%           | -46.64%           | 2.74%            |          55.6  |         28.88 |  36.73 |  42.59 |
+|     32 | MARA     |            0.71 |                0.58 |            1,109,485 |           1,572,242 |              -66,318 |          5.82 | -8.92%         | 4.30%           | -7.01%            | -26.48%           | -64.58%           | 18.29%           |          16.43 |          4.92 |   6.26 |   7.92 |
+|     33 | SPY      |            0.52 |                5.9  |           93,753,106 |         181,714,216 |            7,560,131 |        739.18 | 0.04%          | 2.34%           | 0.66%             | -2.05%            | -5.43%            | 17.46%           |         781.62 |        629.28 | 734.33 | 754.68 |
+|     34 | ARM      |            0.43 |                0.01 |            4,914,959 |          11,532,364 |            2,236,391 |        179.63 | 3.34%          | 1.68%           | 1.23%             | -19.10%           | -60.32%           | 79.59%           |         452.7  |        100.02 | 177.45 | 222.05 |
+|     35 | UNH      |            0.38 |                0.29 |            3,008,200 |           7,861,601 |            2,555,886 |        362.97 | 1.04%          | 8.00%           | -2.34%            | -5.62%            | -21.37%           | 41.80%           |         461.62 |        255.97 | 371.68 | 384.6  |
+|     36 | ^VIX     |            0.16 |                1.29 |           41,283,729 |           6,501,040 |              707,335 |         18.46 | 0.44%          | -29.97%         | -21.06%           | -6.72%            | -53.88%           | 37.97%           |          40.03 |         13.38 |  23.39 |  19.79 |
+|     37 | XLF      |            0.05 |                0.08 |              912,887 |          20,277,747 |           -2,271,689 |         56.6  | -1.07%         | 1.71%           | -0.81%            | 1.08%             | -5.73%            | 18.73%           |          60.04 |         47.67 |  57.06 |  55.99 |
 
 ## T2 — Premium Ratio Leaderboard (all strikes, call subtotal ≥ $1,000,000)
 
 |   Rank | Ticker   |   Premium Ratio |   Call Volume |   Call Premium |   Put Volume |   Put Premium |
 |-------:|:---------|----------------:|--------------:|---------------:|-------------:|--------------:|
-|      1 | QCOM     |           51.09 |         5,400 |     27,945,000 |        1,518 |       546,979 |
-|      2 | RIOT     |           10.09 |       123,846 |      7,588,710 |       12,098 |       752,390 |
-|      3 | IONQ     |            4.29 |         5,941 |      1,192,690 |          923 |       277,740 |
-|      4 | TSM      |            4.16 |         2,462 |     12,011,200 |        2,929 |     2,889,178 |
-|      5 | AMZN     |            3.7  |        41,885 |     29,054,154 |       13,298 |     7,857,106 |
-|      6 | TSLA     |            3.17 |       174,432 |     70,163,642 |      127,960 |    22,147,766 |
-|      7 | RKLB     |            2.52 |         8,902 |      1,823,505 |        1,825 |       723,634 |
-|      8 | MRVL     |            2.4  |        52,643 |     25,595,178 |       21,629 |    10,676,627 |
-|      9 | INTC     |            2.09 |        65,473 |     10,292,027 |       37,555 |     4,913,783 |
-|     10 | SMCI     |            2.05 |         5,171 |      1,011,614 |        1,516 |       493,686 |
-|     11 | IBIT     |            1.88 |        25,749 |      4,210,362 |       26,114 |     2,235,805 |
-|     12 | SLV      |            1.73 |        16,427 |      2,352,724 |        8,288 |     1,359,044 |
-|     13 | MSTR     |            1.47 |        25,213 |      7,048,076 |       28,884 |     4,806,462 |
-|     14 | TLT      |            1.44 |        53,635 |      4,074,969 |       18,940 |     2,836,801 |
-|     15 | GOOG     |            1.42 |         9,176 |      6,790,024 |       14,361 |     4,793,158 |
-|     16 | AAPL     |            1.4  |         3,397 |     15,396,154 |       48,478 |    10,963,897 |
-|     17 | GOOGL    |            1.37 |        22,989 |     14,145,664 |       46,638 |    10,321,502 |
-|     18 | AVGO     |            1.33 |         4,769 |      9,587,890 |        2,643 |     7,224,212 |
-|     19 | NFLX     |            1.17 |         8,736 |      1,542,311 |       12,197 |     1,315,698 |
-|     20 | IREN     |            1.16 |        11,851 |      1,668,548 |       16,705 |     1,436,902 |
-|     21 | SMH      |            1.13 |         4,116 |      7,435,796 |        4,388 |     6,554,423 |
-|     22 | NVDA     |            1.12 |       208,847 |     60,762,263 |      212,917 |    54,475,922 |
-|     23 | UNH      |            0.91 |         8,151 |      3,952,770 |        5,444 |     4,353,098 |
-|     24 | WULF     |            0.86 |        25,981 |      1,385,049 |       26,412 |     1,615,640 |
-|     25 | CRWV     |            0.77 |        44,224 |     10,452,691 |       37,102 |    13,526,154 |
-|     26 | ^VIX     |            0.51 |       128,859 |     11,956,377 |      111,112 |    23,426,936 |
-|     27 | SNDK     |            0.44 |        33,337 |     19,739,723 |        3,484 |    44,566,455 |
-|     28 | QQQ      |            0.28 |       277,339 |     64,019,220 |      847,423 |   225,238,821 |
-|     29 | SPY      |            0.17 |       460,661 |     46,086,991 |    1,770,644 |   274,525,860 |
-|     30 | GLD      |            0.14 |        26,179 |     10,924,565 |        8,910 |    77,729,310 |
-|     31 | ARM      |            0.11 |         2,298 |      5,328,970 |        2,612 |    48,984,120 |
-|     32 | COIN     |            0.02 |        12,667 |      2,265,861 |        7,575 |    92,630,410 |
+|      1 | TSM      |           10.89 |         6,290 |     26,856,696 |        1,159 |     2,466,712 |
+|      2 | QBTS     |           10.24 |        42,728 |      3,687,576 |        3,058 |       359,949 |
+|      3 | RIOT     |            9.03 |       142,847 |      9,579,489 |        8,477 |     1,061,235 |
+|      4 | IONQ     |            6.3  |        38,026 |      8,966,070 |        4,179 |     1,423,464 |
+|      5 | SPY      |            5.9  |     1,261,663 |    300,887,848 |      369,272 |    51,004,937 |
+|      6 | RGTI     |            5.72 |        23,918 |      3,507,515 |        4,591 |       612,748 |
+|      7 | GOOGL    |            3.81 |        12,316 |     12,431,600 |        9,725 |     3,262,247 |
+|      8 | AVGO     |            2.94 |         9,843 |     27,913,750 |        3,358 |     9,503,980 |
+|      9 | TSLA     |            2.8  |       113,333 |     91,645,147 |       62,241 |    32,689,939 |
+|     10 | AMZN     |            2.55 |        57,017 |     18,127,268 |       36,890 |     7,109,235 |
+|     11 | GOOG     |            2.54 |         9,740 |      5,148,994 |        5,077 |     2,028,393 |
+|     12 | IREN     |            1.82 |        12,557 |      2,311,734 |       11,871 |     1,271,761 |
+|     13 | CRWV     |            1.52 |        34,667 |      9,904,400 |       26,562 |     6,536,988 |
+|     14 | ^VIX     |            1.29 |       291,484 |     23,569,430 |      123,345 |    18,270,847 |
+|     15 | AAPL     |            1.26 |       134,626 |     28,985,607 |       16,704 |    23,012,810 |
+|     16 | ETHA     |            1.21 |        10,845 |      2,116,755 |        1,027 |     1,745,522 |
+|     17 | TLT      |            0.84 |        40,276 |      2,897,921 |       21,164 |     3,435,292 |
+|     18 | QQQ      |            0.78 |       602,277 |    187,578,291 |       38,807 |   239,332,217 |
+|     19 | MRVL     |            0.51 |        17,149 |     12,135,991 |        2,728 |    23,837,949 |
+|     20 | MSTR     |            0.34 |       112,085 |     26,037,397 |        9,065 |    77,141,485 |
+|     21 | UNH      |            0.29 |         2,297 |      1,677,904 |        6,310 |     5,713,160 |
+|     22 | SMCI     |            0.28 |         8,193 |      1,037,358 |        8,360 |     3,664,436 |
+|     23 | NVDA     |            0.27 |       542,542 |    111,487,745 |       49,182 |   416,954,425 |
+|     23 | SMH      |            0.27 |         9,790 |     16,023,204 |        3,917 |    59,779,557 |
+|     25 | SNDK     |            0.21 |       110,152 |     53,372,110 |       21,712 |   248,827,930 |
+|     26 | IBIT     |            0.18 |        73,440 |     10,349,530 |       68,746 |    56,479,230 |
+|     27 | GLD      |            0.13 |        26,321 |     25,581,500 |       21,726 |   202,191,656 |
+|     28 | XLF      |            0.08 |        10,487 |      1,373,209 |      245,497 |    16,522,768 |
+|     29 | INTC     |            0.04 |        45,980 |     11,197,771 |       59,140 |   256,683,545 |
+|     30 | SLV      |            0.03 |        24,436 |      3,850,819 |       27,844 |   122,388,770 |
+|     31 | NFLX     |            0.02 |        27,469 |      2,411,483 |       45,555 |   120,184,650 |
+|     31 | RKLB     |            0.02 |         3,805 |      2,361,321 |       18,011 |   127,412,500 |
+|     33 | ARM      |            0.01 |         7,687 |      4,338,407 |       20,801 |   383,942,640 |
+|     33 | COIN     |            0.01 |        13,073 |      4,335,017 |       22,276 |   297,505,980 |
+|     35 | BABA     |            0    |        11,915 |      1,071,596 |       86,145 |   339,239,771 |
 
 ## T1 — Top 4 Premiums per Ticker (rows ≥ $250,000)
 
 | Ticker   | Call Contract        |   Call Volume |   Call Premium | Put Contract         |   Put Volume |   Put Premium |
 |:---------|:---------------------|--------------:|---------------:|:---------------------|-------------:|--------------:|
-| AAPL     | AAPL261202C00310000  |         1,038 |      4,255,800 | AAPL261202P00352500  |       22,330 |     3,103,870 |
-| AAPL     | AAPL270115C00330000  |         1,490 |      3,985,750 | AAPL261204P00350000  |       15,135 |     3,102,675 |
-| AAPL     | AAPL261218C00280000  |           547 |      3,845,410 | AAPL270115P00355000  |        2,121 |     2,400,972 |
-| AAPL     | AAPL270115C00250000  |           322 |      3,309,194 | AAPL261211P00345000  |        8,892 |     2,356,380 |
-| AMZN     | AMZN270115C00260000  |         6,860 |      9,775,500 | AMZN270115P00260000  |        2,489 |     2,513,890 |
-| AMZN     | AMZN270115C00265000  |         6,756 |      7,803,180 | AMZN270115P00265000  |        1,479 |     1,915,305 |
-| AMZN     | AMZN270115C00270000  |         7,504 |      6,948,704 | AMZN261202P00265000  |        7,377 |     1,881,135 |
-| AMZN     | AMZN261204C00265000  |        20,765 |      4,526,770 | AMZN261218P00262500  |        1,953 |     1,546,776 |
-| ARM      | ARM270115C00165000   |         1,013 |      2,248,860 | ARM270115P00360000   |        1,306 |    23,899,800 |
-| ARM      | ARM261204C00130000   |           241 |      1,058,713 | ARM270115P00420000   |          690 |    16,753,200 |
-| ARM      | ARM261204C00131000   |           239 |      1,027,222 | ARM261218P00310000   |          490 |     6,526,800 |
-| ARM      | ARM261231C00180000   |           805 |        994,175 | ARM261218P00320000   |          126 |     1,804,320 |
-| AVGO     | AVGO261211C00350000  |         2,277 |      2,869,020 | AVGO270115P00450000  |          251 |     2,761,000 |
-| AVGO     | AVGO261204C00310000  |           703 |      2,312,870 | AVGO261218P00340000  |          868 |     1,578,892 |
-| AVGO     | AVGO261211C00310000  |           605 |      2,274,800 | AVGO261218P00360000  |          534 |     1,537,920 |
-| AVGO     | AVGO261211C00340000  |         1,184 |      2,131,200 | AVGO261218P00330000  |          990 |     1,346,400 |
-| BABA     | BABA261218C00085000  |           538 |        280,298 | BABA261218P00085000  |        1,570 |       262,190 |
-| BABA     | BABA270115C00100000  |         1,544 |        254,760 | BABA261218P00125000  |           48 |       176,736 |
-| CIFR     | CIFR261218C00007000  |         5,510 |        435,290 | CIFR270115P00012000  |        1,148 |       591,220 |
-| CLSK     | CLSK261211C00006000  |         9,245 |        323,575 | CLSK270108P00006000  |        1,049 |        92,312 |
-| COIN     | COIN261218C00130000  |        10,928 |      1,169,296 | COIN270115P00250000  |        2,950 |    41,420,950 |
-| COIN     | COIN261204C00040000  |            84 |        570,276 | COIN270115P00230000  |        3,182 |    39,234,060 |
-| COIN     | COIN261231C00110000  |           348 |        281,880 | COIN261218P00190000  |          861 |     6,836,340 |
-| COIN     | COIN261204C00110000  |         1,307 |        244,409 | COIN261218P00195000  |          582 |     5,139,060 |
-| CRWV     | CRWV261204C00048500  |         6,497 |      3,151,045 | CRWV270115P00047500  |       21,879 |     9,561,123 |
-| CRWV     | CRWV261204C00053000  |        20,982 |      3,147,300 | CRWV261204P00052000  |       11,832 |     2,200,752 |
-| CRWV     | CRWV261204C00049000  |         5,452 |      2,099,020 | CRWV270115P00055000  |        1,125 |       928,125 |
-| CRWV     | CRWV270115C00070000  |        11,293 |      2,055,326 | CRWV261204P00055000  |        2,266 |       836,154 |
-| GLD      | GLD270115C00360000   |        10,681 |      4,229,676 | GLD270115P00425000   |        5,529 |    50,065,095 |
-| GLD      | GLD270115C00350000   |         4,119 |      2,677,350 | GLD261231P00400000   |        2,285 |    14,831,935 |
-| GLD      | GLD270115C00325000   |         1,115 |      2,159,755 | GLD261218P00430000   |          750 |     7,147,500 |
-| GLD      | GLD270115C00375000   |        10,264 |      1,857,784 | GLD270115P00500000   |          346 |     5,684,780 |
-| GOOG     | GOOG261218C00250000  |           619 |      2,434,527 | GOOG261204P00290000  |        6,497 |     2,598,800 |
-| GOOG     | GOOG261204C00290000  |         5,982 |      1,657,014 | GOOG261204P00287500  |        3,584 |     1,010,688 |
-| GOOG     | GOOG270115C00300000  |         1,787 |      1,631,531 | GOOG261204P00285000  |        3,754 |       694,490 |
-| GOOG     | GOOG270115C00290000  |           788 |      1,066,952 | GOOG261218P00290000  |          526 |       489,180 |
-| GOOGL    | GOOGL270115C00300000 |         7,390 |      7,833,400 | GOOGL261202P00295000 |       14,221 |     4,280,521 |
-| GOOGL    | GOOGL261218C00300000 |         5,582 |      3,031,026 | GOOGL270115P00300000 |        1,400 |     2,459,800 |
-| GOOGL    | GOOGL261204C00295000 |         8,042 |      1,720,988 | GOOGL261202P00292500 |       25,855 |     2,249,385 |
-| GOOGL    | GOOGL261231C00300000 |         1,975 |      1,560,250 | GOOGL261204P00290000 |        5,162 |     1,331,796 |
-| IBIT     | IBIT270115C00035000  |        17,162 |      2,814,568 | IBIT261218P00033000  |        8,719 |       941,652 |
-| IBIT     | IBIT270115C00037000  |         7,127 |        712,700 | IBIT261218P00031000  |       10,285 |       524,535 |
-| IBIT     | IBIT270115C00033000  |         1,282 |        346,140 | IBIT261204P00036000  |        2,081 |       457,820 |
-| IBIT     | IBIT270115C00015000  |           178 |        336,954 | IBIT261231P00030000  |        5,029 |       311,798 |
-| INTC     | INTC261204C00061000  |        23,614 |      3,093,434 | INTC261204P00061000  |        8,028 |     1,372,788 |
-| INTC     | INTC261204C00060000  |        14,509 |      2,626,129 | INTC261204P00059000  |       16,111 |     1,304,991 |
-| INTC     | INTC261204C00062000  |        26,847 |      2,469,924 | INTC261211P00060000  |        4,582 |     1,131,754 |
-| INTC     | INTC261218C00018000  |           503 |      2,102,540 | INTC261204P00060000  |        8,834 |     1,104,250 |
-| IONQ     | IONQ261211C00022500  |           609 |        420,210 | IONQ261218P00028000  |          820 |       137,760 |
-| IONQ     | IONQ261211C00029000  |         2,432 |        401,280 | IONQ270115P00045000  |           46 |        77,280 |
-| IONQ     | IONQ261211C00030000  |         2,900 |        371,200 | IONQ261218P00040000  |           57 |        62,700 |
-| IREN     | IREN261204C00016000  |         6,225 |        485,550 | IREN261204P00016000  |        9,467 |       492,284 |
-| IREN     | IREN261204C00013500  |         1,568 |        443,744 | IREN261211P00016500  |        2,814 |       385,518 |
-| IREN     | IREN261211C00016000  |         2,732 |        385,212 | IREN270115P00016000  |        1,207 |       282,438 |
-| IREN     | IREN270115C00016000  |         1,326 |        354,042 | IREN261211P00015500  |        3,217 |       276,662 |
-| MRVL     | MRVL261204C00150000  |        11,221 |      7,495,628 | MRVL270115P00145000  |        5,217 |     5,107,443 |
-| MRVL     | MRVL261204C00155000  |        18,218 |      7,378,290 | MRVL261204P00150000  |        9,529 |     2,630,004 |
-| MRVL     | MRVL261218C00150000  |         5,620 |      6,940,700 | MRVL261204P00152500  |        4,368 |     1,681,680 |
-| MRVL     | MRVL261204C00160000  |        17,584 |      3,780,560 | MRVL261204P00155000  |        2,515 |     1,257,500 |
-| MSTR     | MSTR261204C00085000  |        11,875 |      2,660,000 | MSTR261204P00085000  |        4,341 |     1,380,438 |
-| MSTR     | MSTR261204C00084000  |         5,859 |      1,576,071 | MSTR261218P00080000  |        2,962 |     1,347,710 |
-| MSTR     | MSTR270115C00100000  |         3,258 |      1,482,390 | MSTR261231P00050000  |       17,654 |     1,041,586 |
-| MSTR     | MSTR261204C00083000  |         4,221 |      1,329,615 | MSTR261204P00084000  |        3,927 |     1,036,728 |
-| NFLX     | NFLX270115C00043000  |           301 |        532,770 | NFLX261204P00060000  |        7,369 |       442,140 |
-| NFLX     | NFLX261204C00060000  |         5,104 |        418,528 | NFLX270115P00055000  |        3,774 |       388,722 |
-| NFLX     | NFLX261231C00060000  |         1,168 |        299,008 | NFLX270115P00069000  |          304 |       276,336 |
-| NFLX     | NFLX270115C00065000  |         2,163 |        292,005 | NFLX270115P00060000  |          750 |       208,500 |
-| NVDA     | NVDA261202C00150000  |       115,789 |     19,684,130 | NVDA270115P00155000  |       12,993 |    15,695,544 |
-| NVDA     | NVDA270115C00170000  |        36,061 |     16,948,670 | NVDA261204P00190000  |        3,742 |    14,039,984 |
-| NVDA     | NVDA261204C00155000  |        50,683 |     12,315,969 | NVDA261204P00150000  |       45,878 |    13,166,986 |
-| NVDA     | NVDA261204C00134000  |         6,314 |     11,813,494 | NVDA261202P00152500  |      150,304 |    11,573,408 |
-| OKLO     | OKLO270115C00022500  |           938 |        266,392 | OKLO270115P00040000  |           83 |       144,005 |
-| QCOM     | QCOM261218C00130000  |         3,000 |     11,700,000 | QCOM261204P00165000  |          844 |       220,284 |
-| QCOM     | QCOM261218C00120000  |         1,200 |      5,880,000 | QCOM270115P00170000  |          122 |       142,984 |
-| QCOM     | QCOM270115C00080000  |           600 |      5,328,000 | QCOM261218P00150000  |          501 |        93,186 |
-| QCOM     | QCOM270115C00085000  |           600 |      5,037,000 | QCOM270115P00180000  |           51 |        90,525 |
-| QQQ      | QQQ261231C00715000   |        90,837 |     16,714,008 | QQQ261202P00668000   |      366,327 |    91,948,077 |
-| QQQ      | QQQ270115C00700000   |        22,378 |     16,693,988 | QQQ261202P00669000   |      160,482 |    55,526,772 |
-| QQQ      | QQQ261202C00664000   |       105,839 |     15,981,689 | QQQ261202P00667000   |      315,942 |    47,391,300 |
-| QQQ      | QQQ261202C00663000   |        58,285 |     14,629,535 | QQQ261218P00735000   |        4,672 |    30,372,672 |
-| RGTI     | RGTI270115C00012000  |         5,210 |        390,750 | RGTI261204P00011500  |        1,004 |       117,468 |
-| RGTI     | RGTI261231C00010000  |         2,576 |        324,576 | RGTI261204P00012000  |          201 |        42,612 |
-| RIOT     | RIOT261218C00022000  |        36,463 |      3,536,911 | RIOT270115P00018000  |        4,035 |       415,605 |
-| RIOT     | RIOT261218C00025000  |        72,557 |      2,249,267 | RIOT261204P00020500  |        2,635 |       123,845 |
-| RIOT     | RIOT270115C00018000  |         3,093 |      1,051,620 | RIOT261211P00020000  |        1,381 |       107,718 |
-| RIOT     | RIOT261211C00022000  |        11,733 |        750,912 | RIOT261218P00017000  |        4,047 |       105,222 |
-| RKLB     | RKLB270115C00060000  |         1,167 |        652,353 | RKLB270115P00055000  |          539 |       226,380 |
-| RKLB     | RKLB261211C00060000  |         1,702 |        425,500 | RKLB270115P00060000  |          257 |       170,134 |
-| RKLB     | RKLB261204C00059000  |         2,609 |        386,132 | RKLB261211P00056000  |          936 |       165,672 |
-| RKLB     | RKLB261204C00060000  |         3,424 |        359,520 | RKLB270115P00075000  |           93 |       161,448 |
-| SLV      | SLV270115C00040000   |         2,661 |        723,792 | SLV270115P00045000   |          883 |       485,650 |
-| SLV      | SLV261218C00040000   |         3,376 |        597,552 | SLV261218P00048000   |          408 |       317,832 |
-| SLV      | SLV261204C00040000   |         6,835 |        519,460 | SLV270115P00036000   |        3,132 |       285,012 |
-| SLV      | SLV261211C00040000   |         3,555 |        511,920 | SLV270115P00035000   |        3,865 |       270,550 |
-| SMCI     | SMCI261204C00024000  |         3,968 |        730,112 | SMCI261218P00038000  |          237 |       290,325 |
-| SMCI     | SMCI261204C00023500  |         1,203 |        281,502 | SMCI261218P00025500  |        1,279 |       203,361 |
-| SMH      | SMH270115C00480000   |         1,208 |      2,341,104 | SMH270115P00450000   |          861 |     2,234,295 |
-| SMH      | SMH270115C00245000   |            84 |      1,766,520 | SMH261218P00450000   |          934 |     1,541,100 |
-| SMH      | SMH270115C00515000   |         1,997 |      1,677,480 | SMH270115P00400000   |        1,516 |     1,422,008 |
-| SMH      | SMH261218C00455000   |           827 |      1,650,692 | SMH261218P00440000   |        1,077 |     1,357,020 |
-| SNDK     | SNDK261204C00090000  |        23,919 |      7,965,027 | SNDK261218P00225000  |        1,523 |    20,811,795 |
-| SNDK     | SNDK261218C00010000  |           585 |      4,741,425 | SNDK261218P00212500  |        1,523 |    18,915,660 |
-| SNDK     | SNDK261218C00015000  |           480 |      3,633,600 | SNDK261218P00220000  |          206 |     2,632,680 |
-| SNDK     | SNDK261211C00095000  |         8,353 |      3,399,671 | SNDK261218P00181250  |          232 |     2,206,320 |
-| SPY      | SPY261203C00740000   |        91,841 |     13,867,991 | SPY261202P00740000   |      745,312 |   125,212,416 |
-| SPY      | SPY261202C00737000   |        89,150 |     11,589,500 | SPY261202P00741000   |      250,162 |    67,793,902 |
-| SPY      | SPY261202C00738000   |       275,524 |     10,745,436 | SPY261202P00739000   |      697,478 |    53,705,806 |
-| SPY      | SPY261204C00715000   |         4,146 |      9,884,064 | SPY261202P00742000   |       77,692 |    27,813,736 |
-| TLT      | TLT270115C00082000   |        38,508 |      2,156,448 | TLT270115P00084000   |        3,598 |     1,583,120 |
-| TLT      | TLT270115C00080000   |         5,520 |        690,000 | TLT261218P00080000   |        6,588 |       665,388 |
-| TLT      | TLT261218C00080000   |         9,059 |        679,425 | TLT261204P00081500   |        1,765 |       294,755 |
-| TLT      | TLT261218C00070000   |           548 |        549,096 | TLT261204P00080000   |        6,989 |       293,538 |
-| TSLA     | TSLA261202C00420000  |        60,337 |     30,047,826 | TSLA261204P00420000  |       14,087 |     6,902,630 |
-| TSLA     | TSLA261202C00422500  |        85,252 |     16,368,384 | TSLA261202P00425000  |       99,931 |     6,095,791 |
-| TSLA     | TSLA261202C00417500  |        16,527 |     11,899,440 | TSLA261204P00425000  |        8,031 |     5,661,855 |
-| TSLA     | TSLA261204C00420000  |        12,316 |     11,847,992 | TSLA261204P00422500  |        5,911 |     3,487,490 |
-| TSLL     | TSLL261204C00012000  |         8,444 |        303,984 | TSLL261204P00012000  |        1,385 |        59,555 |
-| TSM      | TSM261204C00250000   |           650 |      8,070,400 | TSM261218P00370000   |          734 |       928,510 |
-| TSM      | TSM270115C00360000   |           694 |      2,071,590 | TSM270115P00360000   |          546 |       850,668 |
-| TSM      | TSM270115C00370000   |           430 |      1,012,650 | TSM261218P00360000   |          655 |       563,300 |
-| TSM      | TSM261218C00375000   |           688 |        856,560 | TSM261204P00370000   |          994 |       546,700 |
-| UNH      | UNH261204C00360000   |         3,659 |      1,353,830 | UNH270115P00350000   |        1,997 |     2,626,055 |
-| UNH      | UNH270115C00400000   |         2,370 |        981,180 | UNH261218P00355000   |          722 |       701,784 |
-| UNH      | UNH261218C00360000   |           860 |        885,800 | UNH270115P00310000   |        2,052 |       603,288 |
-| UNH      | UNH261211C00362500   |         1,262 |        731,960 | UNH261211P00355000   |          673 |       421,971 |
-| WULF     | WULF270115C00018000  |        15,523 |        574,351 | WULF261218P00013000  |        5,147 |       524,994 |
-| WULF     | WULF270115C00016000  |         7,087 |        517,351 | WULF270115P00010000  |        9,000 |       441,000 |
-| WULF     | WULF261231C00014000  |         1,477 |        155,085 | WULF261218P00011000  |       10,224 |       327,168 |
-| WULF     | WULF261218C00014000  |         1,894 |        138,262 | WULF261218P00014000  |        2,041 |       322,478 |
-| XLF      | XLF270115C00058000   |         1,269 |        121,824 | XLF270115P00057000   |        2,529 |       293,364 |
-| ^VIX     | VIX270120C00035000   |        72,541 |      4,860,247 | VIX261216P00020000   |       43,444 |     8,558,468 |
-| ^VIX     | VIX261216C00019500   |        27,229 |      3,131,335 | VIX261216P00022000   |       14,765 |     5,315,400 |
-| ^VIX     | VIX261216C00020000   |        19,951 |      2,054,953 | VIX261216P00021000   |       17,364 |     4,861,920 |
-| ^VIX     | VIX270120C00020000   |         9,138 |      1,909,842 | VIX261216P00019000   |       35,539 |     4,691,148 |
+| AAPL     | AAPL261204C00345000  |        29,097 |      9,020,070 | AAPL261204P00362500  |        4,567 |     7,238,695 |
+| AAPL     | AAPL261218C00260000  |         1,011 |      8,782,557 | AAPL261204P00360000  |        4,648 |     6,172,544 |
+| AAPL     | AAPL261204C00347500  |        44,471 |      7,159,831 | AAPL270115P00355000  |        3,446 |     4,810,616 |
+| AAPL     | AAPL261204C00350000  |        60,047 |      4,023,149 | AAPL270115P00350000  |        4,043 |     4,790,955 |
+| AI       | AI261218C00008500    |        10,830 |        108,300 | AI261204P00011000    |          683 |       252,710 |
+| AMZN     | AMZN261204C00260000  |        35,276 |      6,102,748 | AMZN261204P00260000  |       10,725 |     2,949,375 |
+| AMZN     | AMZN261204C00257500  |        16,661 |      4,998,300 | AMZN261204P00257500  |       10,201 |     1,642,361 |
+| AMZN     | AMZN270115C00260000  |         3,301 |      3,895,180 | AMZN261218P00262500  |        1,345 |     1,260,265 |
+| AMZN     | AMZN270115C00250000  |         1,779 |      3,131,040 | AMZN261204P00255000  |       14,619 |     1,257,234 |
+| ARM      | ARM261211C00187500   |         2,136 |      1,275,192 | ARM270115P00360000   |       14,559 |   263,517,900 |
+| ARM      | ARM261204C00175000   |         2,284 |      1,244,780 | ARM270115P00420000   |        3,420 |    82,678,500 |
+| ARM      | ARM261204C00180000   |         2,532 |        962,160 | ARM261218P00310000   |        2,280 |    30,039,000 |
+| ARM      | ARM261204C00167500   |           735 |        856,275 | ARM261218P00320000   |          542 |     7,707,240 |
+| AVGO     | AVGO270115C00200000  |         1,227 |     17,852,850 | AVGO261218P00350000  |        1,556 |     3,485,440 |
+| AVGO     | AVGO270115C00380000  |         3,182 |      3,643,390 | AVGO261218P00370000  |          600 |     2,250,000 |
+| AVGO     | AVGO261218C00340000  |         1,661 |      3,587,760 | AVGO261231P00350000  |          800 |     2,052,000 |
+| AVGO     | AVGO261204C00340000  |         3,773 |      2,829,750 | AVGO261218P00380000  |          402 |     1,716,540 |
+| BABA     | BABA270115C00095000  |         1,483 |        364,818 | BABA270115P00140000  |       18,952 |    99,403,240 |
+| BABA     | BABA270115C00100000  |         1,752 |        248,784 | BABA270115P00130000  |       20,513 |    88,144,361 |
+| BABA     | BABA261211C00090000  |         1,938 |        242,250 | BABA261218P00120000  |       26,890 |    87,849,630 |
+| BABA     | BABA261218C00100000  |         6,742 |        215,744 | BABA270115P00120000  |       19,790 |    63,842,540 |
+| CIFR     | CIFR261204C00006000  |         2,575 |        370,800 | CIFR261224P00007000  |        4,005 |       288,360 |
+| CIFR     | CIFR261224C00008000  |         4,359 |        278,976 | CIFR261218P00006000  |        2,384 |        69,136 |
+| CIFR     | CIFR261218C00007500  |         3,045 |        255,780 | CIFR261211P00008000  |          424 |        39,432 |
+| COIN     | COIN261211C00100000  |         2,957 |      1,271,510 | COIN270115P00250000  |        8,300 |   127,031,500 |
+| COIN     | COIN261218C00100000  |         1,929 |      1,170,903 | COIN270115P00230000  |        8,984 |   119,217,680 |
+| COIN     | COIN261204C00100000  |         7,254 |        950,274 | COIN270115P00210000  |        2,280 |    25,764,000 |
+| COIN     | COIN270115C00100000  |           933 |        942,330 | COIN261218P00190000  |        2,712 |    25,492,800 |
+| CRWV     | CRWV270115C00070000  |        22,892 |      5,494,080 | CRWV261204P00056000  |        9,546 |     2,252,856 |
+| CRWV     | CRWV261218C00055000  |         3,643 |      1,639,350 | CRWV270115P00045000  |        6,118 |     1,768,102 |
+| CRWV     | CRWV261204C00053000  |         6,331 |      1,481,454 | CRWV261204P00055000  |        8,834 |     1,545,950 |
+| CRWV     | CRWV261218C00050000  |         1,801 |      1,289,516 | CRWV261218P00055000  |        2,064 |       970,080 |
+| ETHA     | ETHA270115C00040000  |         8,085 |      1,608,915 | ETHA261218P00053000  |          647 |     1,052,022 |
+| ETHA     | ETHA261211C00036000  |         2,760 |        507,840 | ETHA261218P00055000  |          380 |       693,500 |
+| GLD      | GLD270115C00350000   |        12,143 |     11,608,708 | GLD270115P00425000   |       11,082 |    91,127,286 |
+| GLD      | GLD261218C00325000   |         3,125 |      6,590,625 | GLD261218P00430000   |        5,790 |    50,604,600 |
+| GLD      | GLD261218C00350000   |         7,723 |      4,085,467 | GLD270115P00500000   |        1,976 |    31,003,440 |
+| GLD      | GLD261218C00340000   |         3,330 |      3,296,700 | GLD261218P00445000   |        2,878 |    29,456,330 |
+| GOOG     | GOOG270115C00300000  |         3,363 |      2,888,817 | GOOG270115P00285000  |          686 |       758,030 |
+| GOOG     | GOOG261204C00290000  |         6,122 |        948,910 | GOOG261218P00275000  |        2,037 |       702,765 |
+| GOOG     | GOOG261218C00250000  |           207 |        790,947 | GOOG261204P00285000  |        2,292 |       297,960 |
+| GOOG     | GOOG270115C00180000  |            48 |        520,320 | GOOG270115P00330000  |           62 |       269,638 |
+| GOOGL    | GOOGL270115C00300000 |         3,487 |      3,622,993 | GOOGL261204P00290000 |        7,404 |     1,243,872 |
+| GOOGL    | GOOGL261204C00287500 |         6,362 |      3,314,602 | GOOGL270115P00295000 |          691 |     1,012,315 |
+| GOOGL    | GOOGL261218C00270000 |         1,228 |      2,873,520 | GOOGL261218P00290000 |          680 |       521,560 |
+| GOOGL    | GOOGL261204C00270000 |         1,239 |      2,620,485 | GOOGL270115P00270000 |          950 |       484,500 |
+| HIMS     | HIMS261211C00015000  |         4,862 |        461,890 | HIMS270115P00080000  |        8,098 |    52,272,590 |
+| HIMS     | HIMS261204C00015000  |         2,176 |        115,328 | HIMS270115P00105000  |        5,283 |    47,309,265 |
+| HIMS     | HIMS270115C00016000  |           672 |         94,080 | HIMS270115P00040000  |       13,623 |    33,444,465 |
+| HIMS     | HIMS261211C00016000  |         1,807 |         84,929 | HIMS261218P00040000  |        1,617 |     3,977,820 |
+| IBIT     | IBIT270115C00030000  |        13,538 |      3,452,190 | IBIT261218P00050000  |       14,240 |    28,907,200 |
+| IBIT     | IBIT261218C00030000  |        15,921 |      2,738,412 | IBIT261218P00045000  |        7,933 |    12,177,155 |
+| IBIT     | IBIT270115C00035000  |        28,146 |      2,195,388 | IBIT270115P00030000  |       27,286 |     7,776,510 |
+| IBIT     | IBIT261218C00031000  |        15,835 |      1,963,540 | IBIT261218P00033000  |       19,287 |     7,618,365 |
+| INTC     | INTC261204C00058000  |         7,400 |      3,589,000 | INTC261218P00100000  |       20,857 |    79,360,885 |
+| INTC     | INTC261204C00063000  |        20,859 |      2,586,516 | INTC270115P00105000  |       17,316 |    74,025,900 |
+| INTC     | INTC270115C00065000  |         5,226 |      2,560,740 | INTC270115P00110000  |       14,818 |    70,830,040 |
+| INTC     | INTC261211C00065000  |        12,495 |      2,461,515 | INTC270115P00115000  |        6,149 |    32,466,720 |
+| IONQ     | IONQ261218C00031000  |         6,203 |      3,194,545 | IONQ270115P00040000  |          504 |       408,240 |
+| IONQ     | IONQ270115C00040000  |         8,772 |      2,280,720 | IONQ261204P00042000  |          453 |       360,588 |
+| IONQ     | IONQ261218C00035000  |         6,920 |      1,958,360 | IONQ261211P00033000  |        2,266 |       353,496 |
+| IONQ     | IONQ261204C00035000  |        16,131 |      1,532,445 | IONQ261218P00035000  |          956 |       301,140 |
+| IREN     | IREN270115C00017000  |         3,130 |        748,070 | IREN261204P00017000  |        3,557 |       345,029 |
+| IREN     | IREN270115C00014000  |         2,010 |        743,700 | IREN261204P00047000  |          104 |       315,640 |
+| IREN     | IREN270115C00020000  |         3,200 |        432,000 | IREN261204P00016000  |        8,107 |       308,066 |
+| IREN     | IREN261211C00017000  |         4,217 |        387,964 | IREN261204P00046000  |          103 |       303,026 |
+| MARA     | MARA270115C00007000  |        13,101 |        510,939 | MARA270115P00005000  |       17,724 |       726,684 |
+| MARA     | MARA261204C00006000  |        20,025 |        180,225 | MARA261218P00005500  |       10,125 |       374,625 |
+| MARA     | MARA261211C00006000  |         4,196 |        130,076 | MARA261204P00006000  |       10,616 |       307,864 |
+| MRVL     | MRVL261204C00150000  |         3,567 |      4,102,050 | MRVL270115P00280000  |        1,204 |    13,955,564 |
+| MRVL     | MRVL261204C00160000  |         8,172 |      3,334,176 | MRVL261218P00250000  |          553 |     4,918,935 |
+| MRVL     | MRVL261204C00155000  |         3,557 |      2,596,610 | MRVL270115P00200000  |          831 |     3,448,650 |
+| MRVL     | MRVL261211C00155000  |         1,853 |      2,103,155 | MRVL261218P00270000  |          140 |     1,514,800 |
+| MSTR     | MSTR261211C00075000  |        33,939 |     12,557,430 | MSTR261218P00140000  |        4,807 |    33,480,755 |
+| MSTR     | MSTR261211C00080000  |        41,871 |      8,457,942 | MSTR270115P00160000  |        2,490 |    22,180,920 |
+| MSTR     | MSTR270115C00100000  |        11,525 |      2,547,025 | MSTR261218P00160000  |        1,302 |    11,698,470 |
+| MSTR     | MSTR261204C00075000  |        24,750 |      2,475,000 | MSTR261218P00280000  |          466 |     9,781,340 |
+| NFLX     | NFLX261204C00060000  |        16,561 |        662,440 | NFLX270115P00100000  |       11,205 |    45,940,500 |
+| NFLX     | NFLX270115C00041000  |           329 |        605,689 | NFLX261218P00075000  |       17,028 |    27,074,520 |
+| NFLX     | NFLX261204C00059000  |         6,006 |        594,594 | NFLX270115P00084000  |        9,540 |    23,706,900 |
+| NFLX     | NFLX261211C00060000  |         4,573 |        548,760 | NFLX270115P00090000  |        7,782 |    23,462,730 |
+| NVDA     | NVDA261204C00150000  |       196,686 |     54,678,708 | NVDA261218P00230000  |       18,409 |   148,376,540 |
+| NVDA     | NVDA261204C00152500  |       132,833 |     22,847,276 | NVDA270115P00245000  |       10,692 |   102,162,060 |
+| NVDA     | NVDA261204C00155000  |       176,817 |     18,212,151 | NVDA270115P00230000  |       10,784 |    86,972,960 |
+| NVDA     | NVDA270115C00170000  |        36,206 |     15,749,610 | NVDA270115P00235000  |        9,297 |    79,442,865 |
+| OKLO     | OKLO270115C00022500  |           621 |        175,743 | OKLO270115P00075000  |          180 |       923,400 |
+| OKLO     | OKLO261218C00018500  |           302 |        141,034 | OKLO270115P00060000  |          180 |       653,400 |
+| QBTS     | QBTS270115C00012000  |        18,074 |      1,915,844 | QBTS261218P00010000  |        1,590 |       108,120 |
+| QBTS     | QBTS270115C00011000  |         5,777 |        814,557 | QBTS261204P00021000  |           99 |       103,455 |
+| QBTS     | QBTS261231C00010000  |         3,882 |        582,300 | QBTS261211P00011000  |          745 |        75,990 |
+| QBTS     | QBTS261204C00011000  |        14,995 |        374,875 | QBTS270115P00010000  |          624 |        72,384 |
+| QCOM     | QCOM261218C00170000  |           370 |        259,000 | QCOM270115P00250000  |        6,986 |    57,879,010 |
+| QCOM     | QCOM261204C00170000  |         1,296 |        238,464 | QCOM261218P00240000  |        5,742 |    41,830,470 |
+| QCOM     | QCOM261231C00170000  |           256 |        198,400 | QCOM261218P00250000  |        2,752 |    22,814,080 |
+| QCOM     | QCOM261204C00167500  |           539 |        185,955 | QCOM270115P00260000  |        1,505 |    13,981,450 |
+| QQQ      | QQQ261203C00670000   |       277,178 |     59,038,914 | QQQ261218P00735000   |       11,003 |    67,261,339 |
+| QQQ      | QQQ261203C00668000   |       112,299 |     47,502,477 | QQQ261204P00720000   |       12,901 |    60,776,611 |
+| QQQ      | QQQ261203C00667000   |        84,892 |     41,257,512 | QQQ261218P00745000   |        7,910 |    56,406,210 |
+| QQQ      | QQQ261203C00669000   |       127,908 |     39,779,388 | QQQ261218P00750000   |        6,993 |    54,888,057 |
+| RGTI     | RGTI270115C00012000  |         9,697 |      1,580,611 | RGTI261218P00012000  |        2,221 |       262,078 |
+| RGTI     | RGTI261204C00010000  |         3,978 |        779,688 | RGTI270115P00012000  |          842 |       131,352 |
+| RGTI     | RGTI261204C00011000  |         5,435 |        608,720 | RGTI270115P00011000  |        1,218 |       129,108 |
+| RGTI     | RGTI261218C00012000  |         4,808 |        538,496 | RGTI270115P00014000  |          310 |        90,210 |
+| RIOT     | RIOT261204C00018000  |        20,128 |      5,032,000 | RIOT270115P00018000  |        3,517 |       457,210 |
+| RIOT     | RIOT261211C00021000  |        27,116 |      2,142,164 | RIOT261218P00020000  |        2,653 |       331,625 |
+| RIOT     | RIOT261211C00023000  |        51,614 |      1,393,578 | RIOT261211P00020000  |        1,719 |       151,272 |
+| RIOT     | RIOT261204C00021000  |        43,989 |      1,011,747 | RIOT270115P00020000  |          588 |       121,128 |
+| RKLB     | RKLB270115C00055000  |           852 |        771,060 | RKLB270115P00165000  |        7,040 |    73,356,800 |
+| RKLB     | RKLB270115C00060000  |           971 |        621,440 | RKLB261218P00110000  |        9,190 |    45,214,800 |
+| RKLB     | RKLB261218C00060000  |         1,187 |        490,231 | RKLB261218P00100000  |        1,169 |     4,605,860 |
+| RKLB     | RKLB261231C00059000  |           795 |        478,590 | RKLB270115P00130000  |          612 |     4,235,040 |
+| SLV      | SLV270115C00045000   |         9,628 |      1,376,804 | SLV270115P00095000   |       12,538 |    66,827,540 |
+| SLV      | SLV270115C00030000   |           798 |        941,640 | SLV270115P00070000   |       10,074 |    28,660,530 |
+| SLV      | SLV270115C00040000   |         2,345 |        832,475 | SLV270115P00090000   |        3,618 |    17,474,940 |
+| SLV      | SLV261218C00045000   |        11,665 |        699,900 | SLV270115P00100000   |        1,614 |     9,425,760 |
+| SMCI     | SMCI270115C00010000  |           200 |        315,000 | SMCI261218P00050000  |          902 |     2,095,346 |
+| SMCI     | SMCI261204C00025000  |         2,424 |        273,912 | SMCI261218P00044000  |          438 |       748,980 |
+| SMCI     | SMCI261204C00024500  |         1,621 |        243,150 | SMCI261218P00047000  |          222 |       446,220 |
+| SMCI     | SMCI261204C00026000  |         3,948 |        205,296 | SMCI261204P00026000  |        6,798 |       373,890 |
+| SMH      | SMH270115C00475000   |         2,658 |      6,732,714 | SMH261218P00635000   |        2,327 |    38,514,177 |
+| SMH      | SMH261218C00475000   |         3,212 |      5,460,400 | SMH261218P00600000   |          620 |     8,363,800 |
+| SMH      | SMH261218C00500000   |         3,037 |      2,125,900 | SMH261218P00595000   |          610 |     7,672,580 |
+| SMH      | SMH270115C00490000   |           883 |      1,704,190 | SMH261218P00615000   |          360 |     5,229,000 |
+| SMR      | SMR261211C00004000   |           544 |         10,336 | SMR270115P00017000   |          410 |       543,660 |
+| SMR      | SMR261204C00004000   |         1,260 |          8,820 | SMR270115P00011000   |          480 |       345,600 |
+| SNDK     | SNDK261204C00100000  |        50,981 |     18,353,160 | SNDK261218P00225000  |        9,328 |   115,480,640 |
+| SNDK     | SNDK261218C00100000  |        13,161 |     12,502,950 | SNDK261218P00212500  |        8,483 |    93,397,830 |
+| SNDK     | SNDK261211C00100000  |        16,875 |     12,318,750 | SNDK261218P00193750  |        2,740 |    25,947,800 |
+| SNDK     | SNDK261211C00110000  |        29,135 |     10,197,250 | SNDK261218P00220000  |        1,161 |    14,001,660 |
+| SPY      | SPY261203C00736000   |       253,614 |     83,439,006 | SPY261203P00740000   |      215,031 |    14,837,139 |
+| SPY      | SPY261203C00735000   |       170,427 |     74,476,599 | SPY261204P00739000   |       54,029 |    12,534,728 |
+| SPY      | SPY261203C00738000   |       541,649 |     73,122,615 | SPY261204P00738000   |       64,002 |    12,480,390 |
+| SPY      | SPY261203C00737000   |       295,973 |     69,849,628 | SPY261210P00730000   |       36,210 |    11,152,680 |
+| TLT      | TLT270115C00080000   |        12,901 |      1,651,328 | TLT261204P00082500   |        5,728 |     1,449,184 |
+| TLT      | TLT261218C00080000   |         7,666 |        590,282 | TLT261204P00081500   |        5,536 |       847,008 |
+| TLT      | TLT261231C00080000   |         3,523 |        348,777 | TLT270115P00080000   |        4,260 |       575,100 |
+| TLT      | TLT261218C00082000   |        16,186 |        307,534 | TLT261218P00080000   |        5,640 |       564,000 |
+| TSLA     | TSLA261231C00440000  |        21,973 |     32,102,553 | TSLA261204P00425000  |       23,698 |    13,389,370 |
+| TSLA     | TSLA261204C00425000  |        40,237 |     22,130,350 | TSLA261204P00420000  |       21,876 |     7,656,600 |
+| TSLA     | TSLA261218C00180000  |           831 |     20,312,964 | TSLA261204P00422500  |       13,080 |     5,951,400 |
+| TSLA     | TSLA261204C00430000  |        50,292 |     17,099,280 | TSLA261204P00440000  |        3,587 |     5,692,569 |
+| TSLL     | TSLL261224C00009500  |         1,289 |        333,851 | TSLL261204P00012000  |        3,084 |       107,940 |
+| TSLL     | TSLL261204C00009500  |         1,342 |        332,816 | TSLL261204P00011500  |        2,619 |        39,285 |
+| TSLL     | TSLL261204C00010000  |         1,330 |        252,700 | TSLL261218P00015000  |          111 |        34,965 |
+| TSM      | TSM261204C00330000   |         2,024 |      9,310,400 | TSM270115P00430000   |          181 |       991,880 |
+| TSM      | TSM261218C00330000   |         2,020 |      9,150,600 | TSM270115P00380000   |          308 |       762,916 |
+| TSM      | TSM261204C00340000   |         1,219 |      4,374,991 | TSM261211P00365000   |          553 |       370,510 |
+| TSM      | TSM261218C00340000   |         1,027 |      4,020,705 | TSM261218P00400000   |          117 |       341,406 |
+| UNH      | UNH261204C00345000   |           273 |        493,311 | UNH261218P00360000   |        2,985 |     3,059,625 |
+| UNH      | UNH261204C00347500   |           297 |        463,023 | UNH261211P00360000   |        2,094 |     1,413,450 |
+| UNH      | UNH270115C00400000   |           933 |        419,850 | UNH270115P00350000   |          615 |       710,325 |
+| UNH      | UNH261211C00370000   |           794 |        301,720 | UNH261218P00355000   |          616 |       529,760 |
+| WULF     | WULF270115C00010000  |           938 |        361,130 | WULF261218P00014000  |        2,041 |       349,011 |
+| XLF      | XLF270115C00049000   |           681 |        528,456 | XLF270115P00056000   |      103,841 |    11,007,146 |
+| XLF      | XLF270115C00059000   |         8,075 |        331,075 | XLF261218P00056000   |       42,017 |     2,394,969 |
+| XLF      | XLF270115C00039000   |           184 |        324,944 | XLF270115P00055000   |       21,164 |     1,629,628 |
+| XLF      | XLF261218C00056000   |         1,547 |        188,734 | XLF261218P00054000   |       78,475 |     1,491,025 |
+| ^VIX     | VIX270120C00025000   |        94,660 |     11,264,540 | VIX261216P00020000   |       33,794 |     6,522,242 |
+| ^VIX     | VIX270120C00020000   |        29,443 |      6,035,815 | VIX270120P00020000   |       24,045 |     5,121,585 |
+| ^VIX     | VIX270120C00050000   |        91,403 |      3,381,911 | VIX261216P00018000   |       58,466 |     4,092,620 |
+| ^VIX     | VIX261216C00025000   |        75,978 |      2,887,164 | VIX261216P00022000   |        7,040 |     2,534,400 |
 
 ## T3 — Top 3 OTM Premiums per Ticker (rows ≥ $250,000)
 
 | Ticker   | Call Contract        |   Call Volume |   Call Premium | Put Contract         |   Put Volume |   Put Premium |
 |:---------|:---------------------|--------------:|---------------:|:---------------------|-------------:|--------------:|
-| AAPL     | AAPL270115C00365000  |         5,485 |      2,797,350 | AAPL261204P00350000  |       15,135 |     3,102,675 |
-| AAPL     | AAPL261204C00352500  |        12,318 |      2,389,692 | AAPL261211P00345000  |        8,892 |     2,356,380 |
-| AAPL     | AAPL270115C00355000  |         2,050 |      1,955,700 | AAPL270115P00350000  |        2,109 |     1,912,863 |
-| AMZN     | AMZN270115C00265000  |         6,756 |      7,803,180 | AMZN270115P00260000  |        2,489 |     2,513,890 |
-| AMZN     | AMZN270115C00270000  |         7,504 |      6,948,704 | AMZN270115P00240000  |        3,078 |     1,185,030 |
-| AMZN     | AMZN261204C00265000  |        20,765 |      4,526,770 | AMZN261204P00260000  |        5,151 |     1,071,408 |
-| ARM      | ARM261231C00180000   |           805 |        994,175 | ARM261218P00160000   |        2,024 |     1,022,120 |
-| ARM      | ARM270115C00200000   |         1,168 |        969,440 | ARM261218P00170000   |          330 |       297,000 |
-| ARM      | ARM261224C00185000   |           804 |        727,620 | ARM261211P00155000   |        1,110 |       271,950 |
-| AVGO     | AVGO261211C00350000  |         2,277 |      2,869,020 | AVGO261218P00340000  |          868 |     1,578,892 |
-| AVGO     | AVGO261211C00360000  |         2,179 |      1,993,785 | AVGO261218P00330000  |          990 |     1,346,400 |
-| AVGO     | AVGO261218C00360000  |         1,244 |      1,399,500 | AVGO261218P00310000  |        1,320 |       881,760 |
-| BABA     | BABA270115C00100000  |         1,544 |        254,760 | BABA261218P00085000  |        1,570 |       262,190 |
-| CLSK     | CLSK261211C00006000  |         9,245 |        323,575 | CLSK261218P00005500  |        1,711 |        73,573 |
-| COIN     | COIN261218C00130000  |        10,928 |      1,169,296 | COIN261231P00100000  |        1,572 |       762,420 |
-| COIN     | COIN261231C00110000  |           348 |        281,880 | COIN261231P00075000  |       10,921 |       644,339 |
-| COIN     | COIN261204C00110000  |         1,307 |        244,409 | COIN270115P00090000  |        1,065 |       345,060 |
-| CRWV     | CRWV261204C00053000  |        20,982 |      3,147,300 | CRWV270115P00047500  |       21,879 |     9,561,123 |
-| CRWV     | CRWV270115C00070000  |        11,293 |      2,055,326 | CRWV261204P00052000  |       11,832 |     2,200,752 |
-| CRWV     | CRWV261211C00053000  |         6,526 |      2,036,112 | CRWV261204P00051000  |        5,553 |       749,655 |
-| GLD      | GLD270115C00360000   |        10,681 |      4,229,676 | GLD261218P00315000   |       10,198 |     1,611,284 |
-| GLD      | GLD270115C00350000   |         4,119 |      2,677,350 | GLD270115P00310000   |        1,739 |       556,480 |
-| GLD      | GLD270115C00375000   |        10,264 |      1,857,784 | GLD261224P00330000   |          527 |       311,457 |
-| GOOG     | GOOG261204C00290000  |         5,982 |      1,657,014 | GOOG261204P00287500  |        3,584 |     1,010,688 |
-| GOOG     | GOOG270115C00300000  |         1,787 |      1,631,531 | GOOG261204P00285000  |        3,754 |       694,490 |
-| GOOG     | GOOG270115C00290000  |           788 |      1,066,952 | GOOG261204P00282500  |        2,988 |       349,596 |
-| GOOGL    | GOOGL270115C00300000 |         7,390 |      7,833,400 | GOOGL261204P00290000 |        5,162 |     1,331,796 |
-| GOOGL    | GOOGL261218C00300000 |         5,582 |      3,031,026 | GOOGL270115P00280000 |          831 |       656,490 |
-| GOOGL    | GOOGL261204C00295000 |         8,042 |      1,720,988 | GOOGL270115P00270000 |        1,301 |       655,704 |
-| IBIT     | IBIT270115C00035000  |        17,162 |      2,814,568 | IBIT261218P00033000  |        8,719 |       941,652 |
-| IBIT     | IBIT270115C00037000  |         7,127 |        712,700 | IBIT261218P00031000  |       10,285 |       524,535 |
-| IBIT     | IBIT261224C00035000  |         3,284 |        325,116 | IBIT261231P00030000  |        5,029 |       311,798 |
-| INTC     | INTC261204C00061000  |        23,614 |      3,093,434 | INTC261204P00059000  |       16,111 |     1,304,991 |
-| INTC     | INTC261204C00062000  |        26,847 |      2,469,924 | INTC261211P00060000  |        4,582 |     1,131,754 |
-| INTC     | INTC270115C00070000  |         8,862 |      2,064,846 | INTC261204P00060000  |        8,834 |     1,104,250 |
-| IONQ     | IONQ261211C00029000  |         2,432 |        401,280 | IONQ261218P00028000  |          820 |       137,760 |
-| IONQ     | IONQ261211C00030000  |         2,900 |        371,200 | IONQ261218P00020000  |        3,584 |        39,424 |
-| IREN     | IREN270115C00020000  |         2,371 |        308,230 | IREN261204P00016000  |        9,467 |       492,284 |
-| IREN     | IREN261204C00016500  |         4,734 |        250,902 | IREN270115P00016000  |        1,207 |       282,438 |
-| IREN     | IREN261218C00022000  |         8,723 |        244,244 | IREN261211P00015500  |        3,217 |       276,662 |
-| MRVL     | MRVL261204C00155000  |        18,218 |      7,378,290 | MRVL270115P00145000  |        5,217 |     5,107,443 |
-| MRVL     | MRVL261204C00160000  |        17,584 |      3,780,560 | MRVL261204P00150000  |        9,529 |     2,630,004 |
-| MRVL     | MRVL261211C00155000  |         4,582 |      3,537,304 | MRVL261204P00152500  |        4,368 |     1,681,680 |
-| MSTR     | MSTR261204C00085000  |        11,875 |      2,660,000 | MSTR261218P00080000  |        2,962 |     1,347,710 |
-| MSTR     | MSTR261204C00084000  |         5,859 |      1,576,071 | MSTR261231P00050000  |       17,654 |     1,041,586 |
-| MSTR     | MSTR270115C00100000  |         3,258 |      1,482,390 | MSTR261204P00080000  |        5,081 |       604,639 |
-| NFLX     | NFLX270115C00065000  |         2,163 |        292,005 | NFLX261204P00060000  |        7,369 |       442,140 |
-| NFLX     | NFLX261204C00061000  |         6,941 |        263,758 | NFLX270115P00055000  |        3,774 |       388,722 |
-| NVDA     | NVDA270115C00170000  |        36,061 |     16,948,670 | NVDA261204P00150000  |       45,878 |    13,166,986 |
-| NVDA     | NVDA261204C00155000  |        50,683 |     12,315,969 | NVDA261218P00150000  |       10,579 |     6,982,140 |
-| NVDA     | NVDA261204C00152500  |        34,619 |     11,770,460 | NVDA270115P00150000  |        6,021 |     5,780,160 |
-| QCOM     | QCOM261211C00175000  |         2,329 |        593,895 | QCOM261204P00165000  |          844 |       220,284 |
-| QCOM     | QCOM261218C00170000  |           895 |        483,300 | QCOM261218P00150000  |          501 |        93,186 |
-| QCOM     | QCOM270115C00175000  |           568 |        423,160 | QCOM261218P00165000  |          135 |        81,540 |
-| QQQ      | QQQ261231C00715000   |        90,837 |     16,714,008 | QQQ261202P00666000   |      283,794 |    18,446,610 |
-| QQQ      | QQQ270115C00700000   |        22,378 |     16,693,988 | QQQ270115P00665000   |        8,202 |    16,404,000 |
-| QQQ      | QQQ270115C00690000   |         8,741 |      9,431,539 | QQQ261218P00650000   |       17,053 |    12,875,015 |
-| RGTI     | RGTI270115C00012000  |         5,210 |        390,750 | RGTI270115P00010000  |          204 |        21,420 |
-| RIOT     | RIOT261218C00022000  |        36,463 |      3,536,911 | RIOT270115P00018000  |        4,035 |       415,605 |
-| RIOT     | RIOT261218C00025000  |        72,557 |      2,249,267 | RIOT261204P00020500  |        2,635 |       123,845 |
-| RIOT     | RIOT261211C00022000  |        11,733 |        750,912 | RIOT261211P00020000  |        1,381 |       107,718 |
-| RKLB     | RKLB270115C00060000  |         1,167 |        652,353 | RKLB270115P00055000  |          539 |       226,380 |
-| RKLB     | RKLB261211C00060000  |         1,702 |        425,500 | RKLB261211P00056000  |          936 |       165,672 |
-| RKLB     | RKLB261204C00059000  |         2,609 |        386,132 | RKLB261204P00057000  |        1,642 |       152,706 |
-| SLV      | SLV270115C00043000   |         3,143 |        480,879 | SLV270115P00036000   |        3,132 |       285,012 |
-| SLV      | SLV270115C00041000   |         1,193 |        267,232 | SLV270115P00035000   |        3,865 |       270,550 |
-| SLV      | SLV261231C00041000   |         1,487 |        263,199 | SLV261218P00039000   |        2,302 |       253,220 |
-| SMH      | SMH270115C00480000   |         1,208 |      2,341,104 | SMH270115P00450000   |          861 |     2,234,295 |
-| SMH      | SMH270115C00515000   |         1,997 |      1,677,480 | SMH261218P00450000   |          934 |     1,541,100 |
-| SMH      | SMH261204C00460000   |         1,460 |        803,000 | SMH270115P00400000   |        1,516 |     1,422,008 |
-| SNDK     | SNDK261211C00095000  |         8,353 |      3,399,671 | SNDK261218P00085000  |        3,796 |     2,087,800 |
-| SNDK     | SNDK270115C00100000  |         3,992 |      3,165,656 | SNDK261211P00085000  |        4,044 |     1,496,280 |
-| SNDK     | SNDK261211C00100000  |        11,091 |      2,939,115 | SNDK261204P00085000  |        9,995 |     1,349,325 |
-| SPY      | SPY261203C00740000   |        91,841 |     13,867,991 | SPY261203P00738000   |       65,829 |    14,021,577 |
-| SPY      | SPY261231C00775000   |       102,522 |      9,432,024 | SPY261203P00737000   |       38,777 |     6,669,644 |
-| SPY      | SPY261203C00739000   |        46,226 |      9,060,296 | SPY261202P00738000   |      590,817 |     6,498,987 |
-| TLT      | TLT270115C00082000   |        38,508 |      2,156,448 | TLT261218P00079000   |        3,961 |       205,972 |
-| TLT      | TLT270115C00080000   |         5,520 |        690,000 | TLT261218P00079500   |        2,320 |       169,360 |
-| TLT      | TLT261218C00080000   |         9,059 |        679,425 | TLT261204P00079500   |        7,642 |       145,198 |
-| TSLA     | TSLA261204C00425000  |        16,566 |     11,281,446 | TSLA261204P00420000  |       14,087 |     6,902,630 |
-| TSLA     | TSLA261204C00430000  |        22,660 |     10,197,000 | TSLA261204P00422500  |        5,911 |     3,487,490 |
-| TSLA     | TSLA270115C00500000  |        21,327 |      9,597,150 | TSLA270115P00420000  |        1,364 |     2,939,420 |
-| TSLL     | TSLL261204C00012000  |         8,444 |        303,984 | TSLL261204P00011500  |        2,490 |        52,290 |
-| TSM      | TSM261218C00375000   |           688 |        856,560 | TSM261218P00370000   |          734 |       928,510 |
-| TSM      | TSM261204C00377500   |         1,800 |        675,000 | TSM270115P00360000   |          546 |       850,668 |
-| TSM      | TSM270115C00380000   |           362 |        665,718 | TSM261218P00360000   |          655 |       563,300 |
-| UNH      | UNH261204C00360000   |         3,659 |      1,353,830 | UNH270115P00350000   |        1,997 |     2,626,055 |
-| UNH      | UNH270115C00400000   |         2,370 |        981,180 | UNH261218P00355000   |          722 |       701,784 |
-| UNH      | UNH261218C00360000   |           860 |        885,800 | UNH270115P00310000   |        2,052 |       603,288 |
-| WULF     | WULF270115C00018000  |        15,523 |        574,351 | WULF261218P00013000  |        5,147 |       524,994 |
-| WULF     | WULF270115C00016000  |         7,087 |        517,351 | WULF270115P00010000  |        9,000 |       441,000 |
-| WULF     | WULF261231C00014000  |         1,477 |        155,085 | WULF261218P00011000  |       10,224 |       327,168 |
-| XLF      | XLF270115C00058000   |         1,269 |        121,824 | XLF270115P00057000   |        2,529 |       293,364 |
-| ^VIX     | VIX270120C00035000   |        72,541 |      4,860,247 | VIX261216P00018000   |       51,724 |     3,672,404 |
-| ^VIX     | VIX261216C00019500   |        27,229 |      3,131,335 | VIX261216P00017000   |       56,336 |     1,746,416 |
-| ^VIX     | VIX261216C00020000   |        19,951 |      2,054,953 | VIX270120P00017500   |        5,500 |       341,000 |
+| AAPL     | AAPL261204C00347500  |        44,471 |      7,159,831 | AAPL261204P00345000  |       38,743 |     4,494,188 |
+| AAPL     | AAPL261204C00350000  |        60,047 |      4,023,149 | AAPL270115P00340000  |        4,407 |     3,217,110 |
+| AAPL     | AAPL270115C00350000  |         4,043 |      4,002,570 | AAPL270115P00345000  |        2,442 |     2,234,430 |
+| AMZN     | AMZN261204C00260000  |        35,276 |      6,102,748 | AMZN261204P00257500  |       10,201 |     1,642,361 |
+| AMZN     | AMZN270115C00260000  |         3,301 |      3,895,180 | AMZN261204P00255000  |       14,619 |     1,257,234 |
+| AMZN     | AMZN261231C00270000  |         4,546 |      2,386,650 | AMZN261231P00235000  |        4,245 |       938,145 |
+| ARM      | ARM261211C00187500   |         2,136 |      1,275,192 | ARM261218P00165000   |        5,440 |     3,019,200 |
+| ARM      | ARM261204C00180000   |         2,532 |        962,160 | ARM261211P00170000   |        5,633 |     2,675,675 |
+| ARM      | ARM261211C00192500   |         1,976 |        652,080 | ARM270115P00150000   |        1,140 |       750,120 |
+| AVGO     | AVGO270115C00380000  |         3,182 |      3,643,390 | AVGO261204P00340000  |        4,021 |     1,266,615 |
+| AVGO     | AVGO261218C00350000  |         1,529 |      2,551,901 | AVGO270115P00280000  |        2,125 |       956,250 |
+| AVGO     | AVGO261204C00350000  |        10,062 |      2,495,376 | AVGO261218P00340000  |          547 |       937,558 |
+| BABA     | BABA270115C00095000  |         1,483 |        364,818 | BABA270115P00085000  |        1,400 |       522,200 |
+| CIFR     | CIFR261224C00008000  |         4,359 |        278,976 | CIFR261224P00007000  |        4,005 |       288,360 |
+| CIFR     | CIFR261218C00007500  |         3,045 |        255,780 | CIFR261218P00006000  |        2,384 |        69,136 |
+| COIN     | COIN261211C00100000  |         2,957 |      1,271,510 | COIN261224P00095000  |        1,742 |     1,238,562 |
+| COIN     | COIN261218C00100000  |         1,929 |      1,170,903 | COIN270115P00085000  |        1,815 |     1,098,075 |
+| COIN     | COIN261204C00100000  |         7,254 |        950,274 | COIN270115P00090000  |        1,304 |       984,520 |
+| CRWV     | CRWV270115C00070000  |        22,892 |      5,494,080 | CRWV270115P00045000  |        6,118 |     1,768,102 |
+| CRWV     | CRWV261218C00055000  |         3,643 |      1,639,350 | CRWV261218P00050000  |        3,602 |       900,500 |
+| CRWV     | CRWV270115C00060000  |         2,526 |      1,247,844 | CRWV261211P00052000  |        3,282 |       728,604 |
+| ETHA     | ETHA270115C00040000  |         8,085 |      1,608,915 | ETHA270115P00029000  |        2,297 |       238,888 |
+| GLD      | GLD270115C00350000   |        12,143 |     11,608,708 | GLD270115P00330000   |        8,998 |     5,713,730 |
+| GLD      | GLD261218C00350000   |         7,723 |      4,085,467 | GLD270115P00320000   |       10,592 |     4,099,104 |
+| GLD      | GLD270115C00375000   |         8,708 |      2,673,356 | GLD261218P00330000   |        3,078 |       991,116 |
+| GOOG     | GOOG270115C00300000  |         3,363 |      2,888,817 | GOOG270115P00285000  |          686 |       758,030 |
+| GOOG     | GOOG261204C00290000  |         6,122 |        948,910 | GOOG261218P00275000  |        2,037 |       702,765 |
+| GOOG     | GOOG270115C00290000  |           374 |        480,964 | GOOG261204P00285000  |        2,292 |       297,960 |
+| GOOGL    | GOOGL270115C00300000 |         3,487 |      3,622,993 | GOOGL261204P00290000 |        7,404 |     1,243,872 |
+| GOOGL    | GOOGL261218C00300000 |         4,844 |      2,494,660 | GOOGL261218P00290000 |          680 |       521,560 |
+| GOOGL    | GOOGL261204C00292500 |        10,665 |      2,314,305 | GOOGL270115P00270000 |          950 |       484,500 |
+| IBIT     | IBIT270115C00030000  |        13,538 |      3,452,190 | IBIT270115P00025000  |       23,894 |     3,010,644 |
+| IBIT     | IBIT261218C00030000  |        15,921 |      2,738,412 | IBIT261218P00028000  |       20,028 |     2,783,892 |
+| IBIT     | IBIT270115C00035000  |        28,146 |      2,195,388 | IBIT261231P00025000  |       26,209 |     2,673,318 |
+| INTC     | INTC270115C00065000  |         5,226 |      2,560,740 | INTC261204P00063000  |       18,698 |     2,168,968 |
+| INTC     | INTC261211C00065000  |        12,495 |      2,461,515 | INTC261204P00062000  |       22,995 |     1,678,635 |
+| INTC     | INTC261218C00070000  |        16,067 |      2,265,447 | INTC261211P00060000  |        5,931 |       865,926 |
+| IONQ     | IONQ270115C00040000  |         8,772 |      2,280,720 | IONQ261211P00033000  |        2,266 |       353,496 |
+| IONQ     | IONQ261218C00035000  |         6,920 |      1,958,360 | IONQ261204P00033000  |        6,316 |       296,852 |
+| IONQ     | IONQ261204C00035000  |        16,131 |      1,532,445 | IONQ261218P00030000  |        2,378 |       237,800 |
+| IREN     | IREN270115C00017000  |         3,130 |        748,070 | IREN261204P00016000  |        8,107 |       308,066 |
+| IREN     | IREN270115C00020000  |         3,200 |        432,000 | IREN261218P00016000  |        2,060 |       296,640 |
+| IREN     | IREN261211C00017000  |         4,217 |        387,964 | IREN270115P00015000  |        1,221 |       219,780 |
+| MARA     | MARA270115C00007000  |        13,101 |        510,939 | MARA270115P00005000  |       17,724 |       726,684 |
+| MARA     | MARA261204C00006000  |        20,025 |        180,225 | MARA261218P00005500  |       10,125 |       374,625 |
+| MRVL     | MRVL261204C00165000  |         8,026 |      1,532,966 | MRVL261211P00160000  |        1,712 |     1,215,520 |
+| MRVL     | MRVL261204C00162500  |         4,868 |      1,387,380 | MRVL270115P00160000  |          831 |     1,163,400 |
+| MRVL     | MRVL261204C00170000  |        14,791 |      1,227,653 | MRVL261204P00160000  |        3,033 |       770,382 |
+| MSTR     | MSTR261211C00075000  |        33,939 |     12,557,430 | MSTR270115P00070000  |        6,377 |     6,211,198 |
+| MSTR     | MSTR261211C00080000  |        41,871 |      8,457,942 | MSTR270115P00065000  |        8,151 |     6,154,005 |
+| MSTR     | MSTR270115C00100000  |        11,525 |      2,547,025 | MSTR261204P00070000  |       23,302 |     4,870,118 |
+| NFLX     | NFLX261204C00060000  |        16,561 |        662,440 | NFLX261211P00059000  |        1,694 |       154,154 |
+| NFLX     | NFLX261211C00060000  |         4,573 |        548,760 | NFLX261204P00059000  |        6,878 |       144,438 |
+| NFLX     | NFLX270115C00060000  |         1,410 |        430,050 | NFLX261218P00059000  |          919 |       124,065 |
+| NVDA     | NVDA261204C00152500  |       132,833 |     22,847,276 | NVDA261204P00150000  |       75,152 |    17,811,024 |
+| NVDA     | NVDA261204C00155000  |       176,817 |     18,212,151 | NVDA261204P00149000  |       42,425 |     8,188,025 |
+| NVDA     | NVDA270115C00170000  |        36,206 |     15,749,610 | NVDA261204P00148000  |       47,028 |     7,195,284 |
+| QBTS     | QBTS270115C00012000  |        18,074 |      1,915,844 | QBTS261218P00010000  |        1,590 |       108,120 |
+| QBTS     | QBTS270115C00011000  |         5,777 |        814,557 | QBTS270115P00010000  |          624 |        72,384 |
+| QBTS     | QBTS261204C00011000  |        14,995 |        374,875 | QBTS261204P00010500  |        1,897 |        56,910 |
+| QCOM     | QCOM261218C00170000  |           370 |        259,000 | QCOM270115P00165000  |           82 |        77,982 |
+| QQQ      | QQQ261204C00675000   |        46,554 |     11,778,162 | QQQ270115P00670000   |       12,282 |    23,814,798 |
+| QQQ      | QQQ261218C00683000   |        13,436 |     11,232,496 | QQQ261204P00670000   |       63,472 |    19,168,544 |
+| QQQ      | QQQ261231C00691000   |        12,856 |     11,146,152 | QQQ261231P00625000   |       32,409 |    16,625,817 |
+| RGTI     | RGTI270115C00015000  |         7,285 |        502,665 | RGTI261218P00012000  |        2,221 |       262,078 |
+| RGTI     | RGTI261211C00013000  |         5,321 |        282,013 | RGTI270115P00012000  |          842 |       131,352 |
+| RGTI     | RGTI261211C00012500  |         3,899 |        272,930 | RGTI270115P00011000  |        1,218 |       129,108 |
+| RIOT     | RIOT261211C00021000  |        27,116 |      2,142,164 | RIOT270115P00018000  |        3,517 |       457,210 |
+| RIOT     | RIOT261211C00023000  |        51,614 |      1,393,578 | RIOT261218P00020000  |        2,653 |       331,625 |
+| RIOT     | RIOT261204C00021000  |        43,989 |      1,011,747 | RIOT261211P00020000  |        1,719 |       151,272 |
+| RKLB     | RKLB270115C00065000  |           670 |        294,800 | RKLB261231P00059000  |          868 |       381,920 |
+| RKLB     | RKLB270115C00070000  |         1,014 |        288,990 | RKLB261211P00059000  |        1,370 |       339,760 |
+| RKLB     | RKLB261211C00063000  |         1,405 |        281,000 | RKLB261211P00060000  |          861 |       247,107 |
+| SLV      | SLV270115C00045000   |         9,628 |      1,376,804 | SLV270115P00039000   |        2,918 |       431,864 |
+| SLV      | SLV261218C00045000   |        11,665 |        699,900 | SLV270115P00040000   |        1,052 |       194,620 |
+| SLV      | SLV261218C00042500   |         3,662 |        498,032 | SLV261204P00041500   |        3,100 |       179,800 |
+| SMH      | SMH270115C00475000   |         2,658 |      6,732,714 | SMH270115P00450000   |          509 |     1,129,980 |
+| SMH      | SMH261218C00475000   |         3,212 |      5,460,400 | SMH261218P00450000   |          973 |     1,099,490 |
+| SMH      | SMH261218C00500000   |         3,037 |      2,125,900 | SMH270115P00440000   |          559 |     1,006,200 |
+| SNDK     | SNDK261211C00110000  |        29,135 |     10,197,250 | SNDK261204P00100000  |       19,376 |     4,650,240 |
+| SNDK     | SNDK261218C00110000  |         8,068 |      4,477,740 | SNDK261211P00100000  |        4,533 |     2,719,800 |
+| SNDK     | SNDK261204C00102500  |        15,953 |      3,844,673 | SNDK261211P00095000  |        3,701 |     1,428,586 |
+| SPY      | SPY261204C00740000   |       109,713 |     25,563,129 | SPY261204P00739000   |       54,029 |    12,534,728 |
+| SPY      | SPY261204C00742000   |        51,462 |      7,410,528 | SPY261204P00738000   |       64,002 |    12,480,390 |
+| SPY      | SPY270115C00740000   |         4,490 |      7,004,400 | SPY261210P00730000   |       36,210 |    11,152,680 |
+| TLT      | TLT270115C00080000   |        12,901 |      1,651,328 | TLT261218P00079000   |        6,336 |       335,808 |
+| TLT      | TLT261218C00080000   |         7,666 |        590,282 | TLT261204P00079500   |       17,798 |       249,172 |
+| TLT      | TLT261231C00080000   |         3,523 |        348,777 | TLT270115P00078000   |        1,129 |        63,224 |
+| TSLA     | TSLA261231C00440000  |        21,973 |     32,102,553 | TSLA261204P00420000  |       21,876 |     7,656,600 |
+| TSLA     | TSLA261204C00425000  |        40,237 |     22,130,350 | TSLA261204P00422500  |       13,080 |     5,951,400 |
+| TSLA     | TSLA261204C00430000  |        50,292 |     17,099,280 | TSLA261218P00420000  |        2,468 |     3,381,160 |
+| TSM      | TSM270115C00380000   |           405 |        830,250 | TSM261211P00365000   |          553 |       370,510 |
+| TSM      | TSM270115C00400000   |           661 |        826,250 | TSM261211P00375000   |          296 |       335,072 |
+| TSM      | TSM261211C00380000   |           922 |        691,500 | TSM261204P00370000   |        1,394 |       317,832 |
+| UNH      | UNH270115C00400000   |           933 |        419,850 | UNH261218P00360000   |        2,985 |     3,059,625 |
+| UNH      | UNH261211C00370000   |           794 |        301,720 | UNH261211P00360000   |        2,094 |     1,413,450 |
+| UNH      | UNH261218C00365000   |           242 |        225,060 | UNH270115P00350000   |          615 |       710,325 |
+| XLF      | XLF270115C00059000   |         8,075 |        331,075 | XLF270115P00056000   |      103,841 |    11,007,146 |
+| XLF      | XLF261218C00057500   |         4,555 |        186,755 | XLF261218P00056000   |       42,017 |     2,394,969 |
+| XLF      | XLF261218C00058000   |         4,800 |        139,200 | XLF270115P00055000   |       21,164 |     1,629,628 |
+| ^VIX     | VIX270120C00025000   |        94,660 |     11,264,540 | VIX261216P00018000   |       58,466 |     4,092,620 |
+| ^VIX     | VIX270120C00020000   |        29,443 |      6,035,815 | VIX261216P00017000   |       23,441 |       726,671 |
+| ^VIX     | VIX270120C00050000   |        91,403 |      3,381,911 | VIX261216P00017500   |       13,720 |       644,840 |
 
 *premium = volume × lastPrice × 100 · OTM = calls strike>spot, puts strike<spot · T4 uses the cleaned chain: ≥2 DTE, OTM only, leveraged ETFs folded into their underlying, ^VIX ratio inverted · Net Signed Premium = bought calls/sold puts minus sold calls/bought puts, side from lastPrice vs bid/ask (prints outside the closing quote are not signed) · generated by options-flow-pipeline*
 
 ---
 
-**Data quality:** requested: 52 · fetched: 52 · failed: 0 · gated: 9 · stale volume: 23,004 contracts (47% of premium) dropped
+**Data quality:** requested: 52 · fetched: 52 · failed: 0 · gated: 9 · stale volume: 21,089 contracts (27% of premium) dropped
 
-_Signal check (next-day rank correlation, last 20 sessions): composite IC +0.064 (t +1.1, n=20) · flow_pct IC +0.002 (t +0.1, n=20) · trend_pct IC +0.055 (t +0.7, n=20)_
+_Signal check (next-day rank correlation, last 20 sessions): composite IC +0.096 (t +1.9, n=20) · flow_pct IC +0.009 (t +0.2, n=20) · trend_pct IC +0.071 (t +0.9, n=20)_
 
-_Signal check, next 5 sessions (rank correlation, last 20 resolved sessions; windows overlap, so t is overstated): composite IC +0.103 (t +2.2, n=20) · flow_pct IC -0.125 (t -3.3, n=20) · trend_pct IC +0.171 (t +2.9, n=20)_
+_Signal check, next 5 sessions (rank correlation, last 20 resolved sessions; windows overlap, so t is overstated): composite IC +0.115 (t +2.7, n=20) · flow_pct IC -0.119 (t -3.0, n=20) · trend_pct IC +0.163 (t +2.6, n=20)_
