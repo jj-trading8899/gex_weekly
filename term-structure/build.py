@@ -408,7 +408,9 @@ def build_ticker(t, v, snap_date, hist=None, cal=None, rm=None, events=None):
 
     # ---- regime: net positioning into opex leads, the flip zone refines ----
     fz = f"${flip:.0f}" if flip is not None else ""
-    if opex_net < 0:
+    if abs(opex_net) < 2000:   # thin board (<2K, raw units here): too small to read a sign into
+        tone, regime = "mix", "near-flat board into opex" + (f" · below flip {fz}" if pos == "below" else f" · on the flip {fz}" if pos == "in" and flip is not None else "")
+    elif opex_net < 0:
         tone, regime = "neg", "net negative into opex · bigger swings" + (f" · below flip {fz}" if pos == "below" else "")
     elif pos == "below":
         tone, regime = "mix", f"positive board · below flip {fz}"
@@ -598,7 +600,7 @@ def glance(stats):
     for s in stats:
         spot, net, pos, b = s["spot"], s["opex_net"], s["pos"], s["band"]
         boxed = s["down_kind"] in ("buy", "weak") and s["first"] and (s["first"] - s["down"]) / spot < 0.03
-        if net < 0:
+        if net <= -2:   # a thin (<2K) board is read by its flip position, not its sign
             lean = "down" if pos == "below" else "swing"
         elif pos == "below":
             lean = "shaky"
@@ -677,7 +679,11 @@ def headlines(stats):
         if s["flip"] is not None and s["pos"] == "below":   # below its flip zone
             below.append(s); used.add(s["t"])
             continue
-        if s["opex_net"] < 0:   # above its flip but net negative into opex: nothing is pulling it up
+        if abs(s["opex_net"]) < 2:   # thin board (<2K either way): too small to call it negative or positive
+            where = "above" if s["pos"] == "above" else "on"
+            boxed.append(f"<b>{s['t']}</b> is {where} {fl(s)} with almost no net positioning into opex "
+                         f"({fmt_k(s['opex_net'])}), so dealers aren't steering it much either way")
+        elif s["opex_net"] < 0:   # above its flip but net negative into opex: nothing is pulling it up
             where = "above" if s["pos"] == "above" else "on"
             boxed.append(f"<b>{s['t']}</b> is {where} {fl(s)} but net negative into opex ({fmt_k(s['opex_net'])}), "
                          f"so swings are likely to be bigger")
