@@ -5,20 +5,24 @@ Builds the "TradeEcho Single Stocks Term Structure" page (NVDA, TSLA, AAPL, AMZN
 ## Layout
 
 ```
-capture/capture.js   browser snippet: pulls Dealer Edge data for the 6 tickers (runs in your signed-in TradeEcho tab)
+capture/capture.js   browser snippet: pulls Dealer Edge data for the 7 tickers (runs in your signed-in TradeEcho tab)
 data/raw/DATE.json   one compact snapshot per run (input)
 data/built-DATE.json derived levels and text for that run (audit trail)
 template.html        page layout and rendering
 build.py             snapshot -> index.html
 index.html           the finished page (served by GitHub Pages at /term-structure/)
-capture/save_from_transcript.py  Claude-run helper: saves the snippet's returned JSON to data/raw/
+capture/save_from_transcript.py  older Claude helper (one-piece output)
+capture/join_halves.py           Claude helper: joins the capture printed in two halves and saves data/raw/DATE.json
+data/events.json     known dates (earnings) per ticker, for the expected-move warning
 ```
 
 ## Daily run (after the 4 pm ET close; TradeEcho refreshes about 4:05 pm ET)
 
 1. **Capture**: open https://app.tradeecho.com while signed in, open DevTools Console, paste `capture/capture.js`, press Enter.
    A file `te_capture_YYYY-MM-DD.json` downloads. Move it to `data/raw/YYYY-MM-DD.json`.
-   (Claude can do this step in its browser: it runs the same snippet and saves the result.)
+   (Claude does this in its built-in browser: it runs the same snippet inside the page with `TE_NO_DOWNLOAD`,
+   prints the JSON in two halves (`<<C0>>`…`<<E0>>`, then `<<C1>>`…`<<E1>>`) because output is cut near 50K characters,
+   and saves it with `python3 capture/join_halves.py <capturedAt prefix> <date> <LEN>`.)
 2. **Build**: `python3 build.py` (uses the newest file in `data/raw/`), or `python3 build.py data/raw/2026-10-09.json`.
 3. **Publish**: commit `data/` and `index.html` and push to `main` (GitHub Pages serves it), and republish the artifact.
 
