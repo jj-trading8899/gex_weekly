@@ -509,7 +509,8 @@ def build_ticker(t, v, snap_date, hist=None, cal=None, rm=None, events=None):
         "first": first_r["k"] if first_r else None,
         "major": major_r["k"] if major_r and major_r is not first_r else None,
         "down": down_r["k"] if down_r else None, "down_kind": down_r["kind"] if down_r else None,
-        "gap": gaps[0]["k"] if gaps else None,
+        # the no-support level quoted after a support must sit below that support
+        "gap": next((g["k"] for g in gaps if not down_r or down_r["kind"] not in ("buy", "weak") or g["k"] < down_r["k"]), None),
         "opex_net": k(opex_net), "front_net": k(front_net), "front": md(cols[0]),
         "opex1": lv_exp, "opex2": opex2, "o2": o2,
         "biggest": (biggest[0], k(biggest[1])) if biggest else None,
