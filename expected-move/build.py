@@ -501,7 +501,7 @@ def one(tag, ser, lv, spot, dp, dampf, sig, vw, vexflip, nobid, wk_start, cap_da
     bits = []
     if blend:
         bits.append("Blended read: SPX %.1f%% / SPY %.1f%% by positioning strength, SPY scaled at "
-                    "the live %.4f basis." % (blend[0] * 100, blend[1] * 100, blend[2]))
+                    "the %.4f basis (median of the previous five captures)." % (blend[0] * 100, blend[1] * 100, blend[2]))
     else:
         bits.append("Standalone, no blend.")
     bits.append("Ranges are centred on the close and sized from recent movement: a typical "
