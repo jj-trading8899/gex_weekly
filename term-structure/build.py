@@ -636,7 +636,7 @@ def headlines(stats):
             if s["pos"] == "in" and s["band"]["wide"]:
                 line = (f"<b>{s['t']}</b> is the one to watch. It's inside a flip zone that has been moving "
                         f"(${s['band']['lo']:.0f}–{s['band']['hi']:.0f})")
-            if s["biggest"] and s["biggest"][0] > s["spot"]:
+            if s["biggest"] and s["biggest"][0] > s["spot"] and s["biggest"][1] >= 2:   # skip a thin (<2K) "largest" level
                 size = "a very large" if s["biggest"][1] >= 100 else "its largest"
                 line += f", under {size} ${strike_s(s['biggest'][0])} level ({fmt_k(s['biggest'][1])})"
             line += "."
