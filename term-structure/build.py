@@ -475,7 +475,7 @@ def build_ticker(t, v, snap_date, hist=None, cal=None, rm=None, events=None):
         parts.append("No real support below spot.")
     if gaps:
         parts.append(f"There's no support at ${strike_s(gaps[0]['k'])}.")
-    if k(front_net) < 0:  # ignore nets that round to 0.0K
+    if k(front_net) <= -2:  # a thin (<2K) front expiry is near-flat, not negative
         parts.append(f"The {md(cols[0])} front expiry is net negative ({fmt_k(k(front_net))}), "
                      "so near-term swings can overshoot before opex takes over.")
     o2 = opex_view(spot, by_exp, sums, opex2)
@@ -665,7 +665,7 @@ def headlines(stats):
         else:
             line = (f"<b>{big['t']}</b> has the next-most positioning into opex ({fmt_k(big['opex_net'])}, after "
                     f"<b>{top['t']}</b>'s {fmt_k(top['opex_net'])}), centred on {span(big['core'])}.")
-        if big["front_net"] < 0:
+        if big["front_net"] <= -2:   # skip a thin (<2K) front expiry
             line += f" The {big['front']} expiry is net negative, though, so the next few sessions could be choppy."
         if big["flip"] is not None and big["pos"] == "below":
             line += f" It closed below {fl(big)}, so moves can run until it gets back above."
