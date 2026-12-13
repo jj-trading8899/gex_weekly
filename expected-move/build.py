@@ -248,6 +248,8 @@ def project(lv, spot, sig, vw, dirs, dp, dampf, nobid, n_done, opex_friday=True,
 W, H = 760, 680
 PX0, PX1, AXR = 12, 748, 96
 CL, CR, T, B, DAYY = 150, 736, 88, 536, 648
+GUT = 140           # right gutter for level labels, kept clear of the day columns
+BW = 74             # day box width
 G, RD, A, M = "#3ddc84", "#ef5350", "#e8c14a", "#6a6a75"
 STEPS = [0.25, 0.5, 1, 2, 2.5, 5, 10, 20, 25, 50, 100]
 CHW = 0.60          # JetBrains Mono advance width per em
@@ -272,7 +274,7 @@ def svg(d):
     y0, y1 = (rl // step) * step, -((-rh) // step) * step
     Y = lambda v: B - (v - y0) / (y1 - y0) * (B - T)
     n = len(d["days"])
-    cw = (CR - CL) / n
+    cw = (CR - GUT - CL) / n
     CX = lambda i: CL + cw * (i + .5)
     sg = lambda v: ("+" if v >= d["spot"] else "") + "%.2f%%" % ((v / d["spot"] - 1) * 100)
 
@@ -320,25 +322,25 @@ def svg(d):
         c = "#7d8794" if flat else (G if up else RD)
         hv, hp = Y(p["hi"]) - 38, Y(p["hi"]) - 16
         lv_, lp = Y(p["lo"]) + 34, Y(p["lo"]) + 56
-        for s_, yy, fs in ((f(p["hi"]), hv, 24), (sg(p["hi"]), hp, 19),
-                           (f(p["lo"]), lv_, 24), (sg(p["lo"]), lp, 19)):
+        for s_, yy, fs in ((f(p["hi"]), hv, 22), (sg(p["hi"]), hp, 17),
+                           (f(p["lo"]), lv_, 22), (sg(p["lo"]), lp, 17)):
             ww = tw(s_, fs)
             boxes.append((x - ww / 2, yy - fs * .78, x + ww / 2, yy + fs * .26))
         dm.append('<line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f" stroke="#4a4a52" stroke-width="2"/>'
                   '<rect x="%.1f" y="%.1f" width="38" height="5" fill="%s"/>'
                   '<rect x="%.1f" y="%.1f" width="38" height="5" fill="%s"/>'
                   % (x, Y(p["hi"]), x, Y(p["lo"]), x - 19, Y(p["hi"]) - 2.5, G, x - 19, Y(p["lo"]) - 2.5, RD))
-        dm.append('<text x="%.1f" y="%.1f" text-anchor="middle" fill="%s" font-size="24" font-weight="700">%s</text>'
-                  '<text x="%.1f" y="%.1f" text-anchor="middle" fill="%s" font-size="19">%s</text>'
-                  '<text x="%.1f" y="%.1f" text-anchor="middle" fill="%s" font-size="24" font-weight="700">%s</text>'
-                  '<text x="%.1f" y="%.1f" text-anchor="middle" fill="%s" font-size="19">%s</text>'
+        dm.append('<text x="%.1f" y="%.1f" text-anchor="middle" fill="%s" font-size="22" font-weight="700">%s</text>'
+                  '<text x="%.1f" y="%.1f" text-anchor="middle" fill="%s" font-size="17">%s</text>'
+                  '<text x="%.1f" y="%.1f" text-anchor="middle" fill="%s" font-size="22" font-weight="700">%s</text>'
+                  '<text x="%.1f" y="%.1f" text-anchor="middle" fill="%s" font-size="17">%s</text>'
                   % (x, hv, G, f(p["hi"]), x, hp, G, sg(p["hi"]),
                      x, lv_, RD, f(p["lo"]), x, lp, RD, sg(p["lo"])))
         by = Y(p["bodyHi"])
         bh = max(Y(p["bodyLo"]) - by, 18)
-        dm.append('<rect x="%.1f" y="%.1f" width="80" height="%.1f" rx="7" fill="%s" fill-opacity=".72" '
+        dm.append('<rect x="%.1f" y="%.1f" width="%d" height="%.1f" rx="7" fill="%s" fill-opacity=".72" '
                   'stroke="%s" stroke-width="2.5"/>'
-                  % (x - 40, by, bh, c, c))
+                  % (x - BW / 2, by, BW, bh, c, c))
         if not flat:
             # drawn last (see end of svg) so level lines and label backings never cover it
             cy = by + bh / 2
@@ -354,29 +356,30 @@ def svg(d):
     o += dm
 
     # level labels: de-collide vertically, then dodge the day text
-    FS, LS = 19, 1.4
+    FS, LS = 16, 0
     # The spot level is carried by the dashed line and the NOW pill at the left;
     # it needs no gutter label of its own.
-    marks = [(d["callwall"], d["ceilLabel"], RD, 0),
-             (d["putwall"], d["floorLabel"], G, 0), (d["brk"], "IF FLOOR BREAKS &#8594;", M, 2)]
-    if abs(d["callwall"] - d["pin"]) / d["spot"] >= .0015:
+    sep_pin = abs(d["callwall"] - d["pin"]) / d["spot"] >= .0015
+    marks = [(d["callwall"], "CEILING" if sep_pin else "CEILING / PIN", RD, 0),
+             (d["putwall"], "FLOOR", G, 0), (d["brk"], "BREAKDOWN", M, 2)]
+    if sep_pin:
         marks.insert(1, (d["pin"], "PIN", A, 0))
     marks.sort(key=lambda m: -m[0])
     ys = [Y(m[0]) for m in marks]
     for i in range(1, len(ys)):
-        if ys[i] - ys[i - 1] < 34:
-            ys[i] = ys[i - 1] + 34
+        if ys[i] - ys[i - 1] < 24:
+            ys[i] = ys[i - 1] + 24
     shift = max(0, ys[-1] - (B + 58))
     ys = [y - shift for y in ys]
-    widths = [tw(m[1], FS, LS) + 14 for m in marks]
+    widths = [tw(m[1], FS, LS) + 10 for m in marks]
 
     def clash(j, y):
-        bx = (CR - widths[j], y - 16, CR + 2, y + 16)
+        bx = (CR - widths[j], y - 11, CR + 2, y + 11)
         for b in boxes:
             if not (bx[2] < b[0] or bx[0] > b[2] or bx[3] < b[1] or bx[1] > b[3]):
                 return True
         for k, yk in enumerate(ys):
-            if k != j and abs(yk - y) < 34:
+            if k != j and abs(yk - y) < 24:
                 return True
         return y < T - 28 or y > B + 58
     for j in range(len(ys)):
@@ -387,25 +390,26 @@ def svg(d):
                     break
     for (val, lab, col, kind), ya in zip(marks, ys):
         yt = Y(val)
-        ww = tw(lab, FS, LS) + 14
+        ww = tw(lab, FS, LS) + 10
         x0 = CR - ww
         dash = ' stroke-dasharray="4 5"' if kind == 2 else (' stroke-dasharray="7 6"' if kind == 1 else "")
+        # level lines stop at the gutter so they never run through a label
         o.append('<line x1="104" y1="%.1f" x2="%d" y2="%.1f" stroke="%s" stroke-width="1.4" opacity=".65"%s/>'
-                 % (yt, CR + 4, yt, col, dash))
+                 % (yt, CR - GUT + 4, yt, col, dash))
         if abs(ya - yt) > 2:
             o.append('<path d="M%.1f %.1f L%.1f %.1f" stroke="%s" stroke-width="1.2" opacity=".5" fill="none"/>'
                      '<path d="M%.1f %.1f L%.1f %.1f L104 %.1f" stroke="%s" stroke-width="1" opacity=".3" fill="none"/>'
-                     % (x0 - 16, ya, x0 - 6, ya, col, x0 - 16, ya, x0 - 28, yt, yt, col))
-        o.append('<rect x="%.1f" y="%.1f" width="%.1f" height="32" rx="4" fill="#0b0b0d"/>'
+                     % (x0 - 10, ya, x0 - 2, ya, col, x0 - 10, ya, CR - GUT + 4, yt, yt, col))
+        o.append('<rect x="%.1f" y="%.1f" width="%.1f" height="22" rx="4" fill="#0b0b0d"/>'
                  '<text x="%d" y="%.1f" text-anchor="end" fill="%s" font-size="%d" letter-spacing="%s">%s</text>'
-                 % (x0, ya - 16, ww + 4, CR, ya + 7, col, FS, LS, lab))
+                 % (x0, ya - 11, ww + 4, CR, ya + 5, col, FS, LS, lab))
 
     nl = "NOW %s" % f(d["spot"])
     nw = tw(nl, 19) + 26
     ny = Y(d["spot"])
     # dashed spot line, previously drawn as part of the (now removed) gutter mark
     o.append('<line x1="104" y1="%.1f" x2="%d" y2="%.1f" stroke="%s" stroke-width="1.4" '
-             'opacity=".65" stroke-dasharray="7 6"/>' % (ny, CR + 4, ny, A))
+             'opacity=".65" stroke-dasharray="7 6"/>' % (ny, CR - GUT + 4, ny, A))
     o.append('<rect x="16" y="%.1f" width="%.1f" height="32" rx="8" fill="%s"/>'
              '<text x="%.1f" y="%.1f" text-anchor="middle" fill="#231d05" font-size="19" font-weight="700">%s</text>'
              % (ny - 16, nw, A, 16 + nw / 2, ny + 7, nl))
@@ -430,7 +434,7 @@ body{background:var(--bg);color:var(--ink);font-family:var(--mono);margin:0}
 .stamp b{color:var(--dn);font-weight:700}
 section{display:flex;flex-direction:column;gap:10px}
 h2{font-size:26px;font-weight:700;letter-spacing:-.6px;margin:0;text-wrap:balance;line-height:1.2}
-h2.dn{color:var(--dn)} h2.up{color:var(--up)} h3.lean{font-size:17px;font-weight:700;margin:26px 0 0;color:#c8c8d0;letter-spacing:.2px}
+h2.dn{color:var(--dn)} h2.up{color:var(--up)} h3.lean{font-size:17px;font-weight:700;margin:26px 0 0;color:#c8c8d0;letter-spacing:.2px} .lhl{font-size:18px;font-weight:700;margin:0;letter-spacing:-.3px} .lhl.dn{color:var(--dn)} .lhl.up{color:var(--up)}
 .ssub{font-size:12px;color:var(--dim);margin:0}
 .rail{font-size:11px;color:var(--ink);margin:2px 0 4px;line-height:2.1}
 .rail em{font-style:normal;color:var(--dim);letter-spacing:.6px}
@@ -615,8 +619,8 @@ def main():
         cls = "dn" if d["headline"] not in ("The corridor is lifting.", "The pin's still in charge.") else "up"
         lean = ""
         if d["ticker"] in ("SPX", "SPY", "QQQ"):
-            lean = ('<h3 class="lean">%s &#183; (v2)</h3><div class="plot">%s</div>'
-                    % (d["ticker"], svg(lean_copy(d))))
+            lean = ('<h3 class="lean">%s &#183; (v2)</h3><p class="lhl %s">%s</p><div class="plot">%s</div>'
+                    % (d["ticker"], cls, d["headline"], svg(lean_copy(d))))
         secs.append('<section><h2 class="%s">%s</h2>'
                     '<p class="ssub">%s &#183; spot %s at the %s close</p>%s'
                     '<div class="plot">%s</div><p class="note">%s</p>%s</section>'
