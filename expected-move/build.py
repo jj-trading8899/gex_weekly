@@ -287,7 +287,7 @@ def svg(d):
                  % (Y(v), CR + 4, Y(v), AXR, Y(v) + 7, M, f(v)))
         v += step
 
-    boxes, dm = [], []
+    boxes, dm, arrows = [], [], []
     for i, p in enumerate(d["days"]):
         x = CX(i)
         if p.get("holiday"):
@@ -339,9 +339,13 @@ def svg(d):
         dm.append('<rect x="%.1f" y="%.1f" width="80" height="%.1f" rx="7" fill="%s" fill-opacity=".72" '
                   'stroke="%s" stroke-width="2.5"/>'
                   % (x - 40, by, bh, c, c))
-        dm.append("" if flat else
-                  ('<path d="M%.1f %.1f l9 -12 l9 12 z" fill="#0b0b0d"/>' % (x - 9, by + bh / 2 + 6) if up
-                   else '<path d="M%.1f %.1f l9 12 l9 -12 z" fill="#0b0b0d"/>' % (x - 9, by + bh / 2 - 6)))
+        if not flat:
+            # drawn last (see end of svg) so level lines and label backings never cover it
+            cy = by + bh / 2
+            arrows.append('<circle cx="%.1f" cy="%.1f" r="17" fill="%s" stroke="#0b0b0d" stroke-width="2.5"/>'
+                          % (x, cy, c)
+                          + ('<path d="M%.1f %.1f l11 -15 l11 15 z" fill="#0b0b0d"/>' % (x - 11, cy + 7) if up
+                             else '<path d="M%.1f %.1f l11 15 l11 -15 z" fill="#0b0b0d"/>' % (x - 11, cy - 7)))
         dm.append('<text x="%.1f" y="%d" text-anchor="middle" fill="#c8c8d0" font-size="24" '
                   'font-weight="700" letter-spacing="2">%s</text>' % (x, DAYY, p["d"]))
         if p.get("half"):
@@ -405,6 +409,7 @@ def svg(d):
     o.append('<rect x="16" y="%.1f" width="%.1f" height="32" rx="8" fill="%s"/>'
              '<text x="%.1f" y="%.1f" text-anchor="middle" fill="#231d05" font-size="19" font-weight="700">%s</text>'
              % (ny - 16, nw, A, 16 + nw / 2, ny + 7, nl))
+    o += arrows
     return "".join(o) + "</svg>"
 
 # ------------------------------------------------------------------- assembly
