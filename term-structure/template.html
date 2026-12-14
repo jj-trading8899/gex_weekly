@@ -20,6 +20,7 @@ h1{ font-size:19px; margin:0 0 3px; letter-spacing:.02em; }
   box-shadow:0 1px 2px rgba(0,0,0,.35); }
 .chd{ display:flex; align-items:baseline; gap:9px; flex-wrap:wrap; }
 .tk{ font-size:18px; font-weight:600; letter-spacing:.03em; }
+.nm{ font-size:11px; color:#8a90a0; font-weight:400; letter-spacing:.01em; }
 .spot{ font-size:16px; font-weight:600; color:#e0b23a; }
 .chg{ font-size:12px; font-weight:600; }
 .pos{ color:#34d399; } .neg{ color:#f87171; } .flat{ color:#9aa0b0; }
@@ -157,6 +158,7 @@ h1{ font-size:19px; margin:0 0 3px; letter-spacing:.02em; }
 <script>
 // ---- DATA injected by build.py from data/raw/<date>.json (TradeEcho Dealer Edge capture) ----
 const P = /*__PAYLOAD__*/null;
+const NM = (t)=> (P.names||{})[t] ? '<span class="nm">'+P.names[t]+'</span>' : '';
 const SNAPSHOT = P.snapshot, NEXT_OPEX = P.nextOpex, DATA = P.cards;
 
 const toneStyle = {
@@ -187,7 +189,7 @@ if(!(P.headlines||[]).length) document.getElementById("hl").hidden = true;
   for(const d of M){
     const m=d.move, lo=m.d5_90[0], hi=m.d5_90[1], W=hi-lo, pc=(v)=>Math.max(0,Math.min(100,(v-lo)/W*100));
     h+='<div class="ag-row"><div class="ag-ic" style="color:#e0b23a">±</div>';
-    h+='<div class="ag-hd"><span class="tk">'+d.t+'</span><span class="px">$'+d.spot.toFixed(2)+'</span><span style="font-size:11.5px;color:#8a90a0">recent typical day ±'+m.unit.toFixed(1)+'%</span></div>';
+    h+='<div class="ag-hd"><span class="tk">'+d.t+'</span>'+NM(d.t)+'<span class="px">$'+d.spot.toFixed(2)+'</span><span style="font-size:11.5px;color:#8a90a0">recent typical day ±'+m.unit.toFixed(1)+'%</span></div>';
     h+='<div class="ag-lv"><span>next session <b style="color:#e0b23a">$'+f0(m.d1_70[0])+'–'+f0(m.d1_70[1])+'</b> (±'+m.d1_70[2].toFixed(1)+'%) · stretch <b style="color:#c3cad6">$'+f0(m.d1_90[0])+'–'+f0(m.d1_90[1])+'</b></span></div>';
     h+='<div class="ag-lv"><span>next 5 sessions <b style="color:#e0b23a">$'+f0(m.d5_70[0])+'–'+f0(m.d5_70[1])+'</b> (±'+m.d5_70[2].toFixed(1)+'%) · stretch <b style="color:#c3cad6">$'+f0(m.d5_90[0])+'–'+f0(m.d5_90[1])+'</b></span></div>';
     h+='<div class="em-bar"><div class="st" style="left:0;width:100%"></div><div class="lk" style="left:'+pc(m.d5_70[0])+'%;width:'+(pc(m.d5_70[1])-pc(m.d5_70[0]))+'%"></div>';
@@ -222,7 +224,7 @@ if(!(P.headlines||[]).length) document.getElementById("hl").hidden = true;
   for(const g of G){
     const L=LEAN[g.lean]; const dim=g.thin?';opacity:.7':'';
     h+='<div class="ag-row"><div class="ag-ic" style="color:'+L.c+dim+'">'+L.i+'</div>';
-    h+='<div class="ag-hd"><span class="tk">'+g.t+'</span><span class="px">$'+g.spot.toFixed(2)+'</span><span class="ln" style="color:'+L.c+dim+'">'+L.w+'</span>'+(g.thin?'<span class="ag-thin">THIN</span>':'')+'</div>';
+    h+='<div class="ag-hd"><span class="tk">'+g.t+'</span>'+NM(g.t)+'<span class="px">$'+g.spot.toFixed(2)+'</span><span class="ln" style="color:'+L.c+dim+'">'+L.w+'</span>'+(g.thin?'<span class="ag-thin">THIN</span>':'')+'</div>';
     h+='<div class="ag-lv">';
     if(g.flip!=null) h+='<span>flip '+(g.flipWide?'zone <b style="color:#7aa2ff">$'+px(Math.round(g.flipLo))+'–'+px(Math.round(g.flipHi))+'</b>':'<b style="color:#7aa2ff">$'+px(g.flip)+'</b>')+(g.flipJump?' <span style="color:#e0b23a">moved today</span>':'')+'</span>';
     h+='<span>'+(g.up!=null?'first resistance <b style="color:#f87171">$'+px(g.up)+'</b>'+(g.cap!=null?' · cap <b style="color:#f87171">$'+px(g.cap)+'</b>':''):'<b style="color:#c3cad6">no resistance near</b>')+'</span>';
@@ -257,7 +259,7 @@ DATA.forEach(d=>{
   card.className="card";
   card.innerHTML = `
     <div class="chd">
-      <span class="tk">${d.t}</span>
+      <span class="tk">${d.t}</span>${NM(d.t)}
       <span class="spot">$${d.spot.toFixed(2)}</span>
       <span class="chg flat">EOD</span>
       <span class="pill" style="background:${ts.bg};color:${ts.c};border:1px solid ${ts.bd};">${d.regime}</span>
@@ -323,7 +325,7 @@ DATA.forEach(d=>{
     let nTrap=null,nd=1e9;Object.values(cls[0]).forEach(o=>{if(o.role==="trap"&&Math.abs(o.k-SPOT)<nd){nd=Math.abs(o.k-SPOT);nTrap=o;}});
     const lean=(n)=>n>=0?"dampening":"amplifying";
     let h='<div class="nvwrap">';
-    h+='<div class="nv-h">'+D.t+' — Full Term Structure <span style="font-size:11px;color:#8a90a0;font-weight:400;">per-strike positioning</span></div>';
+    h+='<div class="nv-h">'+D.t+' '+NM(D.t)+' — Full Term Structure <span style="font-size:11px;color:#8a90a0;font-weight:400;">per-strike positioning</span></div>';
     h+='<div class="nv-sub">$'+SPOT.toFixed(2)+' <span style="color:#9aa0b0">EOD</span> · snapshot '+SNAPSHOT+' · net '+lean(opex.net)+' into '+opexLbl+' opex</div>';
     let intro='<b>'+D.t+'</b> at <b>$'+SPOT.toFixed(2)+'</b>. Front expiry ('+labels[0]+') is net '+lean(front.net)+' ('+money(front.net)+')';
     if(nTrap) intro+=', with a gap near <span style="color:#ff9a47">$'+kfmt(nTrap.k)+' ('+money(nTrap.g)+')</span> where nothing is holding price';

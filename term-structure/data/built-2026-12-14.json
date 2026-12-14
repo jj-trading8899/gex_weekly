@@ -1,0 +1,3062 @@
+{
+ "names": {
+  "NVDA": "Nvidia",
+  "TSLA": "Tesla",
+  "AAPL": "Apple",
+  "AMZN": "Amazon",
+  "GOOGL": "Alphabet",
+  "AVGO": "Broadcom",
+  "TSM": "Taiwan Semiconductor"
+ },
+ "snapshot": "2026-12-14",
+ "nextOpex": "2026-12-18",
+ "nextOpex2": "2027-01-15",
+ "dataUpdatedAt": "2026-12-14T21:05:17.906Z",
+ "capturedAt": "2026-12-14T23:57:22.349Z",
+ "cal": {
+  "sessions": 40,
+  "horizon": 5
+ },
+ "rangeModel": {
+  "hit": {
+   "1": {
+    "70": 77,
+    "90": 93
+   },
+   "5": {
+    "70": 73,
+    "90": 90
+   }
+  },
+  "n": {
+   "1": 227,
+   "5": 199
+  }
+ },
+ "headlines": [
+  "<b>TSM</b> is the one to watch. It's sitting below its flip at about $332, under its largest $335 level (+4.5K). There's almost no support below it, and none at all around $320. It's net negative into opex (\u221257.2K), so swings are likely to be bigger.",
+  "<b>AMZN</b> has the most positioning into opex (+142K), centred on $255\u2013260. It's also sitting on its $252 flip.",
+  "<b>TSLA</b> is boxed between $360 and $367.5. <b>GOOGL</b> is on its $267\u2013287 flip zone but net negative into opex (\u221247.6K), so swings are likely to be bigger. <b>AVGO</b> faces resistance at $350\u2013360.",
+  "<b>AAPL</b> closed below its flip ($347), with net negative positioning into opex, so moves can run until it gets back above.",
+  "Looking to the 1/15 opex, <b>AMZN</b> has the most positioning (+223K); <b>NVDA</b>, <b>GOOGL</b>, and <b>TSM</b> stay net negative into both opex dates; <b>AAPL</b> flips from negative this month to positive; <b>TSLA</b> flips from positive this month to negative.",
+  "<b>NVDA</b> is the weakest board, at \u2212298K into opex. It's below its $127\u2013132 flip zone, and TradeEcho rates it 1/5."
+ ],
+ "glance": [
+  {
+   "t": "NVDA",
+   "spot": 124.07,
+   "lean": "down",
+   "flip": 127.37,
+   "flipLo": 126.9,
+   "flipHi": 132.1,
+   "flipWide": true,
+   "flipJump": false,
+   "up": 129.0,
+   "cap": 130.0,
+   "down": 120.0,
+   "downKind": "trigger",
+   "board": -297.6,
+   "thin": false,
+   "board2": -821.4
+  },
+  {
+   "t": "TSLA",
+   "spot": 362.57,
+   "lean": "range",
+   "flip": 352.45,
+   "flipLo": 351.0,
+   "flipHi": 354.5,
+   "flipWide": false,
+   "flipJump": false,
+   "up": 367.5,
+   "cap": null,
+   "down": 360.0,
+   "downKind": "weak",
+   "board": 38.2,
+   "thin": false,
+   "board2": -15.4
+  },
+  {
+   "t": "AAPL",
+   "spot": 332.748,
+   "lean": "down",
+   "flip": 347.02,
+   "flipLo": 342.4,
+   "flipHi": 348.4,
+   "flipWide": false,
+   "flipJump": false,
+   "up": 350.0,
+   "cap": null,
+   "down": 325.0,
+   "downKind": "trigger",
+   "board": -131.1,
+   "thin": false,
+   "board2": 179.1
+  },
+  {
+   "t": "AMZN",
+   "spot": 253.16,
+   "lean": "edge",
+   "flip": 251.69,
+   "flipLo": 250.7,
+   "flipHi": 253.5,
+   "flipWide": false,
+   "flipJump": false,
+   "up": 255.0,
+   "cap": 260.0,
+   "down": 250.0,
+   "downKind": "weak",
+   "board": 142.3,
+   "thin": false,
+   "board2": 223.0
+  },
+  {
+   "t": "GOOGL",
+   "spot": 267.0,
+   "lean": "swing",
+   "flip": 286.05,
+   "flipLo": 266.5,
+   "flipHi": 287.2,
+   "flipWide": true,
+   "flipJump": true,
+   "up": 272.5,
+   "cap": 300.0,
+   "down": 265.0,
+   "downKind": "trigger",
+   "board": -47.6,
+   "thin": false,
+   "board2": -7.9
+  },
+  {
+   "t": "AVGO",
+   "spot": 348.2,
+   "lean": "range",
+   "flip": 325.79,
+   "flipLo": 322.1,
+   "flipHi": 327.4,
+   "flipWide": false,
+   "flipJump": false,
+   "up": 350.0,
+   "cap": 360.0,
+   "down": 345.0,
+   "downKind": "weak",
+   "board": 67.1,
+   "thin": false,
+   "board2": 19.3
+  },
+  {
+   "t": "TSM",
+   "spot": 324.49,
+   "lean": "down",
+   "flip": 332.25,
+   "flipLo": 327.5,
+   "flipHi": 342.3,
+   "flipWide": true,
+   "flipJump": false,
+   "up": 335.0,
+   "cap": null,
+   "down": 320.0,
+   "downKind": "trigger",
+   "board": -57.2,
+   "thin": false,
+   "board2": -16.4
+  }
+ ],
+ "cards": [
+  {
+   "t": "NVDA",
+   "spot": 124.07,
+   "chg": null,
+   "cols": [
+    "12/16",
+    "12/18",
+    "12/21",
+    "1/8",
+    "1/15"
+   ],
+   "opexIdx": 1,
+   "opex2Idx": 4,
+   "regime": "net negative into opex \u00b7 bigger swings \u00b7 below flip $127",
+   "tone": "neg",
+   "term": [
+    [
+     -9.7,
+     125
+    ],
+    [
+     -297.6,
+     866
+    ],
+    [
+     2.4,
+     49
+    ],
+    [
+     6.2,
+     126
+    ],
+    [
+     -821.4,
+     -145
+    ]
+   ],
+   "pin": "$124",
+   "wall": "$129 first \u00b7 $130 cap",
+   "sup": "none",
+   "flip": "~$127",
+   "range": "$109\u2013139 likely over 5 sessions \u00b7 flip $127",
+   "read": "Closed $124.07. Into 12/18 opex dealers net \u2212298K, heaviest at $130 (+98.7K). Net negative into opex has gone with the biggest day-to-day swings. Below the flip zone (about $127), where moves have tended to be bigger. First resistance $129 (held 66% of the time), major cap $130 (held 66%). $125 above is an air pocket: rallies closed through levels like it 71% of the time. No real support below spot. There's no support at $120. The 12/16 front expiry is net negative (\u22129.7K), so near-term swings can overshoot before opex takes over. Into the 1/15 opex dealers net \u2212821K. TradeEcho's own read: Bearish."
+  },
+  {
+   "t": "TSLA",
+   "spot": 362.57,
+   "chg": null,
+   "cols": [
+    "12/16",
+    "12/18",
+    "12/21",
+    "1/8",
+    "1/15"
+   ],
+   "opexIdx": 1,
+   "opex2Idx": 4,
+   "regime": "steadier \u00b7 $367.5 cap",
+   "tone": "pos",
+   "term": [
+    [
+     14.0,
+     110
+    ],
+    [
+     38.2,
+     1204
+    ],
+    [
+     0.8,
+     59
+    ],
+    [
+     3.2,
+     228
+    ],
+    [
+     -15.4,
+     1699
+    ]
+   ],
+   "pin": "$362.5",
+   "wall": "$367.5",
+   "sup": "$360 (weak)",
+   "flip": "~$352",
+   "range": "$327\u2013398 likely over 5 sessions \u00b7 flip $352",
+   "read": "Closed $362.57. Into 12/18 opex dealers net +38.2K, heaviest at $367.5 (+10.3K). Net positive into opex has gone with smaller day-to-day swings. Above the flip zone (about $352), where moves have tended to be a little smaller. Resistance $367.5 (held 57% of the time). Support at $360 is weak: levels like it held only 17% of the time. There's no support at $350. Into the 1/15 opex dealers net \u221215.4K, biggest level overhead $400. TradeEcho's own read: Bullish."
+  },
+  {
+   "t": "AAPL",
+   "spot": 332.748,
+   "chg": null,
+   "cols": [
+    "12/16",
+    "12/18",
+    "12/21",
+    "1/8",
+    "1/15"
+   ],
+   "opexIdx": 1,
+   "opex2Idx": 4,
+   "regime": "net negative into opex \u00b7 bigger swings \u00b7 below flip $347",
+   "tone": "neg",
+   "term": [
+    [
+     -12.8,
+     84
+    ],
+    [
+     -131.1,
+     3559
+    ],
+    [
+     -0.6,
+     18
+    ],
+    [
+     -0.1,
+     285
+    ],
+    [
+     179.1,
+     9126
+    ]
+   ],
+   "pin": "$332.5",
+   "wall": "$350",
+   "sup": "none",
+   "flip": "~$347",
+   "range": "$320\u2013345 likely over 5 sessions \u00b7 flip $347",
+   "read": "Closed $332.75. Into 12/18 opex dealers net \u2212131K, heaviest at $350 (+34.7K). Net negative into opex has gone with the biggest day-to-day swings. Below the flip zone (about $347), where moves have tended to be bigger. Resistance $350 (held 92% of the time). $335 above is an air pocket: rallies closed through levels like it 71% of the time. No real support below spot. There's no support at $325. The 12/16 front expiry is net negative (\u221212.8K), so near-term swings can overshoot before opex takes over. Into the 1/15 opex dealers net +179K, biggest level overhead $360. TradeEcho's own read: Neutral."
+  },
+  {
+   "t": "AMZN",
+   "spot": 253.16,
+   "chg": null,
+   "cols": [
+    "12/16",
+    "12/18",
+    "12/21",
+    "1/8",
+    "1/15"
+   ],
+   "opexIdx": 1,
+   "opex2Idx": 4,
+   "regime": "on the flip $252",
+   "tone": "mix",
+   "term": [
+    [
+     1.8,
+     79
+    ],
+    [
+     142.3,
+     2285
+    ],
+    [
+     0.5,
+     23
+    ],
+    [
+     8.5,
+     259
+    ],
+    [
+     223.0,
+     6214
+    ]
+   ],
+   "pin": "$252.5",
+   "wall": "$255 first \u00b7 $260 cap",
+   "sup": "$250 (weak)",
+   "flip": "~$252",
+   "range": "$240\u2013266 likely over 5 sessions \u00b7 flip $252",
+   "read": "Closed $253.16. Into 12/18 opex dealers net +142K, heaviest at $260 (+69.2K). Net positive into opex has gone with smaller day-to-day swings. Inside the flip zone ($251\u2013254), so the next close decides which side it trades on. First resistance $255 (held 57% of the time), major cap $260 (held 66%). Support at $250 is weak: levels like it held only 26% of the time. There's no support at $245. Into the 1/15 opex dealers net +223K, biggest level overhead $275. TradeEcho's own read: Bullish."
+  },
+  {
+   "t": "GOOGL",
+   "spot": 267.0,
+   "chg": null,
+   "cols": [
+    "12/16",
+    "12/18",
+    "12/21",
+    "1/8",
+    "1/15"
+   ],
+   "opexIdx": 1,
+   "opex2Idx": 4,
+   "regime": "net negative into opex \u00b7 bigger swings",
+   "tone": "neg",
+   "term": [
+    [
+     0.0,
+     57
+    ],
+    [
+     -47.6,
+     1087
+    ],
+    [
+     1.4,
+     17
+    ],
+    [
+     2.3,
+     130
+    ],
+    [
+     -7.9,
+     3097
+    ]
+   ],
+   "pin": "$267.5",
+   "wall": "$272.5 first \u00b7 $300 cap",
+   "sup": "none",
+   "flip": "~$286",
+   "range": "$251\u2013283 likely over 5 sessions \u00b7 flip $286",
+   "read": "Closed $267.00. Into 12/18 opex dealers net \u221247.6K, heaviest at $300 (+13.4K). Net negative into opex has gone with the biggest day-to-day swings. The flip moved from $286 to $267 today, so treat $267\u2013287 as a zone, not a line. Inside the flip zone ($267\u2013287), so the next close decides which side it trades on. First resistance $272.5 (held 66% of the time), major cap $300 (held 92%). $270 above is an air pocket: rallies closed through levels like it 71% of the time. No real support below spot. There's no support at $265. Into the 1/15 opex dealers net \u22127.9K, biggest level overhead $300. TradeEcho's own read: Neutral."
+  },
+  {
+   "t": "AVGO",
+   "spot": 348.2,
+   "chg": null,
+   "cols": [
+    "12/16",
+    "12/18",
+    "12/21",
+    "1/8",
+    "1/15"
+   ],
+   "opexIdx": 1,
+   "opex2Idx": 4,
+   "regime": "steadier \u00b7 $360 cap",
+   "tone": "pos",
+   "term": [
+    [
+     11.2,
+     48
+    ],
+    [
+     67.1,
+     903
+    ],
+    [
+     4.6,
+     13
+    ],
+    [
+     4.3,
+     86
+    ],
+    [
+     19.3,
+     1320
+    ]
+   ],
+   "pin": "$350",
+   "wall": "$350 first \u00b7 $360 cap",
+   "sup": "$345 (weak)",
+   "flip": "~$326",
+   "range": "$311\u2013386 likely over 5 sessions \u00b7 flip $326",
+   "read": "Closed $348.20. Into 12/18 opex dealers net +67.1K, heaviest at $360 (+23.1K). Net positive into opex has gone with smaller day-to-day swings. Above the flip zone (about $326), where moves have tended to be a little smaller. First resistance $350 (held 49% of the time), major cap $360 (held 66%). Support at $345 is weak: levels like it held only 26% of the time. There's no support at $320. Into the 1/15 opex dealers net +19.3K, biggest level overhead $400. TradeEcho's own read: Neutral."
+  },
+  {
+   "t": "TSM",
+   "spot": 324.49,
+   "chg": null,
+   "cols": [
+    "12/18",
+    "1/8",
+    "1/15"
+   ],
+   "opexIdx": 0,
+   "opex2Idx": 2,
+   "regime": "net negative into opex \u00b7 bigger swings \u00b7 below flip $332",
+   "tone": "neg",
+   "term": [
+    [
+     -57.2,
+     201
+    ],
+    [
+     -2.1,
+     33
+    ],
+    [
+     -16.4,
+     778
+    ]
+   ],
+   "pin": "$320",
+   "wall": "$335",
+   "sup": "none",
+   "flip": "~$332",
+   "range": "$292\u2013357 likely over 5 sessions \u00b7 flip $332",
+   "read": "Closed $324.49. Into 12/18 opex dealers net \u221257.2K, heaviest at $335 (+4.5K). Net negative into opex has gone with the biggest day-to-day swings. Below the flip zone (about $332), where moves have tended to be bigger. Resistance $335 (held 66% of the time). $340 above is an air pocket: rallies closed through levels like it 51% of the time. No real support below spot. There's no support at $320. The 12/18 front expiry is net negative (\u221257.2K), so near-term swings can overshoot before opex takes over. Into the 1/15 opex dealers net \u221216.4K, biggest level overhead $360. TradeEcho's own read: Bearish."
+  }
+ ],
+ "ts": [
+  {
+   "t": "NVDA",
+   "spot": 124.07,
+   "chg": null,
+   "flip": 127.37,
+   "perCol": [
+    {
+     "code": "2026-12-16",
+     "net": -9.7,
+     "opex": false,
+     "edge": [
+      109.0,
+      139.0
+     ],
+     "tails": {
+      "below": [
+       109.0,
+       -2.1,
+       12
+      ],
+      "above": [
+       139.0,
+       9.4,
+       13
+      ]
+     },
+     "strikes": [
+      [
+       139.0,
+       0.5
+      ],
+      [
+       137.0,
+       -4.0
+      ],
+      [
+       135.0,
+       8.5
+      ],
+      [
+       134.0,
+       3.3
+      ],
+      [
+       133.0,
+       3.1
+      ],
+      [
+       130.0,
+       19.0
+      ],
+      [
+       129.0,
+       12.8
+      ],
+      [
+       125.0,
+       -26.5
+      ],
+      [
+       124.0,
+       -5.0
+      ],
+      [
+       120.0,
+       -16.9
+      ],
+      [
+       109.0,
+       -0.0
+      ]
+     ]
+    },
+    {
+     "code": "2026-12-18",
+     "net": -297.6,
+     "opex": true,
+     "edge": [
+      109.0,
+      139.0
+     ],
+     "tails": {
+      "below": [
+       109.0,
+       -32.4,
+       14
+      ],
+      "above": [
+       139.0,
+       -70.1,
+       15
+      ]
+     },
+     "strikes": [
+      [
+       139.0,
+       4.1
+      ],
+      [
+       136.0,
+       41.8
+      ],
+      [
+       134.0,
+       29.0
+      ],
+      [
+       131.0,
+       40.8
+      ],
+      [
+       130.0,
+       98.7
+      ],
+      [
+       129.0,
+       83.8
+      ],
+      [
+       125.0,
+       -86.5
+      ],
+      [
+       124.0,
+       -24.5
+      ],
+      [
+       120.0,
+       -231.3
+      ],
+      [
+       115.0,
+       -47.8
+      ],
+      [
+       109.0,
+       -3.3
+      ]
+     ]
+    },
+    {
+     "code": "2027-01-15",
+     "net": -821.4,
+     "opex": false,
+     "opex2": true,
+     "edge": [
+      105.0,
+      140.0
+     ],
+     "tails": {
+      "below": [
+       105.0,
+       -163.7,
+       2
+      ],
+      "above": [
+       140.0,
+       -138.9,
+       3
+      ]
+     },
+     "strikes": [
+      [
+       140.0,
+       -51.2
+      ],
+      [
+       135.0,
+       -57.8
+      ],
+      [
+       130.0,
+       -162.8
+      ],
+      [
+       125.0,
+       -44.8
+      ],
+      [
+       120.0,
+       -77.6
+      ],
+      [
+       115.0,
+       -39.5
+      ],
+      [
+       110.0,
+       -57.9
+      ],
+      [
+       105.0,
+       -27.1
+      ]
+     ]
+    }
+   ],
+   "ladder": [
+    {
+     "k": 136.0,
+     "kind": "sell",
+     "strength": 0.38,
+     "n": 2,
+     "dm": 3.6,
+     "odds": 83,
+     "base": 81,
+     "obs": 396,
+     "tier": null
+    },
+    {
+     "k": 130.0,
+     "kind": "sell",
+     "strength": 1.0,
+     "n": 2,
+     "dm": 1.8,
+     "odds": 66,
+     "base": 56,
+     "obs": 200,
+     "tier": "major"
+    },
+    {
+     "k": 129.0,
+     "kind": "sell",
+     "strength": 0.83,
+     "n": 2,
+     "dm": 1.5,
+     "odds": 66,
+     "base": 56,
+     "obs": 200,
+     "tier": "first"
+    },
+    {
+     "k": 127.4,
+     "kind": "flip",
+     "strength": null,
+     "n": null,
+     "odds": null,
+     "lo": 126.9,
+     "hi": 132.1,
+     "jump": false
+    },
+    {
+     "k": 125.0,
+     "kind": "pocket",
+     "strength": 0.43,
+     "n": 2,
+     "dm": 0.3,
+     "odds": 71,
+     "base": 59,
+     "obs": 84
+    },
+    {
+     "k": 124,
+     "kind": "pin",
+     "strength": 0.0,
+     "n": 2,
+     "dm": 0.0,
+     "odds": null
+    },
+    {
+     "k": 120.0,
+     "kind": "trigger",
+     "strength": 1.0,
+     "n": 2,
+     "dm": 1.2,
+     "odds": 65,
+     "base": 63,
+     "obs": 204
+    },
+    {
+     "k": 115.0,
+     "kind": "trigger",
+     "strength": 0.21,
+     "n": 2,
+     "dm": 2.8,
+     "odds": 40,
+     "base": 40,
+     "obs": 878
+    }
+   ],
+   "board": -297.6,
+   "pos": "below",
+   "dayMove": 2.66,
+   "opexViews": [
+    {
+     "code": "2026-12-18",
+     "net": -297.6,
+     "vex": 866,
+     "hasRows": true,
+     "first": [
+      129.0,
+      83.8
+     ],
+     "cap": [
+      130.0,
+      98.7
+     ],
+     "sup": null,
+     "gap": [
+      120.0,
+      -231.3
+     ],
+     "pocket": [
+      125.0,
+      -86.5
+     ]
+    },
+    {
+     "code": "2027-01-15",
+     "net": -821.4,
+     "vex": -145,
+     "hasRows": true,
+     "first": null,
+     "cap": null,
+     "sup": null,
+     "gap": [
+      120.0,
+      -77.6
+     ],
+     "pocket": [
+      130.0,
+      -162.8
+     ]
+    }
+   ],
+   "move": {
+    "unit": 3.92,
+    "d1_70": [
+     117.71,
+     130.43,
+     5.1
+    ],
+    "d1_90": [
+     111.61,
+     136.53,
+     10.0
+    ],
+    "d5_70": [
+     109.32,
+     138.82,
+     11.9
+    ],
+    "d5_90": [
+     99.15,
+     148.99,
+     20.1
+    ],
+    "inside": [
+     {
+      "k": 130.0,
+      "kind": "sell",
+      "tier": "major"
+     },
+     {
+      "k": 129.0,
+      "kind": "sell",
+      "tier": "first"
+     },
+     {
+      "k": 120.0,
+      "kind": "trigger",
+      "tier": null
+     }
+    ]
+   }
+  },
+  {
+   "t": "TSLA",
+   "spot": 362.57,
+   "chg": null,
+   "flip": 352.45,
+   "perCol": [
+    {
+     "code": "2026-12-16",
+     "net": 14.0,
+     "opex": false,
+     "edge": [
+      325.0,
+      400.0
+     ],
+     "tails": {
+      "below": [
+       325.0,
+       -0.3,
+       13
+      ],
+      "above": [
+       400.0,
+       0.3,
+       15
+      ]
+     },
+     "strikes": [
+      [
+       400.0,
+       0.4
+      ],
+      [
+       390.0,
+       0.8
+      ],
+      [
+       380.0,
+       1.9
+      ],
+      [
+       375.0,
+       1.2
+      ],
+      [
+       370.0,
+       2.1
+      ],
+      [
+       367.5,
+       0.8
+      ],
+      [
+       365.0,
+       1.6
+      ],
+      [
+       360.0,
+       1.6
+      ],
+      [
+       357.5,
+       -0.7
+      ],
+      [
+       355.0,
+       2.3
+      ],
+      [
+       325.0,
+       -0.1
+      ]
+     ]
+    },
+    {
+     "code": "2026-12-18",
+     "net": 38.2,
+     "opex": true,
+     "edge": [
+      325.0,
+      400.0
+     ],
+     "tails": {
+      "below": [
+       325.0,
+       -9.4,
+       14
+      ],
+      "above": [
+       400.0,
+       7.0,
+       14
+      ]
+     },
+     "strikes": [
+      [
+       400.0,
+       6.1
+      ],
+      [
+       380.0,
+       4.0
+      ],
+      [
+       372.5,
+       7.1
+      ],
+      [
+       370.0,
+       5.3
+      ],
+      [
+       367.5,
+       10.3
+      ],
+      [
+       360.0,
+       7.9
+      ],
+      [
+       357.5,
+       5.8
+      ],
+      [
+       355.0,
+       7.6
+      ],
+      [
+       350.0,
+       -10.1
+      ],
+      [
+       340.0,
+       -8.4
+      ],
+      [
+       325.0,
+       -1.8
+      ]
+     ]
+    },
+    {
+     "code": "2027-01-15",
+     "net": -15.4,
+     "opex": false,
+     "opex2": true,
+     "edge": [
+      325.0,
+      400.0
+     ],
+     "tails": {
+      "below": [
+       325.0,
+       -13.8,
+       7
+      ],
+      "above": [
+       400.0,
+       13.6,
+       7
+      ]
+     },
+     "strikes": [
+      [
+       400.0,
+       10.2
+      ],
+      [
+       390.0,
+       0.9
+      ],
+      [
+       380.0,
+       -2.4
+      ],
+      [
+       370.0,
+       -0.8
+      ],
+      [
+       360.0,
+       -5.0
+      ],
+      [
+       355.0,
+       0.7
+      ],
+      [
+       350.0,
+       -6.1
+      ],
+      [
+       345.0,
+       -0.7
+      ],
+      [
+       340.0,
+       -3.9
+      ],
+      [
+       330.0,
+       -8.0
+      ],
+      [
+       325.0,
+       -0.5
+      ]
+     ]
+    }
+   ],
+   "ladder": [
+    {
+     "k": 372.5,
+     "kind": "sell",
+     "strength": 0.68,
+     "n": 2,
+     "dm": 1.2,
+     "odds": 66,
+     "base": 56,
+     "obs": 200,
+     "tier": null
+    },
+    {
+     "k": 370.0,
+     "kind": "sell",
+     "strength": 0.62,
+     "n": 2,
+     "dm": 0.9,
+     "odds": 57,
+     "base": 41,
+     "obs": 119,
+     "tier": null
+    },
+    {
+     "k": 367.5,
+     "kind": "sell",
+     "strength": 1.0,
+     "n": 2,
+     "dm": 0.6,
+     "odds": 57,
+     "base": 41,
+     "obs": 119,
+     "tier": "both"
+    },
+    {
+     "k": 362.5,
+     "kind": "pin",
+     "strength": 0.04,
+     "n": 1,
+     "dm": 0.0,
+     "odds": null
+    },
+    {
+     "k": 360.0,
+     "kind": "weak",
+     "strength": 0.82,
+     "n": 2,
+     "dm": 0.3,
+     "odds": 17,
+     "base": 25,
+     "obs": 50
+    },
+    {
+     "k": 355.0,
+     "kind": "weak",
+     "strength": 0.84,
+     "n": 2,
+     "dm": 0.9,
+     "odds": 17,
+     "base": 25,
+     "obs": 50
+    },
+    {
+     "k": 352.4,
+     "kind": "flip",
+     "strength": null,
+     "n": null,
+     "odds": null,
+     "lo": 351.0,
+     "hi": 354.5,
+     "jump": false
+    },
+    {
+     "k": 350.0,
+     "kind": "trigger",
+     "strength": 1.0,
+     "n": 1,
+     "dm": 1.5,
+     "odds": 65,
+     "base": 63,
+     "obs": 204
+    },
+    {
+     "k": 340.0,
+     "kind": "trigger",
+     "strength": 0.89,
+     "n": 2,
+     "dm": 2.8,
+     "odds": 38,
+     "base": 40,
+     "obs": 385
+    }
+   ],
+   "board": 38.2,
+   "pos": "above",
+   "dayMove": 2.24,
+   "opexViews": [
+    {
+     "code": "2026-12-18",
+     "net": 38.2,
+     "vex": 1204,
+     "hasRows": true,
+     "first": [
+      367.5,
+      10.3
+     ],
+     "cap": null,
+     "sup": [
+      360.0,
+      7.9
+     ],
+     "gap": [
+      350.0,
+      -10.1
+     ],
+     "pocket": null
+    },
+    {
+     "code": "2027-01-15",
+     "net": -15.4,
+     "vex": 1699,
+     "hasRows": true,
+     "first": [
+      400.0,
+      10.2
+     ],
+     "cap": null,
+     "sup": [
+      355.0,
+      0.7
+     ],
+     "gap": [
+      360.0,
+      -5.0
+     ],
+     "pocket": null
+    }
+   ],
+   "move": {
+    "unit": 3.22,
+    "d1_70": [
+     347.27,
+     377.87,
+     4.2
+    ],
+    "d1_90": [
+     332.59,
+     392.55,
+     8.3
+    ],
+    "d5_70": [
+     327.1,
+     398.04,
+     9.8
+    ],
+    "d5_90": [
+     302.63,
+     422.51,
+     16.5
+    ],
+    "inside": [
+     {
+      "k": 367.5,
+      "kind": "sell",
+      "tier": "both"
+     },
+     {
+      "k": 360.0,
+      "kind": "weak",
+      "tier": null
+     }
+    ]
+   }
+  },
+  {
+   "t": "AAPL",
+   "spot": 332.748,
+   "chg": null,
+   "flip": 347.02,
+   "perCol": [
+    {
+     "code": "2026-12-16",
+     "net": -12.8,
+     "opex": false,
+     "edge": [
+      320.0,
+      347.5
+     ],
+     "tails": {
+      "below": [
+       320.0,
+       -0.8,
+       12
+      ],
+      "above": [
+       347.5,
+       1.6,
+       17
+      ]
+     },
+     "strikes": [
+      [
+       347.5,
+       0.6
+      ],
+      [
+       345.0,
+       1.0
+      ],
+      [
+       340.0,
+       -0.5
+      ],
+      [
+       337.5,
+       -1.5
+      ],
+      [
+       335.0,
+       -4.2
+      ],
+      [
+       332.5,
+       -2.4
+      ],
+      [
+       330.0,
+       -2.6
+      ],
+      [
+       327.5,
+       -2.2
+      ],
+      [
+       325.0,
+       -0.9
+      ],
+      [
+       322.5,
+       -0.6
+      ],
+      [
+       320.0,
+       -0.5
+      ]
+     ]
+    },
+    {
+     "code": "2026-12-18",
+     "net": -131.1,
+     "opex": true,
+     "edge": [
+      320.0,
+      347.5
+     ],
+     "tails": {
+      "below": [
+       320.0,
+       -39.3,
+       15
+      ],
+      "above": [
+       347.5,
+       73.4,
+       20
+      ]
+     },
+     "strikes": [
+      [
+       347.5,
+       7.3
+      ],
+      [
+       345.0,
+       1.8
+      ],
+      [
+       340.0,
+       -6.7
+      ],
+      [
+       337.5,
+       -4.3
+      ],
+      [
+       335.0,
+       -33.3
+      ],
+      [
+       332.5,
+       -13.2
+      ],
+      [
+       330.0,
+       -17.4
+      ],
+      [
+       327.5,
+       -6.1
+      ],
+      [
+       325.0,
+       -38.0
+      ],
+      [
+       322.5,
+       -3.5
+      ],
+      [
+       320.0,
+       -52.5
+      ]
+     ]
+    },
+    {
+     "code": "2027-01-15",
+     "net": 179.1,
+     "opex": false,
+     "opex2": true,
+     "edge": [
+      320.0,
+      350.0
+     ],
+     "tails": {
+      "below": [
+       320.0,
+       -7.9,
+       14
+      ],
+      "above": [
+       350.0,
+       176.7,
+       12
+      ]
+     },
+     "strikes": [
+      [
+       380.0,
+       17.3
+      ],
+      [
+       375.0,
+       11.1
+      ],
+      [
+       370.0,
+       11.6
+      ],
+      [
+       365.0,
+       32.3
+      ],
+      [
+       360.0,
+       60.2
+      ],
+      [
+       355.0,
+       37.0
+      ],
+      [
+       350.0,
+       48.5
+      ],
+      [
+       350.0,
+       48.5
+      ],
+      [
+       340.0,
+       -37.9
+      ],
+      [
+       330.0,
+       14.8
+      ],
+      [
+       320.0,
+       0.6
+      ]
+     ]
+    }
+   ],
+   "ladder": [
+    {
+     "k": 360.0,
+     "kind": "sell",
+     "strength": 0.32,
+     "n": 2,
+     "dm": 8.1,
+     "odds": 95,
+     "base": 95,
+     "obs": 444,
+     "tier": null
+    },
+    {
+     "k": 350.0,
+     "kind": "sell",
+     "strength": 1.0,
+     "n": 2,
+     "dm": 5.1,
+     "odds": 92,
+     "base": 95,
+     "obs": 233,
+     "tier": "both"
+    },
+    {
+     "k": 347.5,
+     "kind": "sell",
+     "strength": 0.22,
+     "n": 2,
+     "dm": 4.4,
+     "odds": 95,
+     "base": 95,
+     "obs": 444,
+     "tier": null
+    },
+    {
+     "k": 347.0,
+     "kind": "flip",
+     "strength": null,
+     "n": null,
+     "odds": null,
+     "lo": 342.4,
+     "hi": 348.4,
+     "jump": false
+    },
+    {
+     "k": 335.0,
+     "kind": "pocket",
+     "strength": 0.68,
+     "n": 2,
+     "dm": 0.7,
+     "odds": 71,
+     "base": 59,
+     "obs": 84
+    },
+    {
+     "k": 332.5,
+     "kind": "pin",
+     "strength": 0.0,
+     "n": 2,
+     "dm": 0.1,
+     "odds": null
+    },
+    {
+     "k": 325.0,
+     "kind": "trigger",
+     "strength": 0.73,
+     "n": 2,
+     "dm": 2.3,
+     "odds": 38,
+     "base": 40,
+     "obs": 385
+    },
+    {
+     "k": 320.0,
+     "kind": "trigger",
+     "strength": 1.0,
+     "n": 2,
+     "dm": 3.8,
+     "odds": 38,
+     "base": 40,
+     "obs": 385
+    }
+   ],
+   "board": -131.1,
+   "pos": "below",
+   "dayMove": 1.01,
+   "opexViews": [
+    {
+     "code": "2026-12-18",
+     "net": -131.1,
+     "vex": 3559,
+     "hasRows": true,
+     "first": [
+      350.0,
+      34.7
+     ],
+     "cap": null,
+     "sup": null,
+     "gap": [
+      330.0,
+      -17.4
+     ],
+     "pocket": [
+      335.0,
+      -33.3
+     ]
+    },
+    {
+     "code": "2027-01-15",
+     "net": 179.1,
+     "vex": 9126,
+     "hasRows": true,
+     "first": [
+      350.0,
+      48.5
+     ],
+     "cap": [
+      360.0,
+      60.2
+     ],
+     "sup": [
+      330.0,
+      14.8
+     ],
+     "gap": null,
+     "pocket": [
+      340.0,
+      -37.9
+     ]
+    }
+   ],
+   "move": {
+    "unit": 1.22,
+    "d1_70": [
+     327.42,
+     338.07,
+     1.6
+    ],
+    "d1_90": [
+     322.32,
+     343.18,
+     3.1
+    ],
+    "d5_70": [
+     320.4,
+     345.09,
+     3.7
+    ],
+    "d5_90": [
+     311.89,
+     353.61,
+     6.3
+    ],
+    "inside": [
+     {
+      "k": 325.0,
+      "kind": "trigger",
+      "tier": null
+     }
+    ]
+   }
+  },
+  {
+   "t": "AMZN",
+   "spot": 253.16,
+   "chg": null,
+   "flip": 251.69,
+   "perCol": [
+    {
+     "code": "2026-12-16",
+     "net": 1.8,
+     "opex": false,
+     "edge": [
+      240.0,
+      267.5
+     ],
+     "tails": {
+      "below": [
+       240.0,
+       -0.8,
+       14
+      ],
+      "above": [
+       267.5,
+       0.7,
+       14
+      ]
+     },
+     "strikes": [
+      [
+       267.5,
+       0.4
+      ],
+      [
+       265.0,
+       1.5
+      ],
+      [
+       262.5,
+       2.4
+      ],
+      [
+       260.0,
+       2.0
+      ],
+      [
+       257.5,
+       0.8
+      ],
+      [
+       255.0,
+       1.0
+      ],
+      [
+       250.0,
+       -0.9
+      ],
+      [
+       247.5,
+       -0.4
+      ],
+      [
+       245.0,
+       -2.1
+      ],
+      [
+       242.5,
+       -1.9
+      ],
+      [
+       240.0,
+       -0.6
+      ]
+     ]
+    },
+    {
+     "code": "2026-12-18",
+     "net": 142.3,
+     "opex": true,
+     "edge": [
+      240.0,
+      267.5
+     ],
+     "tails": {
+      "below": [
+       240.0,
+       -32.2,
+       14
+      ],
+      "above": [
+       267.5,
+       79.1,
+       13
+      ]
+     },
+     "strikes": [
+      [
+       267.5,
+       4.6
+      ],
+      [
+       265.0,
+       21.9
+      ],
+      [
+       262.5,
+       10.9
+      ],
+      [
+       260.0,
+       69.2
+      ],
+      [
+       257.5,
+       4.0
+      ],
+      [
+       255.0,
+       29.0
+      ],
+      [
+       250.0,
+       14.1
+      ],
+      [
+       247.5,
+       -5.1
+      ],
+      [
+       245.0,
+       -13.5
+      ],
+      [
+       242.5,
+       -4.0
+      ],
+      [
+       240.0,
+       -33.4
+      ]
+     ]
+    },
+    {
+     "code": "2027-01-15",
+     "net": 223.0,
+     "opex": false,
+     "opex2": true,
+     "edge": [
+      240.0,
+      270.0
+     ],
+     "tails": {
+      "below": [
+       240.0,
+       -50.1,
+       10
+      ],
+      "above": [
+       270.0,
+       195.8,
+       9
+      ]
+     },
+     "strikes": [
+      [
+       290.0,
+       17.7
+      ],
+      [
+       285.0,
+       21.8
+      ],
+      [
+       280.0,
+       24.5
+      ],
+      [
+       275.0,
+       84.1
+      ],
+      [
+       270.0,
+       25.1
+      ],
+      [
+       270.0,
+       25.1
+      ],
+      [
+       265.0,
+       13.1
+      ],
+      [
+       260.0,
+       17.5
+      ],
+      [
+       250.0,
+       24.4
+      ],
+      [
+       240.0,
+       -5.6
+      ],
+      [
+       220.0,
+       -12.0
+      ]
+     ]
+    }
+   ],
+   "ladder": [
+    {
+     "k": 270.0,
+     "kind": "sell",
+     "strength": 0.4,
+     "n": 2,
+     "dm": 4.2,
+     "odds": 95,
+     "base": 95,
+     "obs": 444,
+     "tier": null
+    },
+    {
+     "k": 260.0,
+     "kind": "sell",
+     "strength": 1.0,
+     "n": 2,
+     "dm": 1.7,
+     "odds": 66,
+     "base": 56,
+     "obs": 200,
+     "tier": "major"
+    },
+    {
+     "k": 255.0,
+     "kind": "sell",
+     "strength": 0.42,
+     "n": 2,
+     "dm": 0.5,
+     "odds": 57,
+     "base": 41,
+     "obs": 119,
+     "tier": "first"
+    },
+    {
+     "k": 252.5,
+     "kind": "pin",
+     "strength": 0.0,
+     "n": 2,
+     "dm": 0.2,
+     "odds": null
+    },
+    {
+     "k": 251.7,
+     "kind": "flip",
+     "strength": null,
+     "n": null,
+     "odds": null,
+     "lo": 250.7,
+     "hi": 253.5,
+     "jump": false
+    },
+    {
+     "k": 250.0,
+     "kind": "weak",
+     "strength": 0.19,
+     "n": 1,
+     "dm": 0.8,
+     "odds": 26,
+     "base": 25,
+     "obs": 105
+    },
+    {
+     "k": 245.0,
+     "kind": "trigger",
+     "strength": 0.44,
+     "n": 2,
+     "dm": 2.0,
+     "odds": 38,
+     "base": 40,
+     "obs": 385
+    },
+    {
+     "k": 240.0,
+     "kind": "trigger",
+     "strength": 1.0,
+     "n": 2,
+     "dm": 3.3,
+     "odds": 38,
+     "base": 40,
+     "obs": 385
+    }
+   ],
+   "board": 142.3,
+   "pos": "in",
+   "dayMove": 1.59,
+   "opexViews": [
+    {
+     "code": "2026-12-18",
+     "net": 142.3,
+     "vex": 2285,
+     "hasRows": true,
+     "first": [
+      255.0,
+      29.0
+     ],
+     "cap": [
+      260.0,
+      69.2
+     ],
+     "sup": [
+      250.0,
+      14.1
+     ],
+     "gap": [
+      245.0,
+      -13.5
+     ],
+     "pocket": null
+    },
+    {
+     "code": "2027-01-15",
+     "net": 223.0,
+     "vex": 6214,
+     "hasRows": true,
+     "first": [
+      270.0,
+      25.1
+     ],
+     "cap": [
+      275.0,
+      84.1
+     ],
+     "sup": [
+      250.0,
+      24.4
+     ],
+     "gap": [
+      245.0,
+      -7.6
+     ],
+     "pocket": null
+    }
+   ],
+   "move": {
+    "unit": 1.69,
+    "d1_70": [
+     247.55,
+     258.77,
+     2.2
+    ],
+    "d1_90": [
+     242.16,
+     264.16,
+     4.3
+    ],
+    "d5_70": [
+     240.15,
+     266.17,
+     5.1
+    ],
+    "d5_90": [
+     231.17,
+     275.15,
+     8.7
+    ],
+    "inside": [
+     {
+      "k": 260.0,
+      "kind": "sell",
+      "tier": "major"
+     },
+     {
+      "k": 255.0,
+      "kind": "sell",
+      "tier": "first"
+     },
+     {
+      "k": 250.0,
+      "kind": "weak",
+      "tier": null
+     }
+    ]
+   }
+  },
+  {
+   "t": "GOOGL",
+   "spot": 267.0,
+   "chg": null,
+   "flip": 286.05,
+   "perCol": [
+    {
+     "code": "2026-12-16",
+     "net": 0.0,
+     "opex": false,
+     "edge": [
+      250.0,
+      285.0
+     ],
+     "tails": {
+      "below": [
+       250.0,
+       -0.0,
+       10
+      ],
+      "above": [
+       285.0,
+       0.9,
+       17
+      ]
+     },
+     "strikes": [
+      [
+       285.0,
+       0.5
+      ],
+      [
+       280.0,
+       1.1
+      ],
+      [
+       277.5,
+       0.4
+      ],
+      [
+       275.0,
+       1.6
+      ],
+      [
+       272.5,
+       0.4
+      ],
+      [
+       270.0,
+       1.1
+      ],
+      [
+       265.0,
+       -2.7
+      ],
+      [
+       262.5,
+       -1.2
+      ],
+      [
+       260.0,
+       -0.9
+      ],
+      [
+       257.5,
+       -0.4
+      ],
+      [
+       250.0,
+       -0.2
+      ]
+     ]
+    },
+    {
+     "code": "2026-12-18",
+     "net": -47.6,
+     "opex": true,
+     "edge": [
+      250.0,
+      285.0
+     ],
+     "tails": {
+      "below": [
+       250.0,
+       -11.1,
+       11
+      ],
+      "above": [
+       285.0,
+       38.2,
+       16
+      ]
+     },
+     "strikes": [
+      [
+       285.0,
+       3.4
+      ],
+      [
+       282.5,
+       1.5
+      ],
+      [
+       277.5,
+       5.6
+      ],
+      [
+       275.0,
+       -2.5
+      ],
+      [
+       272.5,
+       7.2
+      ],
+      [
+       270.0,
+       -14.4
+      ],
+      [
+       265.0,
+       -15.9
+      ],
+      [
+       260.0,
+       -27.0
+      ],
+      [
+       257.5,
+       -1.5
+      ],
+      [
+       255.0,
+       -13.6
+      ],
+      [
+       250.0,
+       -13.8
+      ]
+     ]
+    },
+    {
+     "code": "2027-01-15",
+     "net": -7.9,
+     "opex": false,
+     "opex2": true,
+     "edge": [
+      250.0,
+      285.0
+     ],
+     "tails": {
+      "below": [
+       250.0,
+       -34.8,
+       9
+      ],
+      "above": [
+       285.0,
+       85.6,
+       9
+      ]
+     },
+     "strikes": [
+      [
+       285.0,
+       -6.4
+      ],
+      [
+       280.0,
+       -10.6
+      ],
+      [
+       275.0,
+       -3.4
+      ],
+      [
+       270.0,
+       -4.6
+      ],
+      [
+       265.0,
+       -7.0
+      ],
+      [
+       260.0,
+       -15.4
+      ],
+      [
+       255.0,
+       -4.4
+      ],
+      [
+       250.0,
+       -6.8
+      ]
+     ]
+    }
+   ],
+   "ladder": [
+    {
+     "k": 300.0,
+     "kind": "sell",
+     "strength": 1.0,
+     "n": 2,
+     "dm": 9.1,
+     "odds": 92,
+     "base": 95,
+     "obs": 233,
+     "tier": "major"
+    },
+    {
+     "k": 290.0,
+     "kind": "sell",
+     "strength": 0.75,
+     "n": 2,
+     "dm": 6.4,
+     "odds": 92,
+     "base": 95,
+     "obs": 233,
+     "tier": null
+    },
+    {
+     "k": 286.1,
+     "kind": "flip",
+     "strength": null,
+     "n": null,
+     "odds": null,
+     "lo": 266.5,
+     "hi": 287.2,
+     "jump": true
+    },
+    {
+     "k": 272.5,
+     "kind": "sell",
+     "strength": 0.55,
+     "n": 2,
+     "dm": 1.5,
+     "odds": 66,
+     "base": 56,
+     "obs": 200,
+     "tier": "first"
+    },
+    {
+     "k": 270.0,
+     "kind": "pocket",
+     "strength": 0.5,
+     "n": 1,
+     "dm": 0.8,
+     "odds": 71,
+     "base": 59,
+     "obs": 84
+    },
+    {
+     "k": 267.5,
+     "kind": "pin",
+     "strength": 0.0,
+     "n": 2,
+     "dm": 0.1,
+     "odds": null
+    },
+    {
+     "k": 265.0,
+     "kind": "trigger",
+     "strength": 0.64,
+     "n": 2,
+     "dm": 0.6,
+     "odds": 77,
+     "base": 75,
+     "obs": 136
+    },
+    {
+     "k": 260.0,
+     "kind": "trigger",
+     "strength": 1.0,
+     "n": 2,
+     "dm": 1.9,
+     "odds": 65,
+     "base": 63,
+     "obs": 204
+    }
+   ],
+   "board": -47.6,
+   "pos": "in",
+   "dayMove": 1.35,
+   "opexViews": [
+    {
+     "code": "2026-12-18",
+     "net": -47.6,
+     "vex": 1087,
+     "hasRows": true,
+     "first": [
+      272.5,
+      7.2
+     ],
+     "cap": [
+      300.0,
+      13.4
+     ],
+     "sup": null,
+     "gap": [
+      265.0,
+      -15.9
+     ],
+     "pocket": [
+      270.0,
+      -14.4
+     ]
+    },
+    {
+     "code": "2027-01-15",
+     "net": -7.9,
+     "vex": 3097,
+     "hasRows": true,
+     "first": [
+      300.0,
+      61.0
+     ],
+     "cap": null,
+     "sup": null,
+     "gap": [
+      265.0,
+      -7.0
+     ],
+     "pocket": [
+      280.0,
+      -10.6
+     ]
+    }
+   ],
+   "move": {
+    "unit": 2.02,
+    "d1_70": [
+     259.95,
+     274.05,
+     2.6
+    ],
+    "d1_90": [
+     253.19,
+     280.81,
+     5.2
+    ],
+    "d5_70": [
+     250.66,
+     283.34,
+     6.1
+    ],
+    "d5_90": [
+     239.39,
+     294.61,
+     10.3
+    ],
+    "inside": [
+     {
+      "k": 272.5,
+      "kind": "sell",
+      "tier": "first"
+     },
+     {
+      "k": 265.0,
+      "kind": "trigger",
+      "tier": null
+     }
+    ]
+   }
+  },
+  {
+   "t": "AVGO",
+   "spot": 348.2,
+   "chg": null,
+   "flip": 325.79,
+   "perCol": [
+    {
+     "code": "2026-12-16",
+     "net": 11.2,
+     "opex": false,
+     "edge": [
+      310.0,
+      387.5
+     ],
+     "tails": {
+      "below": [
+       310.0,
+       0.2,
+       14
+      ],
+      "above": [
+       387.5,
+       0.2,
+       11
+      ]
+     },
+     "strikes": [
+      [
+       387.5,
+       0.0
+      ],
+      [
+       370.0,
+       0.5
+      ],
+      [
+       360.0,
+       0.7
+      ],
+      [
+       357.5,
+       0.5
+      ],
+      [
+       355.0,
+       2.4
+      ],
+      [
+       352.5,
+       1.3
+      ],
+      [
+       350.0,
+       1.9
+      ],
+      [
+       345.0,
+       0.9
+      ],
+      [
+       340.0,
+       0.5
+      ],
+      [
+       312.5,
+       0.6
+      ],
+      [
+       310.0,
+       -0.2
+      ]
+     ]
+    },
+    {
+     "code": "2026-12-18",
+     "net": 67.1,
+     "opex": true,
+     "edge": [
+      310.0,
+      387.5
+     ],
+     "tails": {
+      "below": [
+       310.0,
+       -6.2,
+       14
+      ],
+      "above": [
+       387.5,
+       8.6,
+       9
+      ]
+     },
+     "strikes": [
+      [
+       387.5,
+       0.2
+      ],
+      [
+       380.0,
+       9.0
+      ],
+      [
+       370.0,
+       5.2
+      ],
+      [
+       360.0,
+       23.1
+      ],
+      [
+       355.0,
+       3.7
+      ],
+      [
+       350.0,
+       5.0
+      ],
+      [
+       345.0,
+       6.5
+      ],
+      [
+       342.5,
+       3.1
+      ],
+      [
+       340.0,
+       8.7
+      ],
+      [
+       320.0,
+       -6.0
+      ],
+      [
+       310.0,
+       -3.3
+      ]
+     ]
+    },
+    {
+     "code": "2027-01-15",
+     "net": 19.3,
+     "opex": false,
+     "opex2": true,
+     "edge": [
+      310.0,
+      390.0
+     ],
+     "tails": {
+      "below": [
+       310.0,
+       -7.3,
+       3
+      ],
+      "above": [
+       390.0,
+       14.8,
+       4
+      ]
+     },
+     "strikes": [
+      [
+       390.0,
+       5.7
+      ],
+      [
+       380.0,
+       0.2
+      ],
+      [
+       370.0,
+       6.7
+      ],
+      [
+       360.0,
+       4.4
+      ],
+      [
+       350.0,
+       2.3
+      ],
+      [
+       340.0,
+       -0.1
+      ],
+      [
+       330.0,
+       -2.3
+      ],
+      [
+       320.0,
+       -2.6
+      ],
+      [
+       310.0,
+       -2.6
+      ]
+     ]
+    }
+   ],
+   "ladder": [
+    {
+     "k": 380.0,
+     "kind": "sell",
+     "strength": 0.39,
+     "n": 2,
+     "dm": 3.0,
+     "odds": 83,
+     "base": 81,
+     "obs": 396,
+     "tier": null
+    },
+    {
+     "k": 360.0,
+     "kind": "sell",
+     "strength": 1.0,
+     "n": 2,
+     "dm": 1.1,
+     "odds": 66,
+     "base": 56,
+     "obs": 200,
+     "tier": "major"
+    },
+    {
+     "k": 350.0,
+     "kind": "sell",
+     "strength": 0.27,
+     "n": 2,
+     "dm": 0.2,
+     "odds": 49,
+     "base": 41,
+     "obs": 141,
+     "tier": "first",
+     "pin": true
+    },
+    {
+     "k": 345.0,
+     "kind": "weak",
+     "strength": 0.3,
+     "n": 2,
+     "dm": 0.3,
+     "odds": 26,
+     "base": 25,
+     "obs": 105
+    },
+    {
+     "k": 340.0,
+     "kind": "weak",
+     "strength": 0.38,
+     "n": 2,
+     "dm": 0.8,
+     "odds": 26,
+     "base": 25,
+     "obs": 105
+    },
+    {
+     "k": 325.8,
+     "kind": "flip",
+     "strength": null,
+     "n": null,
+     "odds": null,
+     "lo": 322.1,
+     "hi": 327.4,
+     "jump": false
+    },
+    {
+     "k": 320.0,
+     "kind": "trigger",
+     "strength": 1.0,
+     "n": 2,
+     "dm": 2.6,
+     "odds": 38,
+     "base": 40,
+     "obs": 385
+    },
+    {
+     "k": 310.0,
+     "kind": "trigger",
+     "strength": 0.56,
+     "n": 2,
+     "dm": 3.6,
+     "odds": 38,
+     "base": 40,
+     "obs": 385
+    }
+   ],
+   "board": 67.1,
+   "pos": "above",
+   "dayMove": 3.07,
+   "opexViews": [
+    {
+     "code": "2026-12-18",
+     "net": 67.1,
+     "vex": 903,
+     "hasRows": true,
+     "first": [
+      360.0,
+      23.1
+     ],
+     "cap": null,
+     "sup": [
+      340.0,
+      8.7
+     ],
+     "gap": [
+      320.0,
+      -6.0
+     ],
+     "pocket": null
+    },
+    {
+     "code": "2027-01-15",
+     "net": 19.3,
+     "vex": 1320,
+     "hasRows": true,
+     "first": [
+      350.0,
+      2.3
+     ],
+     "cap": [
+      400.0,
+      6.8
+     ],
+     "sup": null,
+     "gap": [
+      330.0,
+      -2.3
+     ],
+     "pocket": null
+    }
+   ],
+   "move": {
+    "unit": 3.54,
+    "d1_70": [
+     332.09,
+     364.31,
+     4.6
+    ],
+    "d1_90": [
+     316.62,
+     379.78,
+     9.1
+    ],
+    "d5_70": [
+     310.84,
+     385.56,
+     10.7
+    ],
+    "d5_90": [
+     285.06,
+     411.34,
+     18.1
+    ],
+    "inside": [
+     {
+      "k": 360.0,
+      "kind": "sell",
+      "tier": "major"
+     },
+     {
+      "k": 350.0,
+      "kind": "sell",
+      "tier": "first"
+     },
+     {
+      "k": 345.0,
+      "kind": "weak",
+      "tier": null
+     }
+    ]
+   }
+  },
+  {
+   "t": "TSM",
+   "spot": 324.49,
+   "chg": null,
+   "flip": 332.25,
+   "perCol": [
+    {
+     "code": "2026-12-18",
+     "net": -57.2,
+     "opex": true,
+     "edge": [
+      290.0,
+      357.5
+     ],
+     "tails": {
+      "below": [
+       290.0,
+       -2.3,
+       12
+      ],
+      "above": [
+       357.5,
+       -12.4,
+       15
+      ]
+     },
+     "strikes": [
+      [
+       357.5,
+       0.2
+      ],
+      [
+       350.0,
+       -3.4
+      ],
+      [
+       342.5,
+       3.8
+      ],
+      [
+       340.0,
+       -4.8
+      ],
+      [
+       335.0,
+       4.5
+      ],
+      [
+       330.0,
+       -3.0
+      ],
+      [
+       325.0,
+       -7.4
+      ],
+      [
+       320.0,
+       -12.6
+      ],
+      [
+       310.0,
+       -4.2
+      ],
+      [
+       300.0,
+       -8.9
+      ],
+      [
+       290.0,
+       -2.0
+      ]
+     ]
+    },
+    {
+     "code": "2027-01-08",
+     "net": -2.1,
+     "opex": false,
+     "edge": [
+      290.0,
+      360.0
+     ],
+     "tails": {
+      "below": [
+       290.0,
+       -0.2,
+       9
+      ],
+      "above": [
+       360.0,
+       0.3,
+       7
+      ]
+     },
+     "strikes": [
+      [
+       360.0,
+       0.0
+      ],
+      [
+       350.0,
+       0.1
+      ],
+      [
+       340.0,
+       -0.4
+      ],
+      [
+       330.0,
+       -0.1
+      ],
+      [
+       325.0,
+       -0.2
+      ],
+      [
+       320.0,
+       -0.3
+      ],
+      [
+       315.0,
+       -0.3
+      ],
+      [
+       310.0,
+       -0.1
+      ],
+      [
+       305.0,
+       -0.1
+      ],
+      [
+       300.0,
+       -0.3
+      ],
+      [
+       290.0,
+       -0.4
+      ]
+     ]
+    },
+    {
+     "code": "2027-01-15",
+     "net": -16.4,
+     "opex": false,
+     "opex2": true,
+     "edge": [
+      290.0,
+      360.0
+     ],
+     "tails": {
+      "below": [
+       290.0,
+       -6.9,
+       4
+      ],
+      "above": [
+       360.0,
+       2.4,
+       3
+      ]
+     },
+     "strikes": [
+      [
+       360.0,
+       10.4
+      ],
+      [
+       350.0,
+       2.1
+      ],
+      [
+       340.0,
+       -3.4
+      ],
+      [
+       330.0,
+       -1.2
+      ],
+      [
+       320.0,
+       -9.1
+      ],
+      [
+       310.0,
+       -2.7
+      ],
+      [
+       300.0,
+       -5.8
+      ],
+      [
+       290.0,
+       -2.2
+      ]
+     ]
+    }
+   ],
+   "ladder": [
+    {
+     "k": 345.0,
+     "kind": "sell",
+     "strength": 0.28,
+     "n": 2,
+     "dm": 2.0,
+     "odds": 70,
+     "base": 56,
+     "obs": 186,
+     "tier": null
+    },
+    {
+     "k": 342.5,
+     "kind": "sell",
+     "strength": 0.86,
+     "n": 1,
+     "dm": 1.7,
+     "odds": 66,
+     "base": 56,
+     "obs": 200,
+     "tier": null
+    },
+    {
+     "k": 340.0,
+     "kind": "pocket",
+     "strength": 0.39,
+     "n": 2,
+     "dm": 1.5,
+     "odds": 51,
+     "base": 44,
+     "obs": 37
+    },
+    {
+     "k": 335.0,
+     "kind": "sell",
+     "strength": 1.0,
+     "n": 1,
+     "dm": 1.0,
+     "odds": 66,
+     "base": 56,
+     "obs": 200,
+     "tier": "both"
+    },
+    {
+     "k": 332.3,
+     "kind": "flip",
+     "strength": null,
+     "n": null,
+     "odds": null,
+     "lo": 327.5,
+     "hi": 342.3,
+     "jump": false
+    },
+    {
+     "k": 320.0,
+     "kind": "trigger",
+     "strength": 1.0,
+     "n": 2,
+     "dm": 0.4,
+     "odds": 77,
+     "base": 75,
+     "obs": 136,
+     "pin": true
+    },
+    {
+     "k": 300.0,
+     "kind": "trigger",
+     "strength": 0.71,
+     "n": 2,
+     "dm": 2.3,
+     "odds": 38,
+     "base": 40,
+     "obs": 385
+    }
+   ],
+   "board": -57.2,
+   "pos": "below",
+   "dayMove": 3.23,
+   "opexViews": [
+    {
+     "code": "2026-12-18",
+     "net": -57.2,
+     "vex": 201,
+     "hasRows": true,
+     "first": [
+      335.0,
+      4.5
+     ],
+     "cap": null,
+     "sup": null,
+     "gap": [
+      320.0,
+      -12.6
+     ],
+     "pocket": [
+      340.0,
+      -4.8
+     ]
+    },
+    {
+     "code": "2027-01-15",
+     "net": -16.4,
+     "vex": 778,
+     "hasRows": true,
+     "first": [
+      360.0,
+      10.4
+     ],
+     "cap": null,
+     "sup": null,
+     "gap": [
+      320.0,
+      -9.1
+     ],
+     "pocket": [
+      340.0,
+      -3.4
+     ]
+    }
+   ],
+   "move": {
+    "unit": 3.33,
+    "d1_70": [
+     310.33,
+     338.65,
+     4.4
+    ],
+    "d1_90": [
+     296.73,
+     352.25,
+     8.6
+    ],
+    "d5_70": [
+     291.65,
+     357.33,
+     10.1
+    ],
+    "d5_90": [
+     268.99,
+     379.99,
+     17.1
+    ],
+    "inside": [
+     {
+      "k": 335.0,
+      "kind": "sell",
+      "tier": "both"
+     },
+     {
+      "k": 320.0,
+      "kind": "trigger",
+      "tier": null
+     }
+    ]
+   }
+  }
+ ]
+}

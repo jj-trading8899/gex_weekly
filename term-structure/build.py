@@ -775,7 +775,9 @@ def main():
     updated = max(v.get("updated", "") for v in snap["tickers"].values() if "error" not in v)
     stats = [c.pop("_stats") for c in cards]
     opex2 = next_monthly_opex(dt.date.fromisoformat(opex)).isoformat() if opex else None
-    payload = {"snapshot": snap_date.isoformat(), "nextOpex": opex, "nextOpex2": opex2, "dataUpdatedAt": updated,
+    NAMES = {"NVDA": "Nvidia", "TSLA": "Tesla", "AAPL": "Apple", "AMZN": "Amazon", "GOOGL": "Alphabet",
+             "AVGO": "Broadcom", "TSM": "Taiwan Semiconductor", "AMD": "AMD", "META": "Meta", "MSFT": "Microsoft"}
+    payload = {"names": {t: NAMES.get(t, "") for t in snap["tickers"]}, "snapshot": snap_date.isoformat(), "nextOpex": opex, "nextOpex2": opex2, "dataUpdatedAt": updated,
                "capturedAt": snap["capturedAt"],
                "cal": {"sessions": cal["sessions"], "horizon": HORIZON},
                "rangeModel": {"hit": rm["hit"], "n": rm["n"]}, "headlines": headlines(stats), "glance": glance(stats), "cards": cards, "ts": ts}
