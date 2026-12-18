@@ -394,7 +394,7 @@ DATA.forEach(d=>{
       OV.forEach((o,i)=>{
         h+='<tr><td class="lv" style="color:#e0b23a">'+md(o.code)+' ★<div style="font-size:8px;color:#7a8090;font-weight:400">'+(i===0?'this month':'next month')+'</div></td>';
         h+='<td style="font-weight:700;color:'+(o.net==null?'#7a8090':o.net>=0?'#34d399':'#f87171')+'">'+(o.net==null?'—':money(o.net))+'<div style="font-size:8px;color:#7a8090;font-weight:400">'+(o.net==null?'':o.net>=0?'steadier':'bigger swings')+'</div></td>';
-        if(!o.hasRows){ h+='<td colspan="5" style="color:#7a8090">strike detail not captured for this date</td></tr>'; return; }
+        if(!o.hasRows){ h+='<td colspan="5" style="color:#7a8090">'+(o.net==null?'not listed by TradeEcho yet':'strike detail not captured for this date')+'</td></tr>'; return; }
         h+='<td>'+lv(o.first,'#f87171')+'</td><td>'+lv(o.cap,'#f87171')+'</td><td>'+lv(o.sup,'#8fbfa8')+'</td><td>'+lv(o.gap,'#ff9a47')+'</td><td>'+lv(o.pocket,'#7aa2ff')+'</td></tr>';
       });
       h+='</table>';
