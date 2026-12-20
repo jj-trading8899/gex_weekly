@@ -119,7 +119,7 @@ def directions(ser, gexstr, pin, spot):
     """Only one direction call survived testing, so only that one is made.
 
     With positioning strength 4 or 5 the next session reversed the last move
-    21 times in 28 (18 Sep to 13 Nov 2026). Nothing else beat a coin flip: the
+    21 times in 28 (18 Sep to 13 Nov 2026; 21 in 30 by 4 Dec). Nothing else beat a coin flip: the
     old rules scored 38 of 93, moving toward the pin 46 of 102, the bias label
     47 of 102. So the first projected day gets a call only at strength 4+, and
     every other day is left neutral.
@@ -533,7 +533,7 @@ def one(tag, ser, lv, spot, dp, dampf, sig, vw, vexflip, nobid, wk_start, cap_da
             if meta["half_days"] else "ranges skip the closed day."))
     if live and live[0]["dir"] != "flat":
         bits.append("Positioning strength is %d, where the next session has reversed the last "
-                    "move 21 times in 28, so the first day is marked %s."
+                    "move 21 times in 30, so the first day is marked %s."
                     % (gexstr, live[0]["dir"]))
     else:
         bits.append("No direction is marked: at this positioning strength no rule beat a coin flip.")
