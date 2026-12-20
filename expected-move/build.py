@@ -631,6 +631,7 @@ def main():
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Weekly Expected Move %s</title>
+<meta name="claude:search" content="Weekly expected-move chart for SPX, SPY and QQQ: the projected closing range for each trading day of the week, with dealer ceiling, floor and breakdown levels. Dark single-column page with one whisker-and-box chart per index plus a second chart in the older candle colours. Also called a weekly range forecast or expected-move ladder.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap">
 <style>%s</style></head><body><div class="wrap">
 <p class="stamp">%s</p>
