@@ -4,479 +4,232 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TradeEcho Single Stocks Term Structure</title>
+<meta name="claude:search" content="Nightly dealer-positioning dashboard for seven large US stocks (NVDA, TSLA, AAPL, AMZN, GOOGL, AVGO, TSM), built from TradeEcho Dealer Edge data. Shows a one-row summary per stock, then one dark panel each with a strike ladder chart, expected closing ranges, reference levels with odds, positioning and implied vol by expiry, and a running track record.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
 <style>
-:root{ color-scheme: dark; }
-*{ box-sizing:border-box; }
-body{ margin:0; background:#0e1219; color:#e6e9ef; overflow-x:hidden;
-  font:13px/1.5 ui-monospace, SFMono-Regular, Menlo, "DM Mono", monospace; padding:18px 16px 40px; }
-@media (max-width:480px){ body{ padding:14px 10px 32px; } .card{ padding:12px 12px 13px; } }
-.wrap{ max-width:920px; margin:0 auto; }
-h1{ font-size:19px; margin:0 0 3px; letter-spacing:.02em; }
-.sub{ color:#8a90a0; font-size:11.5px; margin-bottom:6px; }
-.legend{ color:#8a90a0; font-size:11px; margin-bottom:18px; }
-.legend b{ color:#e6e9ef; }
-.grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr)); gap:14px; }
-.card{ background:#161c27; border:1px solid #2a323f; border-radius:12px; padding:14px 15px 15px;
-  box-shadow:0 1px 2px rgba(0,0,0,.35); }
-.chd{ display:flex; align-items:baseline; gap:9px; flex-wrap:wrap; }
-.tk{ font-size:18px; font-weight:600; letter-spacing:.03em; }
-.nm{ font-size:11px; color:#8a90a0; font-weight:400; letter-spacing:.01em; }
-.spot{ font-size:16px; font-weight:600; color:#e0b23a; }
-.chg{ font-size:12px; font-weight:600; }
-.pos{ color:#34d399; } .neg{ color:#f87171; } .flat{ color:#9aa0b0; }
-.pill{ margin-left:auto; font-size:10px; font-weight:600; letter-spacing:.04em;
-  padding:3px 9px; border-radius:20px; white-space:nowrap; max-width:100%; }
-@media (max-width:480px){ .pill{ white-space:normal; text-align:right; line-height:1.35; border-radius:9px; } }
-.range{ display:inline-block; margin-top:8px; font-size:10.5px; color:#e0b23a; letter-spacing:.03em;
-  padding:2px 8px; border:1px solid #5a4a1c; background:#231d0e; border-radius:5px; }
-.strip{ display:grid; grid-template-columns:repeat(var(--n,4),minmax(0,1fr)); gap:6px; margin:12px 0 10px; }
-@media (max-width:480px){ .strip{ gap:4px; } .exp{ padding:5px 2px 6px; } .exp .g{ font-size:11.5px; } .exp .v{ font-size:8px; } }
-.strip3{ grid-template-columns:repeat(3,1fr); margin:4px 0 10px; }
-.opexlbl{ font-size:9.5px; color:#8a90a0; letter-spacing:.06em; margin:2px 0 0; text-transform:uppercase; }
-.exp{ border:1px solid #2a323f; border-radius:7px; padding:6px 6px 7px; text-align:center; background:#1b2230; }
-.exp .e{ font-size:9.5px; color:#8a90a0; letter-spacing:.06em; margin-bottom:3px; }
-.exp .g{ font-size:13px; font-weight:700; line-height:1.1; }
-.exp .v{ font-size:9px; color:#7a8090; margin-top:2px; }
-.exp.opex{ border-color:#5a4a1c; background:#241f10; }
-.lv{ display:flex; flex-wrap:wrap; gap:6px; margin:2px 0 10px; }
-.chip{ font-size:10px; padding:3px 8px; border-radius:6px; border:1px solid #2a323f; background:#1b2230; }
-.chip b{ font-weight:700; } .chip .k{ color:#8a90a0; margin-right:4px; }
-.k-pin b{ color:#e0b23a; } .k-wall b{ color:#f87171; } .k-sup b{ color:#34d399; } .k-flip b{ color:#a68bff; }
-.read{ font-size:11.5px; color:#c3cad6; line-height:1.55; }
-.foot{ margin-top:22px; padding-top:12px; border-top:1px solid #2a323f; color:#7a8090; font-size:10.5px; line-height:1.5; }
-.foot b{ color:#aab2c0; }
-.nvwrap{ margin-top:28px; padding-top:20px; border-top:1px solid #2a323f; }
-.nv-h{ font-size:15px; font-weight:600; margin:0 0 2px; letter-spacing:.02em; }
-.nv-sub{ color:#8a90a0; font-size:11px; margin-bottom:13px; }
-.nv-story{ background:#161c27; border:1px solid #2a323f; border-left:2px solid #e0b23a; border-radius:8px; padding:11px 13px; font-size:11.5px; line-height:1.55; color:#c3cad6; margin-bottom:16px; }
-.nv-story b{ color:#e0b23a; font-weight:400; }
-.nv-mxt{ font-size:12px; font-weight:600; letter-spacing:.04em; color:#e0b23a; margin:0 0 6px 2px; }
-.nv-mxt span{ color:#7a8090; font-weight:400; font-size:10px; letter-spacing:.02em; }
-.nv-mx{ background:#161c27; border:1px solid #2a323f; border-radius:10px; padding:12px 10px; margin-bottom:16px; overflow-x:auto; }
-.nv-row{ display:grid; grid-template-columns:54px repeat(4,1fr); gap:4px; align-items:center; }
-.nv-hd{ padding-bottom:7px; border-bottom:1px solid #2a323f; margin-bottom:6px; }
-.nv-hd span{ font-size:9px; color:#7a8090; letter-spacing:.08em; text-align:center; }
-.nv-hd span:first-child{ text-align:left; }
-.nv-rk{ font-size:10.5px; color:#8a90a0; padding:4px 0; }
-.nv-cell{ border-radius:4px; padding:3px 2px 4px; text-align:center; }
-.nv-cell .g{ font-size:11px; line-height:1; }
-.nv-cell .w{ font-size:6.5px; letter-spacing:.04em; margin-top:2px; }
-.nv-cell .d{ font-size:6px; margin-top:1px; }
-.nv-empty{ text-align:center; color:#3a4250; font-size:10px; }
-.nv-cards{ display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr)); gap:12px; margin-bottom:16px; }
-.nv-card{ background:#161c27; border:1px solid #2a323f; border-radius:10px; padding:12px 12px 14px; }
-.nv-ct{ display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:8px; }
-.nv-cl{ font-size:8.5px; color:#7a8090; letter-spacing:.16em; margin-bottom:2px; }
-.nv-cc{ font-size:12px; font-weight:600; }
-.nv-vd{ font-size:9px; letter-spacing:.06em; padding:3px 7px; border-radius:4px; white-space:nowrap; }
-.nv-bar{ position:relative; height:6px; background:#0e1219; border-radius:3px; margin:22px 6px 28px; }
-.nv-tick{ position:absolute; width:2px; transform:translateX(-50%); border-radius:1px; }
-.nv-lab{ position:absolute; top:13px; transform:translateX(-50%); font-size:8px; white-space:nowrap; }
-.nv-fliprow{ position:relative; height:0; border-top:2px dashed #a68bff; margin:4px 0 5px; }
-.nv-fliprow span{ position:absolute; right:0; top:-8px; font-size:8.5px; color:#a68bff; background:#161c27; padding:0 4px; letter-spacing:.04em; }
-.nv-bar.hasflip{ margin-bottom:40px; }
-.nv-flip{ position:absolute; top:-9px; height:26px; width:0; border-left:2px dashed #a68bff; transform:translateX(-1px); }
-.nv-fliplab{ position:absolute; top:25px; transform:translateX(-50%); font-size:8px; color:#a68bff; white-space:nowrap; }
-.nv-spot{ position:absolute; top:-20px; transform:translateX(-50%); background:#e0b23a; color:#0e1219; font-size:8px; font-weight:600; padding:1px 4px; border-radius:3px; white-space:nowrap; }
-.nv-st{ font-size:10.5px; color:#8a90a0; line-height:1.5; margin-bottom:10px; }
-.nv-lv{ display:flex; align-items:center; gap:7px; padding:5px 8px; border-radius:4px; margin-bottom:3px; }
-.nv-lv .gl{ width:13px; text-align:center; font-size:11px; }
-.nv-lv .k{ font-size:10.5px; font-weight:600; min-width:50px; }
-.nv-lv .wd{ font-size:8.5px; letter-spacing:.05em; min-width:66px; }
-.nv-lv .nt{ font-size:9px; color:#8a90a0; flex:1; text-align:right; }
-.nv-edge{ background:#231d0e; border:1px solid #5a4a1c; border-radius:10px; padding:13px 14px; font-size:11.5px; line-height:1.6; color:#e6e9ef; }
-.nv-edge b{ color:#e0b23a; font-weight:400; }
-.nv-lgd{ display:flex; flex-wrap:wrap; gap:10px; font-size:9px; color:#8a90a0; margin-bottom:14px; }
-.nv-lgd span b{ font-weight:400; }
-.hl{ background:#161c27; border:1px solid #5a4a1c; border-radius:12px; padding:16px 18px 18px; margin:0 0 18px; }
-.hl-t{ font-size:11px; color:#e0b23a; letter-spacing:.12em; text-transform:uppercase; margin:0 0 10px; }
-.hl ul{ margin:0; padding:0 0 0 1.1em; display:grid; gap:10px; }
-.hl li{ font-size:19px; line-height:1.45; color:#e6e9ef; }
-.hl li b{ color:#e0b23a; font-weight:600; }
-@media (max-width:480px){ .hl{ padding:13px 13px 15px; } }
-.tl{ background:#161c27; border:1px solid #2a323f; border-radius:10px; padding:12px 12px 10px; margin-bottom:16px; overflow-x:auto; }
-.tl-t{ font-size:12px; font-weight:600; letter-spacing:.04em; color:#e0b23a; margin:0 0 2px 2px; }
-.tl-t span{ color:#7a8090; font-weight:400; font-size:10px; letter-spacing:.02em; }
-.tl-plan{ font-size:11px; color:#c3cad6; margin:0 0 10px 2px; line-height:1.5; }
-.tl table{ width:100%; border-collapse:collapse; min-width:520px; }
-.tl th{ font-size:8.5px; color:#7a8090; letter-spacing:.1em; text-align:left; padding:4px 6px; border-bottom:1px solid #2a323f; font-weight:400; }
-.tl td{ padding:6px 6px; font-size:11px; border-bottom:1px solid #1e2532; vertical-align:middle; white-space:nowrap; }
-.tl tr:last-child td{ border-bottom:0; }
-.tl td.lv{ font-weight:700; font-size:12.5px; }
-.tl td.dist{ color:#8a90a0; font-variant-numeric:tabular-nums; }
-.tl .tag{ display:inline-block; font-size:8.5px; letter-spacing:.08em; padding:2px 7px; border-radius:4px; font-weight:600; }
-.tl .act{ color:#c3cad6; white-space:normal; min-width:150px; }
-.tl .bar{ position:relative; height:10px; background:#0e1219; border-radius:5px; width:120px; overflow:hidden; }
-.tl .bar i{ position:absolute; left:0; top:0; bottom:0; border-radius:5px; }
-.tl td.odds{ font-weight:700; font-variant-numeric:tabular-nums; text-align:right; }
-.tl tr.spot td{ padding:3px 6px; font-size:9px; color:#e0b23a; letter-spacing:.08em; border-bottom:1px dashed #5a4a1c; border-top:1px dashed #5a4a1c; background:#1a1a12; }
-.tl tr.flip td{ padding:3px 6px; font-size:9px; color:#a68bff; letter-spacing:.08em; border-bottom:1px dashed #4b3f7a; background:#16142a; }
-.tl-note{ font-size:9.5px; color:#7a8090; margin:8px 2px 0; line-height:1.45; }
-.ag{ background:#161c27; border:1px solid #2a323f; border-radius:12px; padding:14px 16px 14px; margin:0 0 18px; }
-.ag-t{ font-size:11px; color:#e0b23a; letter-spacing:.12em; text-transform:uppercase; margin:0 0 6px; }
-.ag-row{ display:grid; grid-template-columns:22px 1fr; gap:4px 8px; padding:10px 0; border-top:1px solid #2a323f; }
-.ag-row:first-of-type{ border-top:0; }
-.ag-ic{ font-size:15px; line-height:1.5; text-align:center; }
-.ag-hd{ display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 10px; font-size:15px; }
-.ag-hd .tk{ font-weight:700; color:#e6e9ef; font-size:15px; letter-spacing:.03em; }
-.ag-hd .px{ color:#e0b23a; font-weight:600; font-variant-numeric:tabular-nums; }
-.ag-hd .ln{ font-weight:700; }
-.ag-thin{ font-size:9px; letter-spacing:.1em; color:#7a8090; border:1px solid #3a4250; border-radius:4px; padding:1px 5px; align-self:center; }
-.ag-lv{ grid-column:2; display:flex; flex-wrap:wrap; gap:3px 14px; font-size:11.5px; color:#8a90a0; font-variant-numeric:tabular-nums; }
-.ag-lv b{ font-weight:600; }
-.ag-key{ font-size:10.5px; color:#8a90a0; line-height:1.55; margin-top:8px; border-top:1px solid #2a323f; padding-top:10px; }
-.ag-key b{ color:#c3cad6; }
-.em-bar{ grid-column:2; position:relative; height:26px; margin:6px 0 2px; }
-.em-bar .st{ position:absolute; top:9px; height:8px; border-radius:4px; background:#2a3342; }
-.em-bar .lk{ position:absolute; top:9px; height:8px; border-radius:4px; background:#8a6d1c; }
-.em-bar .sp{ position:absolute; top:4px; width:2px; height:18px; background:#e6e9ef; }
-.em-bar .lvl{ position:absolute; top:6px; width:0; height:0; border-left:4px solid transparent; border-right:4px solid transparent; border-top:7px solid; transform:translateX(-4px); }
-.em-ends{ grid-column:2; display:flex; justify-content:space-between; font-size:9.5px; color:#7a8090; font-variant-numeric:tabular-nums; }
-.em-flag{ grid-column:2; font-size:11px; color:#e0b23a; margin-top:3px; }
-@media (min-width:760px){ #em-list{ display:grid; grid-template-columns:1fr 1fr; column-gap:28px; } #em-list .ag-row:nth-of-type(2){ border-top:0; } }
-@media (min-width:760px){ .ag-list{ display:grid; grid-template-columns:1fr 1fr; column-gap:28px; } .ag-row:nth-of-type(2){ border-top:0; } }
+:root{color-scheme:dark;--bg:#121416;--panel:#1b1e21;--line:#2f3438;--ink:#f1f0ec;--soft:#b3b8bb;--damp:#4cc2a2;--amp:#ff7a5c;--flip:#b7a8ff;--band:#6d8fb3}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums;overflow-x:clip}
+h1,h2,h3,.big{font-family:"Inter Tight",Inter,system-ui,sans-serif;font-weight:600;line-height:1.1;margin:0;text-wrap:balance}
+.w{max-width:1200px;margin:0 auto;padding:0 20px}
+.scroll{overflow-x:auto}
+.d{color:var(--damp)}.a{color:var(--amp)}.s{color:var(--soft)}
+table{border-collapse:collapse;width:100%}
+th{font-weight:500;color:var(--soft);font-size:13px;text-align:left;padding:6px 10px 6px 0;border-bottom:1px solid var(--line);vertical-align:bottom}
+td{padding:8px 10px 8px 0;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+.n{text-align:right;white-space:nowrap}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <h1>TradeEcho — Single Stocks Term Structure <span style="font-size:12px;color:#6b7280;font-weight:400;">dealer positioning by expiry</span></h1>
-  <div class="sub" id="sub"></div>
-  <div class="legend">
-    <b>Net dealer positioning</b> per expiry (TradeEcho units, K contracts): <span class="pos">green = dampening</span> (dips bought, rallies sold — ranges hold) &middot;
-    <span class="neg">red = amplifying</span> (dealer hedging adds to moves). <b>VEX</b> = how much hedging shifts if volatility moves ($M).
-    Key: <span style="color:#e0b23a;">Pin</span> &middot; <span style="color:#f87171;">Cap</span> &middot;
-    <span style="color:#34d399;">Support</span> &middot; <span style="color:#a68bff;">Flip</span> (line between dampening and amplifying).
-  </div>
-  <div class="ag" id="ag"><div class="ag-t">At a glance · into opex</div><div class="ag-list" id="ag-list"></div><div class="ag-key" id="ag-key"></div></div>
-  <div class="hl" id="hl"><div class="hl-t">Key Headline</div><ul id="hl-list"></ul></div>
-  <div class="ag" id="em"><div class="ag-t">Expected move · next session and next 5</div><div id="em-list"></div><div class="ag-key" id="em-key"></div></div>
-  <div class="grid" id="grid"></div>
-  <div id="ts-more"></div>
-  <div class="foot" id="foot"></div>
-</div>
+
+<style>
+header{padding:26px 0 22px}
+header h1{font-size:clamp(26px,3.4vw,36px)}
+header p{margin:8px 0 0;color:var(--soft);max-width:75ch}
+.key{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:14px;font-size:14px}
+.key i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:7px;vertical-align:-1px}
+</style>
+<header><div class="w">
+  <h1>TradeEcho Single Stocks Term Structure</h1>
+  <p id="sub"></p>
+  <div class="key"><span><i style="background:var(--damp)"></i>Damping: dealers trade against the move</span><span><i style="background:var(--amp)"></i>Amplifying: dealers trade with the move</span></div>
+</div></header>
+
+<style>
+.heads{background:var(--panel);padding:22px 0 24px}
+.heads h2{font-size:20px;margin-bottom:12px}
+.heads ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 44px}
+.heads li{font-size:17px;line-height:1.45}
+.heads li:first-child{font-size:22px;line-height:1.35;grid-column:1/-1;text-wrap:balance}
+@media(max-width:880px){.heads ul{grid-template-columns:minmax(0,1fr)}}
+.heads b{font-weight:600}
+</style>
+<section class="heads"><div class="w"><h2>Key headlines</h2><ul id="heads"></ul></div></section>
+
+<style>
+.sum{padding:26px 0 8px}
+.sum h2,.rec h2{font-size:20px;margin-bottom:10px}
+.sum table{min-width:940px}
+.sum td{padding-top:10px;padding-bottom:10px}
+.sum a{color:inherit;text-decoration:none}.sum a:hover .tk,.sum a:focus-visible .tk{text-decoration:underline}
+.tk{font-weight:600;font-size:16px}
+.nm{display:block;color:var(--soft);font-size:13px}
+.lean{font-weight:600}
+.bar{position:relative;height:8px;margin-top:6px;background:linear-gradient(var(--line),var(--line)) 50% 0/1px 100% no-repeat}
+.bar i{position:absolute;top:0;bottom:0;border-radius:2px}
+.note{color:var(--soft);font-size:14px;max-width:90ch;margin:10px 0 0}
+</style>
+<section class="sum"><div class="w"><h2 id="sumh"></h2><div class="scroll"><table id="sum"></table></div><p class="note" id="sumn"></p></div></section>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-block:1px solid var(--line);margin-top:22px}
+nav .w{display:flex;gap:4px;overflow-x:auto}
+nav a{flex:none;color:var(--ink);text-decoration:none;padding:12px 13px;font-weight:600;font-size:15px;border-bottom:3px solid transparent}
+nav a:hover,nav a:focus-visible{border-bottom-color:var(--soft)}
+nav a.amp{border-bottom-color:var(--amp)}nav a.damp{border-bottom-color:var(--damp)}
+</style>
+<nav aria-label="Stocks"><div class="w" id="nav"></div></nav>
+
+<style>
+.st{padding:26px 0 24px;border-bottom:1px solid var(--line)}
+.hd{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}
+.hd h2{font-size:30px}.hd h2 small{font-size:17px;font-weight:500;color:var(--soft);margin-left:6px}
+.hd .big{font-size:26px}
+.why{margin:8px 0 18px;max-width:88ch;font-size:16px}
+.g2{align-items:start;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:30px}
+.st h3{font-size:15px;margin:0 0 8px}
+.st h3 span{font:400 13px Inter,sans-serif;color:var(--soft);margin-left:6px}
+svg{display:block;width:100%;overflow:visible}
+svg text{font:13px Inter,system-ui,sans-serif;fill:var(--ink)}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 18px;margin-bottom:20px}
+.facts div{border-top:2px solid var(--line);padding-top:7px;font-size:13px;color:var(--soft);line-height:1.4}
+.facts .big{display:block;font-size:21px;color:var(--ink);margin:3px 0 2px}
+.facts .big.d{color:var(--damp)}.facts .big.a{color:var(--amp)}
+.lv td{padding:6px 10px 6px 0;font-size:14px}.lv td:first-child{font-weight:600;font-size:15px}
+.lv .spot td{color:var(--soft);font-size:13px;font-weight:500;padding:4px 0;background:linear-gradient(var(--ink),var(--ink)) 0 50%/100% 1px no-repeat;border:0}
+.lv .spot span{background:var(--bg);padding-right:10px;color:var(--ink)}
+.exp{margin-top:20px}
+.exp table{min-width:var(--mw,640px)}
+.exp th,.exp td{text-align:right;padding:5px 8px;font-size:14px;white-space:nowrap}
+.exp th:first-child,.exp td:first-child{text-align:left;padding-left:0;color:var(--soft);font-size:13px}
+.exp .ox{background:#262b2f;color:var(--ink);font-weight:600}
+details{margin-top:14px}
+summary{cursor:pointer;font-weight:500;padding:10px 0;min-height:44px}
+summary:focus-visible,a:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.mx td,.mx th{text-align:right;padding:4px 8px;font-size:13px;border:0;white-space:nowrap}
+.mx td:first-child,.mx th:first-child{text-align:left;font-weight:600;padding-left:0}
+.ev{background:#33291a;padding:9px 13px;border-radius:4px;margin:0 0 16px;font-size:14px}
+@media(max-width:880px){.g2{grid-template-columns:minmax(0,1fr);gap:22px}}
+@media(max-width:480px){.w{padding:0 16px}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.hd h2 small{display:block;margin:4px 0 0}.heads li{font-size:16px}.heads li:first-child{font-size:19px}}
+</style>
+<main id="main"></main>
+
+<style>
+.rec{background:var(--panel);padding:28px 0 32px}
+.r3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px;margin-top:6px}
+.r3 h3{font-size:16px;margin-bottom:8px}
+.r3 p{margin:8px 0 0;font-size:14px;color:var(--soft)}
+.r3 td,.r3 th{font-size:14px;padding:6px 8px 6px 0}
+@media(max-width:880px){.r3{grid-template-columns:minmax(0,1fr)}}
+footer{padding:26px 0 44px;color:var(--soft);font-size:14px}
+footer p{max-width:88ch;margin:0 0 10px}footer b{color:var(--ink);font-weight:600}
+</style>
+<section class="rec" id="record"><div class="w"><h2>Track record</h2><div class="r3" id="rec"></div></div></section>
+<footer><div class="w" id="foot"></div></footer>
 
 <script>
-// ---- DATA injected by build.py from data/raw/<date>.json (TradeEcho Dealer Edge capture) ----
-const P = /*__PAYLOAD__*/null;
-const NM = (t)=> (P.names||{})[t] ? '<span class="nm">'+P.names[t]+'</span>' : '';
-const SNAPSHOT = P.snapshot, NEXT_OPEX = P.nextOpex, DATA = P.cards;
+{
+const P=/*__PAYLOAD__*/null;
+const $=i=>document.getElementById(i);
+const m=(x,sg=true)=>{const a=Math.abs(x),b=a>=1000?(a/1000).toFixed(2)+'B':(a>=9.95?a.toFixed(0):a.toFixed(1))+'M';return (sg?(x>=0?'+':'−'):'')+'$'+b};
+const c=x=>x>=0?'d':'a';
+const px=k=>'$'+(k%1?String(+k.toFixed(2)):k.toFixed(0));
+const p0=v=>'$'+(v>=100?v.toFixed(0):v.toFixed(1));
+const pc=x=>(x>0?'+':x<0?'−':'')+Math.abs(x).toFixed(1)+'%';
+const LC={swingBelow:'a',swing:'a',flat:'s',steadyBelow:'d',steady:'d'};
+const D=P.tickers;
 
-const toneStyle = {
-  pos:{ bg:"#13291f", c:"#4ade80", bd:"#2f5a41" },
-  neg:{ bg:"#2c1418", c:"#f87171", bd:"#5c2a32" },
-  mix:{ bg:"#2a2410", c:"#e0b23a", bd:"#5a4a1c" },
+$('sub').textContent=P.date+' close. Positioning is in dollars dealers must trade per 1% move in the stock. The next 5 sessions run to '+P.end+(P.closed.length?' (market closed '+P.closed.join(', ')+')':'')+'.';
+$('heads').innerHTML=P.headlines.map(h=>'<li>'+h+'</li>').join('');
+
+const mx=Math.max(...D.map(d=>Math.abs(d.both)));
+$('sumh').textContent='At a glance, into the '+P.opex+' opex';
+$('sum').innerHTML='<thead><tr><th>Stock</th><th class="n">Close</th><th>Setup</th><th style="width:17%">Board with vol effect</th><th class="n">New positions today</th><th class="n">Implied vol, 1 week</th><th class="n">Next close, likely</th><th class="n">5 sessions, likely</th></tr></thead><tbody>'+D.map(d=>{
+  const w=Math.abs(d.both)/mx*50;
+  return '<tr><td><a href="#'+d.t.toLowerCase()+'"><span class="tk">'+d.t+'</span><span class="nm">'+d.name+'</span></a></td>'+
+  '<td class="n">$'+d.spot.toFixed(2)+'<span class="nm">'+(d.chg==null?'':pc(d.chg))+'</span></td>'+
+  '<td class="lean '+LC[d.lean]+'">'+d.leanText+'</td>'+
+  '<td><span class="'+c(d.both)+'">'+m(d.both)+'</span><div class="bar"><i style="background:var(--'+(d.both>=0?'damp':'amp')+');'+(d.both>=0?'left:50%':'right:50%')+';width:'+w.toFixed(1)+'%"></i></div></td>'+
+  '<td class="n">'+(d.split?m(d.split.new):'–')+'</td>'+
+  '<td class="n">'+d.iv.week+'%<span class="nm">'+(d.iv.chg==null?'':pc(d.iv.chg).replace('%',' pts'))+'</span></td>'+
+  '<td class="n">'+p0(d.rng.d1_70[0])+'–'+p0(d.rng.d1_70[1]).slice(1)+'<span class="nm">±'+d.rng.d1_70[2].toFixed(1)+'%</span></td>'+
+  '<td class="n">'+p0(d.rng.d5_70[0])+'–'+p0(d.rng.d5_70[1]).slice(1)+'<span class="nm">±'+d.rng.d5_70[2].toFixed(1)+'%</span></td></tr>'}).join('')+'</tbody>';
+$('sumn').innerHTML='<b>Setup</b> describes how big moves tend to be, not which way they go. <b>Vol effect</b> is the extra hedging when implied vol shifts with the stock (from TradeEcho\'s VEX). <b>New positions</b> strips out what price, time and vol did to yesterday\'s board. <b>Likely</b> means about 7 closes in 10.';
+
+$('nav').innerHTML=D.map(d=>'<a class="'+(d.lean==='flat'?'':d.both<0?'amp':'damp')+'" href="#'+d.t.toLowerCase()+'">'+d.t+'</a>').join('')+'<a href="#record">Track record</a>';
+
+$('main').innerHTML=D.map(d=>{
+  const f=(l,v,n,k='')=>'<div>'+l+'<span class="big '+k+'">'+v+'</span>'+n+'</div>', sp=d.split;
+  const parts=sp?'Price, time and vol '+m(sp.price)+'; new positions '+m(sp.new)+(Math.abs(sp.window)>=.05*d.gross?'; strikes moving in or out of TradeEcho\'s range '+m(sp.window):'')+'.':'';
+  let spotDone=false, lv='';
+  const spotRow='<tr class="spot"><td colspan="4"><span>Close $'+d.spot.toFixed(2)+'</span></td></tr>';
+  for(const l of d.levels){
+    if(!spotDone&&l.k<d.spot){lv+=spotRow;spotDone=true}
+    lv+='<tr><td>'+px(l.k)+'</td><td class="n s">'+pc(l.dist)+'</td><td><span class="'+c(l.m)+'">'+m(l.m)+' '+(l.m>=0?'slows moves':'speeds moves')+'</span>'+(l.fades?'<span class="nm">mostly expires by '+l.fades+'</span>':'')+'</td><td class="n">'+l.odds+'%</td></tr>';
+  }
+  if(!spotDone) lv+=spotRow;
+  const cell=x=>x==null?'<td class="s">–</td>':'<td class="'+c(x)+'">'+m(x)+'</td>';
+  const S=d.strip, at=(o,a,b)=>{const z=[o[a],o[b]].filter(Boolean).sort((x,y)=>Math.abs(y[1])-Math.abs(x[1]))[0];return z?px(z[0])+' <span class="'+c(z[1])+'">'+m(z[1])+'</span>':'–'};
+  const mm=Math.max(...d.matrix.rows.flatMap(r=>r[1].map(x=>Math.abs(x||0))),1);
+  return '<section class="st" id="'+d.t.toLowerCase()+'"><div class="w">'+
+  '<div class="hd"><h2>'+d.t+'<small>'+d.name+'</small></h2><span class="big">$'+d.spot.toFixed(2)+'</span><span class="s">'+(d.chg==null?'':pc(d.chg)+' today')+'</span><span class="big '+LC[d.lean]+'" style="font-size:20px">'+d.leanText+'</span></div>'+
+  '<p class="why">'+d.why+'</p>'+(d.event?'<p class="ev">'+d.event.what.charAt(0).toUpperCase()+d.event.what.slice(1)+' on '+d.event.date+'. Implied vol prices some of it in, but a surprise can go well past these ranges.</p>':'')+
+  '<div class="g2"><div><h3>Positioning by strike<span>all expiries through '+P.opex+', per 1% move</span></h3><svg data-t="'+d.t+'" height="430" role="img" aria-label="'+d.t+' positioning by strike with the expected closing range"></svg></div>'+
+  '<div><div class="facts">'+
+   f('Board into '+P.opex,m(d.board),'Vol effect '+m(d.vol),c(d.board))+
+   f('Next close, likely',p0(d.rng.d1_70[0])+'–'+p0(d.rng.d1_70[1]).slice(1),'9 in 10: '+p0(d.rng.d1_90[0])+'–'+p0(d.rng.d1_90[1]).slice(1))+
+   f('5 sessions, likely',p0(d.rng.d5_70[0])+'–'+p0(d.rng.d5_70[1]).slice(1),'9 in 10: '+p0(d.rng.d5_90[0])+'–'+p0(d.rng.d5_90[1]).slice(1))+
+   f('Change in '+(sp?sp.e:P.opex)+' board',sp?m(sp.now-sp.was):'–',parts,sp?c(sp.now-sp.was):'')+
+   f('Implied vol to '+P.opex,d.iv.opex==null?'–':d.iv.opex+'%','Recent actual '+d.iv.recent+'%')+
+   f('Downside premium',d.iv.skew==null?'–':(d.iv.skew>0?'+':'')+d.iv.skew.toFixed(1)+' pts','Vol 5% below the close, less 5% above')+
+  '</div><h3>Reference levels<span>chance of a close past each by '+P.end+'</span></h3><table class="lv"><thead><tr><th>Strike</th><th class="n">Away</th><th>Positioning there</th><th class="n">Chance</th></tr></thead><tbody>'+lv+'</tbody></table></div></div>'+
+  '<div class="exp scroll" style="--mw:'+(110+S.length*76)+'px"><h3>Term structure<span>each expiry on its own</span></h3><table><thead><tr><th>Expiry</th>'+S.map(x=>'<th class="'+(x.opex?'ox':'')+'">'+x.e+'</th>').join('')+'</tr></thead><tbody><tr><td>Board</td>'+S.map(x=>cell(x.board)).join('')+'</tr><tr><td>With vol effect</td>'+S.map(x=>cell(x.both)).join('')+'</tr><tr><td>Implied vol</td>'+S.map(x=>'<td>'+(x.iv==null?'–':x.iv+'%')+'</td>').join('')+'</tr></tbody></table></div>'+
+  '<details><summary>Next two opex dates and strike-by-expiry detail</summary><div class="scroll"><table style="min-width:560px"><thead><tr><th>Opex</th><th class="n">Board</th><th class="n">With vol effect</th><th>Biggest strike above</th><th>Biggest strike below</th></tr></thead><tbody>'+
+   d.opex.map(o=>o.listed?'<tr><td><b>'+o.e+'</b></td><td class="n '+c(o.board)+'">'+m(o.board)+'</td><td class="n '+c(o.both)+'">'+m(o.both)+'</td><td>'+at(o,'posUp','negUp')+'</td><td>'+at(o,'posDn','negDn')+'</td></tr>':'<tr><td><b>'+o.e+'</b></td><td colspan="4" class="s">not listed by TradeEcho yet</td></tr>').join('')+'</tbody></table></div>'+
+   '<div class="scroll" style="margin-top:14px"><table class="mx" style="min-width:'+(70+d.matrix.cols.length*74)+'px"><thead><tr><th>Strike</th>'+d.matrix.cols.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+
+   d.matrix.rows.map(r=>'<tr><td>'+px(r[0])+'</td>'+r[1].map(x=>x==null||Math.abs(x)<.05?'<td class="s">–</td>':'<td style="background:color-mix(in srgb,var(--'+(x>=0?'damp':'amp')+') '+Math.round(6+44*Math.sqrt(Math.abs(x)/mm))+'%,transparent)">'+m(x)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div></details>'+
+  '</div></section>'}).join('');
+
+// strike ladder: true price scale, bars left (amplifying) and right (damping)
+const draw=svg=>{
+  const d=D.find(x=>x.t===svg.dataset.t), W=svg.clientWidth, col=svg.closest('.g2').children[1], Ht=innerWidth>880?Math.max(430,col.offsetHeight-32):430; if(!W) return;
+  svg.setAttribute('height',Ht);
+  const [lo,hi]=d.rng.d5_90, pad=(hi-lo)*.05, a=lo-pad, b=hi+pad, T=26, B=Ht-8;
+  const y=v=>B-(v-a)/(b-a)*(B-T), L=58, R=W-66, mid=L+(R-L)*.5;
+  const S=d.strikes.filter(s=>s[0]>=a&&s[0]<=b), mxs=Math.max(...S.map(s=>Math.abs(s[1])),1), X=v=>v/mxs*(R-L)*.5*.94;
+  const gap=S.length>1?Math.min(...S.slice(1).map((s,i)=>Math.abs(y(S[i][0])-y(s[0])))):12, h=Math.max(2,Math.min(12,gap*.72));
+  let o='';
+  const r5=d.rng.d5_70, r1=d.rng.d1_70;
+  o+='<rect x="'+L+'" y="'+y(r5[1])+'" width="'+(R-L)+'" height="'+(y(r5[0])-y(r5[1]))+'" fill="var(--band)" opacity=".16"/>';
+  o+='<rect x="'+L+'" y="'+y(r1[1])+'" width="'+(R-L)+'" height="'+(y(r1[0])-y(r1[1]))+'" fill="var(--band)" opacity=".24"/>';
+  if(d.flip){const f0=Math.max(a,d.flip.lo),f1=Math.min(b,d.flip.hi);if(f1>f0)o+='<rect x="'+(R+2)+'" y="'+y(f1)+'" width="5" height="'+Math.max(3,y(f0)-y(f1))+'" fill="var(--flip)"/><text x="'+(R+12)+'" y="'+Math.max(T+10,Math.min(B-2,(y(f0)+y(f1))/2+4))+'" style="fill:var(--flip)">flip zone</text>'}
+  o+='<line x1="'+mid+'" x2="'+mid+'" y1="'+T+'" y2="'+B+'" stroke="var(--line)"/>';
+  o+='<text x="'+(mid-8)+'" y="14" text-anchor="end" style="fill:var(--amp)">speeds moves</text><text x="'+(mid+8)+'" y="14" style="fill:var(--damp)">slows moves</text>';
+  for(const s of S){const w=Math.abs(X(s[1]));o+='<rect x="'+(s[1]>=0?mid:mid-w)+'" y="'+(y(s[0])-h/2)+'" width="'+Math.max(1,w)+'" height="'+h+'" fill="var(--'+(s[1]>=0?'damp':'amp')+')"><title>'+px(s[0])+' '+m(s[1])+'</title></rect>'}
+  // spot, then labels for the reference levels and range edges, spaced so none collide
+  const sy=y(d.spot);
+  const lab=d.levels.filter(l=>l.k>=a&&l.k<=b).map(l=>({y:y(l.k),t:px(l.k),w:600,p:Math.abs(l.m)}));
+  lab.push({y:sy,t:'$'+d.spot.toFixed(2),w:700,p:1e9,spot:1});
+  const put=[];for(const l of lab.sort((p,q)=>q.p-p.p))if(put.every(q=>Math.abs(q.y-l.y)>=15))put.push(l);
+  o+='<line x1="'+(L-2)+'" x2="'+R+'" y1="'+sy+'" y2="'+sy+'" stroke="var(--ink)" stroke-width="1.5"/>';
+  for(const l of put)o+='<text x="'+(L-7)+'" y="'+(l.y+4.5)+'" text-anchor="end" style="font-weight:'+l.w+';font-size:'+(l.spot?12.5:13)+'px">'+l.t+'</text>';
+  const e1=y(r1[1]),e5=y(r5[1]);
+  o+='<text x="'+(L+6)+'" y="'+(e1+15)+'" style="fill:#c9d8e8">likely next close</text>';
+  if(Math.abs(e1-e5)>22)o+='<text x="'+(L+6)+'" y="'+(e5+15)+'" style="fill:#c9d8e8">likely by '+P.end+'</text>';
+  svg.innerHTML=o;
 };
-const fmt = (n)=> (Math.abs(n)>=1000 ? (n/1000).toFixed(2)+"B" : Math.round(n)+"M");
-const gx = (g)=>{ const a=Math.abs(g), s=g>=0?"+":"−";
-  return a>=1000 ? s+(a/1000).toFixed(2)+"M" : s+(a>=100||a%1===0?a.toFixed(0):a.toFixed(1))+"K"; };
-const etTime = (iso)=>{ try{ return new Date(iso).toLocaleString("en-US",{timeZone:"America/New_York",month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})+" ET"; }catch(e){ return iso; } };
+const ro=new ResizeObserver(es=>es.forEach(e=>draw(e.target)));
+document.querySelectorAll('svg[data-t]').forEach(s=>ro.observe(s));
 
-document.getElementById("sub").textContent =
-  "Snapshot "+SNAPSHOT+" close (data "+etTime(P.dataUpdatedAt)+") · next monthly opex "+NEXT_OPEX+" · TradeEcho Dealer Edge";
+// ---- track record ----
+const R=P.record, q=R.ranges.replay, lv=R.ranges.live, sg=R.signal.replay, sl=R.signal.live, K=P.check;
+const pct=(x,n)=>n?x+'%':'–', word={likely:'inside likely',stretch:'inside 9 in 10',outside:'outside both'};
+$('rec').innerHTML=
+ '<div><h3>Ranges: how often the close landed inside</h3><table><thead><tr><th></th><th class="n">Target</th><th class="n">Replay</th><th class="n">Live</th></tr></thead><tbody>'+
+ [[1,'Next close'],[5,'5 sessions']].flatMap(([h,l])=>[70,90].map(p=>'<tr><td>'+l+', '+(p===70?'likely':'9 in 10')+'</td><td class="n s">'+p+'%</td><td class="n">'+pct(q[h][p],q[h].n)+'</td><td class="n">'+pct(lv[h][p],lv[h].n)+'</td></tr>')).join('')+
+ '</tbody></table><p>Replay uses only what was known each night, over '+q[1].n+' stock-days. Live counts from '+P.live+(lv[1].n?' ('+lv[1].n+' stock-days so far).':'; its first result comes at the next close.')+'</p></div>'+
+ '<div><h3>Setup: next-day move against what options implied</h3><table><thead><tr><th></th><th class="n">Replay</th><th class="n">Live</th></tr></thead><tbody><tr><td class="a">Amplifying board</td><td class="n">'+(sg.amp??'–')+'×</td><td class="n">'+(sl.amp==null?'–':sl.amp+'×')+'</td></tr><tr><td class="d">Damping board</td><td class="n">'+(sg.damp??'–')+'×</td><td class="n">'+(sl.damp==null?'–':sl.damp+'×')+'</td></tr></tbody></table><p>'+(sg.nAmp+sg.nDamp)+' stock-days. The setup has told apart big days from small ones. It has not predicted direction.</p>'+
+ '<h3 style="margin-top:18px">Level odds: said against happened</h3><table><tbody><tr><td class="s">Said</td>'+R.odds.filter(x=>x[2]>=50).map(x=>'<td class="n">'+x[0]+'%</td>').join('')+'</tr><tr><td class="s">Happened</td>'+R.odds.filter(x=>x[2]>=50).map(x=>'<td class="n">'+x[1]+'%</td>').join('')+'</tr></tbody></table></div>'+
+ '<div><h3>'+(K?'Today against the '+K.from+' ranges':'Last close')+'</h3>'+(K?'<table><thead><tr><th>Stock</th><th class="n">Move</th><th class="n">Likely</th><th class="n">Result</th></tr></thead><tbody>'+K.rows.map(r=>'<tr><td><b>'+r.t+'</b></td><td class="n">'+pc(r.move)+'</td><td class="n s">±'+r.w70.toFixed(1)+'%</td><td class="n '+(r.res==='outside'?'a':r.res==='likely'?'d':'')+'">'+word[r.res]+'</td></tr>').join('')+'</tbody></table>':'<p>No snapshot for the session before this one.</p>')+'</div>';
 
-document.getElementById("hl-list").innerHTML = (P.headlines||[]).map(x=>"<li>"+x+"</li>").join("");
-if(!(P.headlines||[]).length) document.getElementById("hl").hidden = true;
-
-// ---- At a glance ----
-(function(){
-  // ---- Expected move ----
-  const M=(P.ts||[]).filter(d=>d.move); if(!M.length){ document.getElementById("em").hidden=true; return; }
-  const f0=(v)=>v>=100?v.toFixed(0):v.toFixed(1);
-  const md=(iso)=>{const p=iso.split("-");return (+p[1])+"/"+(+p[2]);};
-  const KC={sell:"#f87171",buy:"#34d399",weak:"#8fbfa8",trigger:"#ff9a47",pocket:"#7aa2ff"};
-  const KN=(r)=>r.kind==="sell"?(r.tier==="first"?"first resistance":r.tier==="major"||r.tier==="both"?"cap":"resistance"):r.kind==="buy"?"support":r.kind==="weak"?"weak support":r.kind==="trigger"?"no support":"air pocket";
-  let h="";
-  for(const d of M){
-    const m=d.move, lo=m.d5_90[0], hi=m.d5_90[1], W=hi-lo, pc=(v)=>Math.max(0,Math.min(100,(v-lo)/W*100));
-    h+='<div class="ag-row"><div class="ag-ic" style="color:#e0b23a">±</div>';
-    h+='<div class="ag-hd"><span class="tk">'+d.t+'</span>'+NM(d.t)+'<span class="px">$'+d.spot.toFixed(2)+'</span><span style="font-size:11.5px;color:#8a90a0">recent typical day ±'+m.unit.toFixed(1)+'%</span></div>';
-    h+='<div class="ag-lv"><span>next session <b style="color:#e0b23a">$'+f0(m.d1_70[0])+'–'+f0(m.d1_70[1])+'</b> (±'+m.d1_70[2].toFixed(1)+'%) · stretch <b style="color:#c3cad6">$'+f0(m.d1_90[0])+'–'+f0(m.d1_90[1])+'</b></span></div>';
-    h+='<div class="ag-lv"><span>next 5 sessions <b style="color:#e0b23a">$'+f0(m.d5_70[0])+'–'+f0(m.d5_70[1])+'</b> (±'+m.d5_70[2].toFixed(1)+'%) · stretch <b style="color:#c3cad6">$'+f0(m.d5_90[0])+'–'+f0(m.d5_90[1])+'</b></span></div>';
-    h+='<div class="em-bar"><div class="st" style="left:0;width:100%"></div><div class="lk" style="left:'+pc(m.d5_70[0])+'%;width:'+(pc(m.d5_70[1])-pc(m.d5_70[0]))+'%"></div>';
-    for(const r of (d.ladder||[])){ if(KC[r.kind]&&r.k>lo&&r.k<hi) h+='<div class="lvl" style="left:'+pc(r.k)+'%;border-top-color:'+KC[r.kind]+'" title="$'+r.k+' '+KN(r)+'"></div>'; }
-    h+='<div class="sp" style="left:'+pc(d.spot)+'%"></div></div>';
-    h+='<div class="em-ends"><span>$'+f0(lo)+'</span><span>5-session range · ▾ key levels</span><span>$'+f0(hi)+'</span></div>';
-    const ins=(m.inside||[]).slice().sort((a,b)=>b.k-a.k);
-    h+='<div class="ag-lv"><span>'+(ins.length?'inside the likely range: '+ins.map(r=>KN(r)+' <b style="color:'+KC[r.kind]+'">$'+f0(r.k)+'</b>').join(' · '):'no key level inside the likely range')+'</span></div>';
-    if(m.event) h+='<div class="em-flag">⚠ '+m.event.what.charAt(0).toUpperCase()+m.event.what.slice(1)+' on '+md(m.event.date)+': these ranges come from recent trading and will understate the move around it.</div>';
-    h+='</div>';
-  }
-  document.getElementById("em-list").innerHTML=h;
-  const R=P.rangeModel||{}, H=R.hit||{}, n=R.n||{};
-  const hr=(k)=>H[k]&&H[k]["70"]!=null?('likely '+H[k]["70"]+'%, stretch '+H[k]["90"]+'% ('+n[k]+' tests)'):null;
-  document.getElementById("em-key").innerHTML='<b>Likely</b> and <b>stretch</b> are ranges for the closing price, sized from how much each stock has been moving lately (recent sessions count most) and how far past moves ran in those terms. '+
-    (hr("1")?'<b>Track record</b>, replaying the saved history with only what was known on each date: the next-session close landed inside '+hr("1")+'; the close 5 sessions on landed inside '+hr("5")+'. ':'Not enough history yet for a track record. ')+
-    'On the bar, the bright band is the likely 5-session range, the dark band the stretch range, the white line the last close, and ▾ marks key levels (red resistance, green support, orange no support, blue air pocket). The ranges are symmetric: splitting them by positioning or by the flip did not predict better in testing. Closes only; intraday highs and lows can go further.';
-})();
-(function(){
-  const G=P.glance||[]; if(!G.length){ document.getElementById("ag").hidden=true; return; }
-  const LEAN={
-    down:{i:"↓",w:"Downside-prone",c:"#f87171"},
-    edge:{i:"⇅",w:"On the edge",c:"#e0b23a"},
-    swing:{i:"↕",w:"Big swings likely",c:"#ff9a47"},
-    shaky:{i:"↘",w:"Shaky",c:"#d08a4a"},
-    up:{i:"≈",w:"Steadier",c:"#34d399"},
-    range:{i:"↔",w:"Range-bound",c:"#34d399"},
-  };
-  const px=(v)=>v==null?null:(v>=1000?v.toFixed(0):(v%1===0?v.toFixed(0):String(+v.toFixed(2))));
-  const bd=(g)=>{ const a=Math.abs(g), s=g>=0?"+":"−"; return a>=1000? s+(a/1000).toFixed(2)+"M" : s+(a>=100?a.toFixed(0):a.toFixed(1))+"K"; };
-  let h='';
-  for(const g of G){
-    const L=LEAN[g.lean]; const dim=g.thin?';opacity:.7':'';
-    h+='<div class="ag-row"><div class="ag-ic" style="color:'+L.c+dim+'">'+L.i+'</div>';
-    h+='<div class="ag-hd"><span class="tk">'+g.t+'</span>'+NM(g.t)+'<span class="px">$'+g.spot.toFixed(2)+'</span><span class="ln" style="color:'+L.c+dim+'">'+L.w+'</span>'+(g.thin?'<span class="ag-thin">THIN</span>':'')+'</div>';
-    h+='<div class="ag-lv">';
-    if(g.flip!=null) h+='<span>flip '+(g.flipWide?'zone <b style="color:#7aa2ff">$'+px(Math.round(g.flipLo))+'–'+px(Math.round(g.flipHi))+'</b>':'<b style="color:#7aa2ff">$'+px(g.flip)+'</b>')+(g.flipJump?' <span style="color:#e0b23a">moved today</span>':'')+'</span>';
-    h+='<span>'+(g.up!=null?'first resistance <b style="color:#f87171">$'+px(g.up)+'</b>'+(g.cap!=null?' · cap <b style="color:#f87171">$'+px(g.cap)+'</b>':''):'<b style="color:#c3cad6">no resistance near</b>')+'</span>';
-    const dk=g.downKind==="buy"?["support","#34d399"]:g.downKind==="weak"?["weak support","#8fbfa8"]:["no support at","#ff9a47"];
-    h+='<span>'+(g.down!=null?dk[0]+' <b style="color:'+dk[1]+'">$'+px(g.down)+'</b>':'<b style="color:#c3cad6">no level below</b>')+'</span>';
-    h+='<span>board <b style="color:'+(g.board>=0?'#34d399':'#f87171')+'">'+bd(g.board)+'</b>'+(g.board2!=null?' · then <b style="color:'+(g.board2>=0?'#34d399':'#f87171')+'">'+bd(g.board2)+'</b>':'')+'</span>';
-    h+='</div></div>';
-  }
-  document.getElementById("ag-list").innerHTML=h;
-  document.getElementById("ag-key").innerHTML='<b>Lean</b> is how the next move is likely to behave, not a forecast. Net positioning into opex leads, because it has tracked the size of the next day\'s move best: '+
-    '<span style="color:#f87171">↓ downside-prone</span> (negative board and below the flip zone) · '+
-    '<span style="color:#ff9a47">↕ big swings likely</span> (negative board, on or above the flip zone) · '+
-    '<span style="color:#d08a4a">↘ shaky</span> (positive board but below the flip zone) · '+
-    '<span style="color:#e0b23a">⇅ on the edge</span> (positive board, inside the flip zone: the next close decides) · '+
-    '<span style="color:#34d399">≈ steadier / ↔ range-bound</span> (positive board above the flip zone: swings have been smaller). '+
-    '<b>Flip</b> = middle of the last 3 sessions; shown as a zone when it has been moving · <b>First resistance</b> = nearest level that matters; <b>cap</b> = biggest level overhead · <b>Board</b> = net positioning into the '+P.nextOpex+' opex; <b>then</b> = into the '+(P.nextOpex2||'next')+' opex · <b>thin</b> = board under ±2K, weak signal.';
-})();
-
-const grid = document.getElementById("grid");
-DATA.forEach(d=>{
-  const ts = toneStyle[d.tone];
-  const strip = d.term.map((row,i)=>{
-    const [g,v]=row; const isOpex = i===d.opexIdx || i===d.opex2Idx;
-    const gCls = g>0?"pos":(g<0?"neg":"flat");
-    return `<div class="exp ${isOpex?'opex':''}">
-      <div class="e">${d.cols[i]}${isOpex?' ★':''}</div>
-      <div class="g ${gCls}">${gx(g)}</div>
-      <div class="v">VEX ${(v>0?'+':'')}${fmt(v)}</div>
-    </div>`;
-  }).join("");
-  const card = document.createElement("div");
-  card.className="card";
-  card.innerHTML = `
-    <div class="chd">
-      <span class="tk">${d.t}</span>${NM(d.t)}
-      <span class="spot">$${d.spot.toFixed(2)}</span>
-      <span class="chg flat">EOD</span>
-      <span class="pill" style="background:${ts.bg};color:${ts.c};border:1px solid ${ts.bd};">${d.regime}</span>
-    </div>
-    <div><span class="range">Range: ${d.range}</span></div>
-    <div class="strip" style="--n:${d.term.length}">${strip}</div>
-    <div class="lv">
-      <span class="chip k-pin"><span class="k">Pin (ref)</span><b>${d.pin}</b></span>
-      <span class="chip k-wall"><span class="k">Resistance</span><b>${d.wall}</b></span>
-      <span class="chip k-sup"><span class="k">Support</span><b>${d.sup}</b></span>
-      <span class="chip k-flip"><span class="k">Flip</span><b>${d.flip}</b></span>
-    </div>
-    <div class="read">${d.read}</div>`;
-  grid.appendChild(card);
-});
-
-// ---- Full per-strike term structure ----
-(function(){
-  const ROLE={
-    ceiling:{c:"#f87171",bg:"rgba(248,113,113,.10)",g:"▼",w:"RESIST"},
-    floor:{c:"#34d399",bg:"rgba(52,211,153,.10)",g:"▲",w:"SUPPORT"},
-    anchor:{c:"#e0b23a",bg:"rgba(224,178,58,.12)",g:"◆",w:"ANCHOR"},
-    trap:{c:"#ff9a47",bg:"rgba(255,154,71,.10)",g:"▽",w:"GAP"},
-  };
-  const STR={strong:{d:"●●●",o:1},mild:{d:"●●○",o:.85},weak:{d:"●○○",o:.6}};
-  const md=(iso)=>{const p=iso.split("-");return (+p[1])+"/"+(+p[2]);};
-  const TS=P.ts;
-  const money=(g)=>{ const a=Math.abs(g), s=g>=0?"+":"−";
-    return a>=1000 ? s+(a/1000).toFixed(2)+"M" : s+(a>=100||a%1===0?a.toFixed(0):a.toFixed(1))+"K"; };
-  const kfmt=(k)=>k%1===0?k.toFixed(0):String(k);
-  function classify(strikes,spot){
-    const maxAbs=Math.max(...strikes.map(s=>Math.abs(s[1])),0.01);
-    let aK=null,aV=0;strikes.forEach(([k,g])=>{if(g>aV){aV=g;aK=k;}});
-    const m={};
-    strikes.forEach(([k,g])=>{
-      let role;
-      if(g<0) role="trap";
-      else if(k===aK && g>=0.5*maxAbs) role="anchor";
-      else role = k>=spot ? "ceiling" : "floor";
-      const r=Math.abs(g)/maxAbs;
-      m[k]={k,g,role,str:r>0.6?"strong":(r>0.3?"mild":"weak")};
-    });
-    return m;
-  }
-  const pos=(v,a,b)=>((v-a)/(b-a))*100;
-  function build(D){
-    const SPOT=D.spot;
-    const N=D.perCol.length;
-    const gtc='grid-template-columns:54px repeat('+N+',1fr)';
-    const labels=D.perCol.map(c=>md(c.code));
-    let opexI=D.perCol.findIndex(c=>c.opex); if(opexI<0) opexI=N-1;
-    const opexLbl=labels[opexI];
-    const cls=D.perCol.map(c=>classify(c.strikes,SPOT));
-    const regime=(net)=>net>2?["DAMPENING","#34d399"]:(net<-2?["AMPLIFYING","#f87171"]:["MIXED / THIN","#7a8090"]);
-    let allK=[...new Set(D.perCol.flatMap(c=>c.strikes.map(s=>s[0])))];
-    allK.sort((a,b)=>Math.abs(a-SPOT)-Math.abs(b-SPOT));
-    // the opex column's band-edge strikes always show, so the matrix visibly brackets the expected-move band
-    const edgeK=(D.perCol[opexI]&&D.perCol[opexI].edge)||[];
-    const rows=[...new Set(allK.slice(0,12).concat(edgeK))].sort((a,b)=>b-a);
-    const opex=D.perCol[opexI], opexCls=cls[opexI];
-    let anchor=null,anchorV=0;Object.values(opexCls).forEach(o=>{if(o.g>anchorV){anchorV=o.g;anchor=o;}});
-    const front=D.perCol[0];
-    let nTrap=null,nd=1e9;Object.values(cls[0]).forEach(o=>{if(o.role==="trap"&&Math.abs(o.k-SPOT)<nd){nd=Math.abs(o.k-SPOT);nTrap=o;}});
-    const lean=(n)=>n>=0?"dampening":"amplifying";
-    let h='<div class="nvwrap">';
-    h+='<div class="nv-h">'+D.t+' '+NM(D.t)+' — Full Term Structure <span style="font-size:11px;color:#8a90a0;font-weight:400;">per-strike positioning</span></div>';
-    h+='<div class="nv-sub">$'+SPOT.toFixed(2)+' <span style="color:#9aa0b0">EOD</span> · snapshot '+SNAPSHOT+' · net '+lean(opex.net)+' into '+opexLbl+' opex</div>';
-    let intro='<b>'+D.t+'</b> at <b>$'+SPOT.toFixed(2)+'</b>. Front expiry ('+labels[0]+') is net '+lean(front.net)+' ('+money(front.net)+')';
-    if(nTrap) intro+=', with a gap near <span style="color:#ff9a47">$'+kfmt(nTrap.k)+' ('+money(nTrap.g)+')</span> where nothing is holding price';
-    intro+='. Into <b>'+opexLbl+' opex</b> net '+money(opex.net)+(anchor?', with its biggest level at <b>$'+kfmt(anchor.k)+' ('+money(anchor.g)+')</b>':'')+'.';
-    h+='<div class="nv-story">'+intro+'</div>';
-    h+='<div class="nv-lgd">';
-    for(const k of ["ceiling","floor","anchor","trap"]){const R=ROLE[k];h+='<span style="color:'+R.c+'">'+R.g+' <b>'+R.w+'</b></span>';}
-    if(D.flip!=null) h+='<span style="color:#a68bff">┆ <b>FLIP</b></span>';
-    h+='<span style="margin-left:auto;color:#7a8090;">●●● strong · ●●○ mild · ●○○ weak</span></div>';
-    // ---- Key levels to trade (plain-language ladder with odds) ----
-    const KIND={
-      sell:{c:"#f87171",bg:"rgba(248,113,113,.12)",w:"SELL ZONE",a:"Sell / trim into it. Rallies have stalled at levels like this more often than at a plain strike."},
-      buy:{c:"#34d399",bg:"rgba(52,211,153,.12)",w:"BUY ZONE",a:"Buy dips into it. Levels like this have held more often than not in this setup."},
-      weak:{c:"#8fbfa8",bg:"rgba(143,191,168,.12)",w:"WEAK SUPPORT",a:"Not a buy level on its own. Supports like this have broken about as often as a plain strike; wait for a close back above it."},
-      pocket:{c:"#7aa2ff",bg:"rgba(122,162,255,.12)",w:"AIR POCKET",a:"Little resistance here. Don't lean on it as a sell level; a rally that gets here can keep going."},
-      trigger:{c:"#ff9a47",bg:"rgba(255,154,71,.12)",w:"NO SUPPORT",a:"Nothing holding price here. Don't rest buys at it; keep stops beyond the next real level."},
-      pin:{c:"#e0b23a",bg:"rgba(224,178,58,.12)",w:"PIN (REFERENCE)",a:"TradeEcho's pin. It moves a lot day to day, so use it as a reference, not a target."},
-    };
-    const L=D.ladder||[];
-    if(L.length){
-      const sells=L.filter(r=>r.kind==="sell"), sups=L.filter(r=>r.kind==="buy"||r.kind==="weak"), pockets=L.filter(r=>r.kind==="pocket");
-      const first=sells.find(r=>r.tier==="first"||r.tier==="both"), major=sells.find(r=>r.tier==="major");
-      const near=sups.length?sups.reduce((a,b)=>b.k>a.k?b:a):null;
-      const pk=pockets.length?pockets.reduce((a,b)=>b.k<a.k?b:a):null;
-      const sess=(P.cal&&P.cal.sessions)||0;
-      let plan='<b style="color:#e0b23a">Plan:</b> ';
-      if(near&&near.kind==="buy") plan+='buy dips toward <b style="color:#34d399">$'+kfmt(near.k)+'</b> (held '+near.odds+'%); ';
-      else if(near) plan+='no reliable buy level: <b style="color:#8fbfa8">$'+kfmt(near.k)+'</b> is weak support (held '+near.odds+'%); ';
-      else plan+='no support level below spot; ';
-      if(first) plan+='trim into <b style="color:#f87171">$'+kfmt(first.k)+'</b> (held '+first.odds+'%)';
-      if(major) plan+=', major cap <b style="color:#f87171">$'+kfmt(major.k)+'</b> (held '+major.odds+'%)';
-      if(pk) plan+='; little resistance at <b style="color:#7aa2ff">$'+kfmt(pk.k)+'</b>';
-      plan+='. '+(D.board<0?'<span style="color:#f87171">Net negative into opex</span>: expect bigger swings and size down.':(D.pos==="below"?'Positive board but below the flip zone: wait for a close back above it.':(D.pos==="in"?'Positive board, inside the flip zone: the next close decides.':'Net positive into opex and above the flip zone: swings have been smaller.')));
-      h+='<div class="tl"><div class="tl-t">'+D.t+' <span>· key levels to trade · odds '+(sess?'measured over '+sess+' past sessions':'are starting estimates until history builds')+', not forecasts</span></div>';
-      h+='<div class="tl-plan">'+plan+'</div>';
-      h+='<table><tr><th>LEVEL</th><th>VS SPOT</th><th>ROLE</th><th>STRENGTH</th><th>WHAT TO DO</th><th style="text-align:right">ODDS</th></tr>';
-      let spotDone=false, flipDone=D.flip==null;
-      for(const r of L){
-        if(!spotDone && r.k<=SPOT){ h+='<tr class="spot"><td colspan="6">◆ SPOT $'+SPOT.toFixed(2)+'</td></tr>'; spotDone=true; }
-        if(r.kind==="flip"){ h+='<tr class="flip"><td colspan="6">┆ FLIP ZONE '+(r.lo!=null?'$'+r.lo.toFixed(0)+'–'+r.hi.toFixed(0)+' · 3-session middle $'+kfmt(r.k):'$'+kfmt(r.k))+(r.jump?' · moved today, treat loosely':'')+' — swings a little smaller above, bigger below</td></tr>'; flipDone=true; continue; }
-        const K=KIND[r.kind]; const d=(r.k-SPOT)/SPOT*100;
-        const holds=r.kind==="sell"||r.kind==="buy"||r.kind==="weak";
-        const oddsLbl=r.odds==null?'—':r.odds+'%';
-        const edge=r.odds==null?0:r.odds-r.base;
-        const oddsWhat=r.odds==null?'':(holds?'held':'closed through')+'<br>'+(Math.abs(edge)<5?'same as plain strike':(edge>0?'+':'−')+Math.abs(edge)+' vs plain strike');
-        const agree=r.n!=null?' · '+r.n+'/'+N+' expiries':'';
-        const tier=r.tier==="first"?' <span class="tag" style="color:#f87171;background:rgba(248,113,113,.12)">FIRST</span>':r.tier==="major"?' <span class="tag" style="color:#f87171;background:rgba(248,113,113,.12)">MAJOR CAP</span>':r.tier==="both"?' <span class="tag" style="color:#f87171;background:rgba(248,113,113,.12)">FIRST + CAP</span>':'';
-        h+='<tr><td class="lv" style="color:'+K.c+'">$'+kfmt(r.k)+(r.pin?' <span class="tag" style="color:#e0b23a;background:rgba(224,178,58,.12)">PIN</span>':'')+'</td>';
-        h+='<td class="dist">'+(d>=0?'+':'')+d.toFixed(1)+'%'+(r.dm!=null?'<div style="font-size:8px;color:#7a8090">'+r.dm.toFixed(1)+'× day move</div>':'')+'</td>';
-        h+='<td><span class="tag" style="color:'+K.c+';background:'+K.bg+'">'+K.w+'</span>'+tier+'</td>';
-        h+='<td><div class="bar"><i style="width:'+Math.round((r.strength||0)*100)+'%;background:'+K.c+'"></i></div><div style="font-size:8px;color:#7a8090;margin-top:2px">'+Math.round((r.strength||0)*100)+'% of board'+agree+'</div></td>';
-        const act=(r.kind==="sell"&&edge<5)?"Sell / trim into it. At this distance it has held about as often as any strike, so distance is doing the work.":K.a;
-        h+='<td class="act">'+act+'</td>';
-        h+='<td class="odds" style="color:'+K.c+'">'+oddsLbl+'<div style="font-size:8px;color:#7a8090;font-weight:400">'+oddsWhat+'</div></td></tr>';
-      }
-      if(!spotDone) h+='<tr class="spot"><td colspan="6">◆ SPOT $'+SPOT.toFixed(2)+'</td></tr>';
-      h+='</table>';
-      h+='<div class="tl-note">Odds are measured, not modelled. Across the saved snapshots for these six names, they show how often a level of this size, at this distance, <b>held</b> (no close beyond it in the next '+((P.cal&&P.cal.horizon)||5)+' sessions) or was <b>closed through</b>. “Plain strike” is the same measure for a strike with no meaningful positioning, so the gap between the two is what the level adds. Distance is also shown in typical daily moves for the stock ('+(D.dayMove!=null?D.dayMove.toFixed(1)+'% for '+D.t:'per stock')+'). Small sample from one period, and closes only, so intraday tests are not seen. A guide for sizing and placement, not a forecast.</div></div>';
-    }
-    // ---- Next two opex side by side ----
-    const OV=D.opexViews||[];
-    if(OV.length){
-      const lv=(x,c)=>x?'<b style="color:'+c+'">$'+kfmt(x[0])+'</b> <span style="color:#7a8090;font-size:9px">'+money(x[1])+'</span>':'<span style="color:#5a6070">—</span>';
-      h+='<div class="tl"><div class="tl-t">'+D.t+' <span>· next two opex dates, each on its own</span></div>';
-      h+='<table><tr><th>OPEX</th><th>BOARD</th><th>FIRST RESISTANCE</th><th>CAP</th><th>SUPPORT</th><th>NO SUPPORT AT</th><th>AIR POCKET</th></tr>';
-      OV.forEach((o,i)=>{
-        h+='<tr><td class="lv" style="color:#e0b23a">'+md(o.code)+' ★<div style="font-size:8px;color:#7a8090;font-weight:400">'+(i===0?'this month':'next month')+'</div></td>';
-        h+='<td style="font-weight:700;color:'+(o.net==null?'#7a8090':o.net>=0?'#34d399':'#f87171')+'">'+(o.net==null?'—':money(o.net))+'<div style="font-size:8px;color:#7a8090;font-weight:400">'+(o.net==null?'':o.net>=0?'steadier':'bigger swings')+'</div></td>';
-        if(!o.hasRows){ h+='<td colspan="5" style="color:#7a8090">'+(o.net==null?'not listed by TradeEcho yet':'strike detail not captured for this date')+'</td></tr>'; return; }
-        h+='<td>'+lv(o.first,'#f87171')+'</td><td>'+lv(o.cap,'#f87171')+'</td><td>'+lv(o.sup,'#8fbfa8')+'</td><td>'+lv(o.gap,'#ff9a47')+'</td><td>'+lv(o.pocket,'#7aa2ff')+'</td></tr>';
-      });
-      h+='</table>';
-      h+='<div class="tl-note">Each row reads one opex expiry on its own (the key-levels table above combines the expiries through this month\'s opex). Positioning can still change a lot before next month\'s date, so treat its levels as where size is building now, not fixed lines.</div></div>';
-    }
-    h+='<div class="nv-mxt">'+D.t+' <span>· positioning by strike & expiry</span></div>';
-    h+='<div class="nv-mx"><div class="nv-row nv-hd" style="'+gtc+'"><span>STRIKE</span>'+labels.map((c,i)=>'<span>'+c+(i===opexI||D.perCol[i].opex2?' ★':'')+'</span>').join("")+'</div>';
-    const MFLIP=(D.flip!=null&&isFinite(D.flip))?D.flip:null;
-    const flipRow='<div class="nv-fliprow"><span>flip $'+(MFLIP!=null?MFLIP.toFixed(1):'')+'</span></div>';
-    let flipDone=MFLIP==null;
-    // everything beyond the band-edge strikes, pooled into one row per side
-    const tailRow=(side)=>{
-      if(!D.perCol.some(c=>c.tails&&c.tails[side])) return '';
-      let r='<div class="nv-row" style="'+gtc+';opacity:.75"><span class="nv-rk" style="color:#7a8090;font-style:italic">'+(side==='above'?'above band':'below band')+'</span>';
-      for(let j=0;j<N;j++){
-        const t=D.perCol[j].tails&&D.perCol[j].tails[side];
-        if(!t){ r+='<span class="nv-empty">·</span>'; continue; }
-        const sn=t[2]+' strike'+(t[2]===1?'':'s');
-        r+='<span class="nv-cell" title="'+sn+' '+side+' $'+kfmt(t[0])+', pooled" style="background:#1b2230;border:1px dashed #2a323f"><div class="g" style="color:'+(t[1]>=0?'#34d399':'#f87171')+'">'+money(t[1])+'</div><div class="w" style="color:#7a8090">'+sn+'</div></span>';
-      }
-      return r+'</div>';
-    };
-    for(const k of rows){
-      if(!flipDone && k<=MFLIP){ h+=flipRow; flipDone=true; }
-      const nearSpot=Math.abs(k-SPOT)<=SPOT*0.006;
-      h+='<div class="nv-row" style="'+gtc+'"><span class="nv-rk" style="color:'+(nearSpot?"#e0b23a":"#8a90a0")+';font-weight:'+(nearSpot?600:400)+'">$'+kfmt(k)+(nearSpot?" ◆":"")+'</span>';
-      for(let j=0;j<N;j++){
-        const cell=cls[j][k];
-        if(!cell){h+='<span class="nv-empty">·</span>';continue;}
-        const R=ROLE[cell.role],S=STR[cell.str];
-        h+='<span class="nv-cell" title="'+money(cell.g)+'" style="background:'+R.bg+';border:1px solid '+R.c+'33;opacity:'+S.o+'"><div class="g" style="color:'+R.c+'">'+R.g+'</div><div class="w" style="color:'+R.c+'">'+R.w+'</div><div class="d" style="color:'+R.c+'">'+S.d+'</div></span>';
-      }
-      h+='</div>';
-    }
-    if(!flipDone) h+=flipRow;
-    h+=tailRow('below');
-    h+='</div>';
-    h+='<div class="nv-cards">';
-    D.perCol.forEach((c,j)=>{
-      const [rg,rc]=regime(c.net);
-      const FLIP=(D.flip!=null&&isFinite(D.flip))?D.flip:null;
-      const ks=c.strikes.map(s=>s[0]).concat([SPOT]).concat(FLIP!=null?[FLIP]:[]);
-      let lo=Math.min(...ks),hi=Math.max(...ks);const pad=(hi-lo)*0.06||SPOT*0.01;const bmin=lo-pad,bmax=hi+pad;
-      const arr=Object.values(cls[j]).sort((a,b)=>Math.abs(b.g)-Math.abs(a.g));
-      const maxA=Math.max(...arr.map(a=>Math.abs(a.g)),0.01);
-      const clab=c.opex?"MONTHLY OPEX":c.opex2?"NEXT MONTHLY OPEX":"WEEKLY";
-      h+='<div class="nv-card"><div class="nv-ct"><div><div class="nv-cl">'+clab+(c.opex||c.opex2?' ★':'')+'</div><div class="nv-cc">'+c.code+'</div></div><div class="nv-vd" style="color:'+rc+';border:1px solid '+rc+'55;background:'+rc+'11">'+rg+' '+money(c.net)+'</div></div>';
-      h+='<div class="nv-bar'+(FLIP!=null?' hasflip':'')+'">';
-      h+='<div class="nv-spot" style="left:'+pos(SPOT,bmin,bmax)+'%">$'+SPOT.toFixed(2)+'</div>';
-      h+='<div class="nv-tick" style="left:'+pos(SPOT,bmin,bmax)+'%;top:-4px;height:14px;background:#e0b23a"></div>';
-      for(const l of arr){const R=ROLE[l.role];const p=pos(l.k,bmin,bmax);const big=Math.abs(l.g)/maxA>0.6;
-        h+='<div class="nv-tick" style="left:'+p+'%;top:'+(big?"-6px":"-3px")+';height:'+(big?24:18)+'px;background:'+R.c+';opacity:'+(big?1:.6)+'"></div>';
-        if(big||Math.abs(l.g)/maxA>0.25) h+='<div class="nv-lab" style="left:'+p+'%;color:'+R.c+';opacity:'+(big?1:.6)+'">$'+kfmt(l.k)+'</div>';}
-      if(FLIP!=null){const fp=pos(FLIP,bmin,bmax);
-        h+='<div class="nv-flip" title="Flip $'+FLIP.toFixed(2)+': dampening above, amplifying below" style="left:'+fp+'%"></div>';
-        h+='<div class="nv-fliplab" style="left:'+fp+'%">flip $'+FLIP.toFixed(1)+'</div>';}
-      h+='</div>';
-      for(const l of arr.slice(0,5)){const R=ROLE[l.role];
-        h+='<div class="nv-lv" style="background:'+R.bg+';border-left:2px solid '+R.c+'"><span class="gl" style="color:'+R.c+'">'+R.g+'</span><span class="k">$'+kfmt(l.k)+'</span><span class="wd" style="color:'+R.c+'">'+R.w+'</span><span class="nt">'+money(l.g)+'</span></div>';}
-      h+='</div>';
-    });
-    h+='</div>';
-    let edge='<b>THE EDGE</b> — '+D.t+' front expiry is net '+lean(front.net)+' ('+money(front.net)+')';
-    if(nTrap) edge+='; there is no support at <span style="color:#ff9a47">$'+kfmt(nTrap.k)+'</span>';
-    edge+='. Into <b>'+opexLbl+' opex</b> the board is '+regime(opex.net)[0].toLowerCase()+' ('+money(opex.net)+')'+(anchor?', with <b>$'+kfmt(anchor.k)+'</b> the '+"biggest level":'')+'. Structural positioning levels, not price targets — not investment advice.';
-    h+='<div class="nv-edge">'+edge+'</div>';
-    h+='</div>';
-    return h;
-  }
-  document.getElementById("ts-more").innerHTML = TS.map(build).join("");
-})();
-
-document.getElementById("foot").innerHTML =
-  "<b>Source:</b> TradeEcho Dealer Edge (dealer positioning and VEX summed per expiration), captured via the signed-in web app after the close. "+
-  "Positioning in TradeEcho units (K = thousands of contracts); VEX in $M. Positions as of the prior session's open interest, spot at capture. "+
-  "Columns run from the next expiry through the "+NEXT_OPEX+" monthly opex, plus the following monthly opex ("+(P.nextOpex2||"next month")+", marked ★). The key levels and odds use the expiries through "+NEXT_OPEX+"; next month's opex is shown alongside, not mixed in. "+
-  "Odds on the key levels are measured from the saved snapshots (how often similar levels held over the next "+((P.cal&&P.cal.horizon)||5)+" closes) and are re-measured on every run. The flip is shown as the middle of the last 3 sessions. "+
-  "Expected-move ranges are sized from recent closing moves and re-measured on every run; they are a guide to how far price usually travels, not a forecast of direction. "+
-  "Levels are structural, not price targets — no IV, earnings or liquidity overlay. Built "+P.capturedAt.slice(0,16).replace("T"," ")+" UTC. "+
-  "Informational only, not investment advice.";
+$('foot').innerHTML='<p><b>How it works.</b> The board is dealers\' net position into the monthly opex, in dollars per 1% move. The vol effect adds how much extra they trade when implied vol moves with the stock, using each stock\'s own recent link between the two. Ranges blend implied vol with how much the stock has been moving.</p>'+
+ '<p><b>What the levels are.</b> Reference points where positioning is heavy. In testing, these strikes held no better than ordinary strikes at the same distance, so the chances come from distance and implied vol alone.</p>'+
+ '<p><b>Limits.</b> '+P.history+' closes from one volatile period, in seven stocks that move together. Closing prices only, so highs and lows during the day are not seen. Positions are the prior session\'s open interest, and which side dealers are on is TradeEcho\'s estimate.</p>'+
+ '<p>Source: TradeEcho Dealer Edge, captured '+P.capturedAt.slice(0,16).replace('T',' ')+' UTC. Positioning data, not investment advice.</p>';
+}
 </script>
 </body>
 </html>
-
-</body></html>
