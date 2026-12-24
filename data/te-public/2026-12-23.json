@@ -1,7 +1,7 @@
 {
  "date": "2026-12-23",
  "next_session": "2026-12-24",
- "source": "cloud",
+ "source": "mac",
  "top10": [
   {
    "rank": 1,
@@ -26,17 +26,17 @@
   },
   {
    "rank": 4,
+   "tk": "GLD",
+   "dir": "Bearish",
+   "strength": "moderate",
+   "setup": "conflict bear"
+  },
+  {
+   "rank": 5,
    "tk": "IREN",
    "dir": "Bearish",
    "strength": "mild",
    "setup": "aligned bear"
-  },
-  {
-   "rank": 5,
-   "tk": "AVGO",
-   "dir": "Mixed",
-   "strength": "mild",
-   "setup": "range"
   },
   {
    "rank": 6,
@@ -61,7 +61,7 @@
   },
   {
    "rank": 9,
-   "tk": "GLD",
+   "tk": "AVGO",
    "dir": "Mixed",
    "strength": "mild",
    "setup": "range"
@@ -69,9 +69,9 @@
   {
    "rank": 10,
    "tk": "RKLB",
-   "dir": "Mixed",
+   "dir": "Bearish",
    "strength": "mild",
-   "setup": "range"
+   "setup": "conflict bear"
   }
  ],
  "levels": [
@@ -97,18 +97,18 @@
    "side": "above pivot"
   },
   {
+   "tk": "GLD",
+   "support": null,
+   "pivot": 331.34,
+   "resistance": 333,
+   "side": "above pivot"
+  },
+  {
    "tk": "IREN",
    "support": null,
    "pivot": 13.57,
    "resistance": 13.5,
    "side": "below pivot"
-  },
-  {
-   "tk": "AVGO",
-   "support": 398,
-   "pivot": 382.66,
-   "resistance": 400,
-   "side": "above pivot"
   },
   {
    "tk": "LITE",
@@ -132,10 +132,10 @@
    "side": "below pivot"
   },
   {
-   "tk": "GLD",
-   "support": null,
-   "pivot": 331.34,
-   "resistance": 333,
+   "tk": "AVGO",
+   "support": 398,
+   "pivot": 382.66,
+   "resistance": 400,
    "side": "above pivot"
   },
   {
@@ -381,7 +381,28 @@
    "tag": "against flow"
   }
  ],
- "radar": [],
+ "radar": [
+  {
+   "tk": "NVDA",
+   "dir": "up"
+  },
+  {
+   "tk": "CRWV",
+   "dir": "up"
+  },
+  {
+   "tk": "APLD",
+   "dir": "down"
+  },
+  {
+   "tk": "GLD",
+   "dir": "up"
+  },
+  {
+   "tk": "BX",
+   "dir": "down"
+  }
+ ],
  "scorecard": "1-day direction right 490 of 1001 (49%)",
- "generated": "2026-12-24T01:08Z"
+ "generated": "2026-12-24T05:56Z"
 }
