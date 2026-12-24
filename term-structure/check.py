@@ -36,12 +36,12 @@ for t, v in raw.items():
     e = sn.opex
     sums.append(abs(sum(r[1] for r in sn.rows[e]) - sn.sums[e][0]) <= len(sn.rows[e]))
     vol += [100 * abs(c[0] - v["atmIv"][x]) for x, c in sn.smiles.items() if (v.get("atmIv") or {}).get(x) and (M.day(x) - sn.date).days < 30]
-    te = v.get("te") or {}
+    te, cap = v.get("te") or {}, v.get("asCaptured") or {"spot": sn.s, "sums": sn.sums}
     if te.get("netUsdBnPer1pct"):
-        mine = sum(s[0] for s in sn.sums.values()) * sn.usd
+        mine = sum(s[0] for s in cap["sums"].values()) * cap["spot"] ** 2 * 0.01 / 1e6
         usd.append(abs(mine - te["netUsdBnPer1pct"] * 1000) / max(50, abs(mine)))
     if te.get("vexPerVolPt"):
-        mine = sum(s[1] for s in sn.sums.values()) / 100
+        mine = sum(s[1] for s in cap["sums"].values()) / 100
         vex.append(abs(mine - te["vexPerVolPt"] / 1e6) / max(1, abs(mine)))
 ok("opex rows add up to the totals", all(sums))
 if vol:

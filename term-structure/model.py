@@ -447,9 +447,15 @@ def split_change(H, i, t):
     was, now = {r[0]: r[1] * a.usd for r in a.rows[e]}, {r[0]: r[1] * b.usd for r in b.rows[e]}
     both = set(was) & set(now)
     diff = {k: now[k] - rep[k] * b.usd for k in both}
+    oi0, oi1 = {r[0]: r[3] for r in a.rows[e]}, {r[0]: r[3] for r in b.rows[e]}
+    c1, t1 = b.smiles.get(e) or (b.iv_days(8), 0, 0), max(1, (day(e) - b.date).days) / 365
+    for k in both:                            # new positions cannot exceed what the change in open interest allows
+        if oi0[k] is not None and oi1[k] is not None:
+            cap = abs(oi1[k] - oi0[k]) * 100 * unit_gamma(b.s, k, smile_at(c1, math.log(k / b.s)), t1) * b.usd
+            diff[k] = max(-cap, min(cap, diff[k]))
     top = max(diff, key=lambda k: abs(diff[k])) if diff else None
-    price = sum(rep[k] * b.usd - was[k] for k in both)
     new = sum(diff.values())
+    price = sum(now[k] - was[k] for k in both) - new
     w0, w1 = sum(was.values()), sum(now.values())
     return {"from": a.date.isoformat(), "e": e, "was": w0, "now": w1, "price": price, "new": new, "window": w1 - w0 - price - new,
             "top": [top, diff[top]] if top is not None else None}

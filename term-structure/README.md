@@ -4,6 +4,7 @@ Builds the "TradeEcho Single Stocks Term Structure" page (NVDA, TSLA, AAPL, AMZN
 Model v2, live from the 2026-12-22 close. `LIVE_SINCE` in model.py starts the live track record.
 
 ```
+capture/settle.py     revalues a half-day capture to the official closing prices
 capture/capture.js    browser snippet, run in your signed-in TradeEcho tab; downloads ts_capture_DATE.json
 data/raw/DATE.json    one snapshot per close (input)
 data/built-DATE.json  what the page showed that night (audit trail; files before 2026-12-22 use the old layout)
@@ -18,6 +19,8 @@ data/events.json      known dates per ticker, e.g. {"NVDA": [{"date": "2027-02-2
 
 1. Capture: run `capture/capture.js` in the TradeEcho tab, copy `~/Downloads/ts_capture_DATE.json` to `data/raw/DATE.json`.
    TradeEcho is live during the session, so a close can only be captured until the next open.
+   On a half day (1 pm close) TradeEcho shows after-hours prices by the time you capture: look up the official closes and run
+   `python3 capture/settle.py CAPTURE.json data/raw/DATE.json NVDA=... TSLA=...` instead of copying the file.
 2. `python3 build.py && python3 check.py` (standard library only). Do not publish if check.py reports FAIL.
 3. Publish the artifact, commit and push, copy index.html and the two data files to the Mac folder.
 
@@ -31,7 +34,7 @@ data/events.json      known dates per ticker, e.g. {"NVDA": [{"date": "2027-02-2
   shrunk to the pooled figure). Board plus vol effect is the signal: negative adds to moves, positive damps them, under 5% of gross is balanced.
 - **Ranges** = k x sqrt(implied move x recent move); k is the walk-forward 70th / 90th percentile.
 - **Odds** = chance of a close past a strike within 5 sessions, from distance and vol only, the same up and down.
-- **Change split** = yesterday's positions revalued at today's price, time and vol; the rest is new positions, or strikes entering or
+- **Change split** = yesterday's positions revalued at today's price, time and vol; the rest is new positions (capped per strike by the change in open interest, from 2026-12-23), or strikes entering or
   leaving the +/-25% range TradeEcho sends. Within 4 days of opex it uses the following opex.
 - **Flip** = TradeEcho's flip over 3 sessions, shown as a zone. Secondary.
 
