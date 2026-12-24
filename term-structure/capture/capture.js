@@ -15,7 +15,7 @@
   const tok = localStorage.getItem('access_token');
   if (!tok) throw new Error('Not signed in to TradeEcho (no access_token in this tab)');
 
-  const today = new Date().toISOString().slice(0, 10);
+  const today = new Date().toLocaleDateString('en-CA', { timeZone: 'America/New_York' });   // New York date, so a run after midnight UTC is still filed under its close
   const nextOpex = (after) => {                        // next third-Friday expiry after a date
     let y = +after.slice(0, 4), m = +after.slice(5, 7) - 1;
     for (let i = 0; i < 3; i++, m++) {
