@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 """Nightly checks. Usage: python3 check.py [data/raw/DATE.json]   (run after build.py; exits 1 if anything fails)"""
+import datetime as dt
 import glob
 import json
 import os
 import statistics
 import sys
+from zoneinfo import ZoneInfo
 
 import build as B
 import model as M
@@ -23,9 +25,10 @@ def ok(name, good, note=""):
 errs = [t for t, v in raw.items() if "error" in v]
 ok("all tickers captured", not errs, " ".join(errs))
 raw = {t: v for t, v in raw.items() if t not in errs}
-stamp = {v["updated"][:16] for v in raw.values()}
-shut = "17:00" if date in M.HALF_DAYS else "20:00"       # UTC, earliest possible close (summer time)
-ok("data is from the close", all(s[:10] == date and s[11:] >= shut for s in stamp), f"{min(stamp)}Z to {max(stamp)}Z")
+stamp = {dt.datetime.fromisoformat(v["updated"].replace("Z", "+00:00")).astimezone(ZoneInfo("America/New_York")).strftime("%Y-%m-%d %H:%M")
+         for v in raw.values()}
+shut = "13:00" if date in M.HALF_DAYS else "16:00"
+ok("data is from the close", all(s[:10] == date and s[11:] >= shut for s in stamp), f"{min(stamp)} to {max(stamp)[11:]} New York time")
 
 vol, usd, vex, sums = [], [], [], []
 for t, v in raw.items():
