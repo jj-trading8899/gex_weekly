@@ -24,7 +24,8 @@ errs = [t for t, v in raw.items() if "error" in v]
 ok("all tickers captured", not errs, " ".join(errs))
 raw = {t: v for t, v in raw.items() if t not in errs}
 stamp = {v["updated"][:16] for v in raw.values()}
-ok("data is from the close", all(s[:10] == date and s[11:] >= "20:00" for s in stamp), f"{min(stamp)}Z to {max(stamp)}Z")
+shut = "17:00" if date in M.HALF_DAYS else "20:00"       # UTC, earliest possible close (summer time)
+ok("data is from the close", all(s[:10] == date and s[11:] >= shut for s in stamp), f"{min(stamp)}Z to {max(stamp)}Z")
 
 vol, usd, vex, sums = [], [], [], []
 for t, v in raw.items():
